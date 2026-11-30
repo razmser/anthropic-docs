@@ -185,7 +185,7 @@ For more information, see [Data residency](../manage-claude/data-residency.md).
 
 ### Fast mode pricing
 
-[Fast mode](../build-with-claude/fast-mode.md) provides up to 2.5x higher output tokens per second at premium pricing. It is available for Claude Fable 5.2, Claude Opus 5.5, Claude Opus 5, and Claude Opus 4.8. Fast mode is in research preview for Claude Opus 5 and deprecated for Claude Opus 4.8.
+[Fast mode](../build-with-claude/fast-mode.md) provides up to 2.5x higher output tokens per second at premium pricing. It is available for Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, and Claude Opus 5. It is also available for Claude Opus 4.8, where it is deprecated. Fast mode is in research preview for Claude Opus 5.
 
 Fast mode pricing applies across the full context window, including requests over 200k input tokens.
 
@@ -197,7 +197,7 @@ Fast mode for Claude Fable 5.2 is also available on [Claude Models on Google Clo
 
 Fast mode for Claude Fable 5.2 is also available on Claude in Microsoft Foundry for deployments hosted on Anthropic. See [Claude in Microsoft Foundry pricing](pricing.md#claude-in-microsoft-foundry-pricing).
 
-Fast mode is also available for Claude Mythos 5.2 on the Claude API. [Availability of fast mode](../build-with-claude/fast-mode.md#feature-availability) lists every platform where Claude Mythos 5.2 has fast mode.
+[Availability of fast mode](../build-with-claude/fast-mode.md#feature-availability) lists every platform where Claude Mythos 5.2 has fast mode.
 
 | Model | Input | Output |
 | ----- | ----- | ----- |

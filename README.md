@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **965 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **972 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -770,10 +770,12 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Intro to Claude](intro.md)
 - [Verify Access Transparency events with the transparency log](manage-claude/access-transparency-log.md)
 - [Access Transparency](manage-claude/access-transparency.md)
-- [Create an Admin API key](manage-claude/admin-api-keys.md)
+- [Admin API keys and tokens](manage-claude/admin-api-keys.md)
 - [Admin API](manage-claude/admin-api.md)
+- [Administering Claude](manage-claude/administering-claude.md)
 - [Analytics APIs](manage-claude/analytics-api.md)
 - [API and data retention](manage-claude/api-and-data-retention.md)
+- [Developer API keys](manage-claude/api-keys.md)
 - [App Attest for iOS and macOS apps](manage-claude/app-attest.md)
 - [Authentication](manage-claude/authentication.md)
 - [Claude Code Analytics API](manage-claude/claude-code-analytics-api.md)
@@ -808,6 +810,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Send Security posture events to your SIEM](manage-claude/compliance-security-posture/send-events.md)
 - [Retrieve session transcripts](manage-claude/compliance-sessions.md)
 - [Data residency](manage-claude/data-residency.md)
+- [Enterprise Admin API key scopes](manage-claude/enterprise-admin-api-key-scopes.md)
 - [Use a customer-managed key](manage-claude/enterprise-frontier-safeguards/customer-managed-keys.md)
 - [Customer-owned storage](manage-claude/enterprise-frontier-safeguards/customer-owned-storage.md)
 - [Manage customer-owned storage](manage-claude/enterprise-frontier-safeguards/external-storage-manage.md)
@@ -849,7 +852,11 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Usage and Cost API](manage-claude/usage-cost-api.md)
 - [User management](manage-claude/user-management.md)
 - [Send an end customer a link to the Verification Portal](manage-claude/user-profiles-verification-portal.md)
-- [User profiles for end-customer attribution](manage-claude/user-profiles.md)
+- [User profiles](manage-claude/user-profiles.md)
+- [Create user profiles and attribute requests](manage-claude/user-profiles/attribute-requests.md)
+- [How user profiles work](manage-claude/user-profiles/how-user-profiles-work.md)
+- [Manage user profiles](manage-claude/user-profiles/manage-profiles.md)
+- [Use user profiles on a cloud platform](manage-claude/user-profiles/platforms.md)
 - [Manage WIF with the Admin API](manage-claude/wif-admin-api.md)
 - [Use WIF with AWS](manage-claude/wif-providers/aws.md)
 - [Use WIF with Microsoft Entra ID](manage-claude/wif-providers/azure.md)

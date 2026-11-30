@@ -213,7 +213,7 @@ The response echoes your configuration and adds `id`, `type`, `version`, `create
 The `default_config` on the toolset shows its default [permission policy](permission-policies.md), `always_allow`, which applies unless you configure one.
 
 <Tip>
-  To use [fast mode](../build-with-claude/fast-mode.md), pass `model` (csharp, go: `Model`) as an object, for example: `{"id": "claude-opus-5-5", "speed": "fast"}`. Fast mode on Claude Opus 4.8 is deprecated. See the fast mode page’s [supported models](../build-with-claude/fast-mode.md#supported-models) for the models that support it on Claude Managed Agents.
+  To use [fast mode](../build-with-claude/fast-mode.md), pass `model` (csharp, go: `Model`) as an object, such as `{"id": "claude-opus-5-5", "speed": "fast"}`. Fast mode on Claude Opus 4.8 is deprecated. See [Availability of fast mode](../build-with-claude/fast-mode.md#feature-availability) for the models that support it on Claude Managed Agents.
 </Tip>
 
 <Tip>

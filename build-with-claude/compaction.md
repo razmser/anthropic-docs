@@ -40,6 +40,7 @@ Find these topics on other pages:
 * When no summary comes back: see [Handle a missing summary or an error](compaction-on-demand.md#when-no-summary-comes-back) on Compaction on demand.
 * How it fits with the rest of the API: see [Limits and interactions with other features](compaction-on-demand.md#how-it-fits-with-the-rest-of-the-api) on Compaction on demand.
 * Understanding usage: see [Count compaction usage](compaction-on-demand.md#understanding-usage) for on-demand compaction, or [Understanding usage](compaction-threshold.md#understanding-usage) for threshold compaction.
+* Message threads: see [Message threads](compaction-threshold.md#message-threads) on Compaction at a token threshold. Compaction on demand is not available with threads.
 * Compatibility: each kind has its own beta header, so each page has its own section: [API support for on-demand compaction](compaction-on-demand.md#availability-feature-support) and [API support for threshold compaction](compaction-threshold.md#availability-feature-support).
 
 Threshold compaction has its own page: [Compaction at a token threshold](compaction-threshold.md).

@@ -40,7 +40,7 @@ Anthropic recommends using the latest API version whenever possible.
     * [RBAC group members](beta/organization/rbac_groups/members/list.md), and the response to removing one, no longer return `group_id`. Use `rbac_group_id` instead.
     * [RBAC roles](beta/organization/rbac_roles/list.md) no longer return `name`. Use `display_name` instead.
     * [Organization](organization/rate_limits/list.md) and [workspace](organization/workspaces/rate_limits/list.md) rate-limit entries, and the response to [setting a workspace’s rate limits](organization/workspaces/rate_limits/update.md), no longer return `group_type`. Use `group.type` instead.
-    * [API keys](organization/api_keys/list.md) no longer return `workspace_id`. Use `scope.workspace_id` instead. It holds the ID of the key’s workspace, the Default Workspace included. An all-workspaces key has no `scope.workspace_id`.
+    * [API keys](organization/api_keys/list.md) no longer return `workspace_id`. Use `scope.workspace_id` instead. It holds the ID of the key’s workspace, the default workspace included. A key scoped to the organization has no `scope.workspace_id`.
 
   * Claude Enterprise Analytics API:
 

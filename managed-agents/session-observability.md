@@ -126,8 +126,8 @@ Session usage counts toward your organization’s totals on the [Usage](https://
 
 To see session usage by agent or by session, use the [Usage and Cost Analytics API](../manage-claude/usage-cost-analytics-api.md) and group by `agent_id` or `session_id`. Session usage also appears in the [usage report](../api/beta/organization/usage_report/retrieve_messages.md) from the legacy [Usage and Cost API](../manage-claude/usage-cost-api.md). To see which account it’s reported under, group that report by one of these fields:
 
-* **`account_id`:** The member who started the session. This covers sessions started in the Console or with a [personal key](../manage-claude/authentication.md#key-types) scoped to a single workspace.
-* **`service_account_id`:** An Anthropic-managed service account (`svac_...`). This covers sessions started with a workspace key or by a [deployment](scheduled-deployments.md). For this usage, `api_key_id` and `account_id` are `null`.
+* **`account_id`:** the ID of the member who started the session. This covers sessions started in the Console or with a [personal key](../manage-claude/api-keys.md#key-types) scoped to a single workspace.
+* **`service_account_id`:** the ID of an Anthropic-managed service account (`svac_...`). This covers sessions started with a workspace key or by a [deployment](scheduled-deployments.md). For this usage, `api_key_id` and `account_id` are `null`.
 
 Anthropic creates one of these service accounts in each workspace where sessions run. It isn’t listed with the service accounts that you create, and the Admin API’s service account endpoints don’t return it. On the **Usage** page, the **Account** filter lists it by its ID. When you set **Group by** to **API key**, its usage is labeled **Managed Agents**.
 

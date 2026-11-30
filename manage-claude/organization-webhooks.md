@@ -29,9 +29,9 @@ You need the following:
 
   * An [Admin API key](admin-api-keys.md).
   * An [OAuth bearer token](admin-api.md#oauth-bearer-token) with the `org:admin` scope.
-  * A [personal or service account key](authentication.md#key-types) that isn’t scoped to a workspace.
+  * A [personal or service account key](api-keys.md#key-types) scoped to the organization.
 
-With an Admin API key, you can make every request in [Manage endpoints](organization-webhooks.md#manage-endpoints). With an `org:admin` token, you can make the same requests. If the token is bound to a workspace other than your organization’s [Default Workspace](workspaces.md#how-workspaces-work), you can’t make any of them. With a personal or service account key, the requests you can make depend on the account’s [organization role](admin-api.md#organization-roles-and-permissions):
+With an Admin API key, you can make every request in [Manage endpoints](organization-webhooks.md#manage-endpoints). An `org:admin` token scoped to a workspace other than your organization’s [default workspace](workspaces.md#how-workspaces-work) can’t make any of them. With any other `org:admin` token, a personal key, or a service account key, the requests you can make depend on the account’s [organization role](admin-api.md#organization-roles-and-permissions):
 
 * To list or get webhook endpoints: `developer` or `admin`
 * To create, update, or delete webhook endpoints, or to replace a signing secret: `admin`
@@ -159,7 +159,7 @@ In these cases, you might miss one or both events:
 | No request uses the key within about a day of the last refusal | `external_key.recovered`, because Anthropic stops waiting for a success |
 | Your KMS has an outage or times out | Both events, because an outage isn’t a refusal |
 | Keys at several organizations start to fail at about the same time | Both events and the emails, because the cause might be Anthropic or a cloud provider |
-| [Your Default Workspace’s key](organization-webhooks.md#if-your-default-workspace-uses-an-encryption-key) fails, and it encrypts a value of your endpoint | Every event until the key works again, including its own `external_key.failed` |
+| [Your default workspace’s encryption key](organization-webhooks.md#if-your-default-workspace-uses-an-encryption-key) fails, and it encrypts your endpoint’s name, description, or signing secret | Every event until the key works again, including its own `external_key.failed` |
 
 Because you can miss either event, you might receive `external_key.failed` twice in a row, or `external_key.recovered` with no `external_key.failed` before it.
 
@@ -239,7 +239,7 @@ In these cases, you might miss one or both events:
 | The check reaches no result | Both events, until a check reaches a result | Unchanged |
 | The bucket failed before you added these events to an endpoint | `external_storage.failed` | `false` |
 | Buckets at several organizations, yours included, start failing on the same day | Both events and the emails | Usually `false` |
-| [Your Default Workspace’s key](organization-webhooks.md#if-your-default-workspace-uses-an-encryption-key) fails, and it encrypts a value of your endpoint | Every event until the key works again | Up to date |
+| [Your default workspace’s encryption key](organization-webhooks.md#if-your-default-workspace-uses-an-encryption-key) fails, and it encrypts your endpoint’s name, description, or signing secret | Every event until the key works again | Up to date |
 
 Two of these cases need a check of your own:
 
@@ -588,9 +588,9 @@ The response is the new endpoint, as shown in [Endpoint fields](organization-web
 
 If you have the `admin` organization role, you can instead manage endpoints for encryption key events and customer-owned storage events in the Claude Console. Use the **Organization** tab of the [Webhooks](https://platform.claude.com/settings/webhooks) page, which shows the signing secret once, when you create an endpoint or replace its secret.
 
-## If your Default Workspace uses an encryption key
+## If your default workspace uses an encryption key
 
-Anthropic stores your organization’s endpoints in your [Default Workspace](workspaces.md#how-workspaces-work). If that workspace uses a [customer-managed encryption key](cmek.md), Anthropic encrypts these values with the key:
+Anthropic stores your organization’s endpoints in your [default workspace](workspaces.md#how-workspaces-work). If that workspace uses a [customer-managed encryption key](cmek.md), Anthropic encrypts these values with the key:
 
 | Value | Requests that encrypt it |
 | ----- | ----- |
@@ -619,7 +619,7 @@ If you delete the key in your KMS, all of these failures are permanent, and you 
 A request returns a `400` if:
 
 * Its `url` doesn’t meet the rules in [Endpoint fields](organization-webhooks.md#endpoint-fields), or a create request lists no event types. The error message says what’s wrong.
-* Your organization has no Default Workspace.
+* Your organization has no default workspace.
 * It would give your organization more than 32 organization webhook endpoints.
 * Its `enabled_events` includes an event type that organization webhook endpoints don’t accept. The error message lists the accepted types.
 
