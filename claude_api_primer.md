@@ -115,7 +115,7 @@ Whether the API accepts a prefill depends on the model:
 * **Claude 4.5 and earlier models:** The API accepts a prefill unless the model is retired on the platform that you use. All requests to a retired model fail. To check a model’s status, see [Model deprecations](about-claude/model-deprecations.md).
 * **All other models:** The API returns a 400 error (see the [Prefill not supported](api/errors.md#prefill-not-supported) section of the Claude API errors page). Use one of the [alternatives to a prefill](claude_api_primer.md#alternatives-to-a-prefill) instead.
 
-Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](about-claude/model-deprecations.md#overview). Claude Sonnet 4.5 is deprecated on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](about-claude/model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](about-claude/model-deprecations.md#overview) set their own retirement schedules.
+Claude Opus 4.5 is deprecated on [Anthropic-operated platforms](about-claude/model-deprecations.md#overview). Claude Sonnet 4.5 is retired on the same platforms. For retirement dates and recommended replacements, see [Deprecation history](about-claude/model-deprecations.md#deprecation-history) on the Model deprecations page. [Partner-operated platforms](about-claude/model-deprecations.md#overview) set their own retirement schedules.
 
 The recommended replacements for Claude Opus 4.5 and Claude Sonnet 4.5 don’t accept a prefill.
 
@@ -325,7 +325,7 @@ The following models support thinking. In the list, “always on” means that y
 * Claude Opus 4.6 (`claude-opus-4-6`, adaptive or legacy manual thinking)
 * Claude Sonnet 4.6 (`claude-sonnet-4-6`, adaptive or legacy manual thinking)
 * Claude Opus 4.5 (`claude-opus-4-5-20251101`, [deprecated on Anthropic-operated platforms](about-claude/model-deprecations.md#overview), legacy manual thinking only)
-* Claude Sonnet 4.5 (`claude-sonnet-4-5-20250929`, [deprecated on Anthropic-operated platforms](about-claude/model-deprecations.md#overview), legacy manual thinking only)
+* Claude Sonnet 4.5 (retired, except on [Amazon Bedrock (`bedrock-runtime`)](build-with-claude/claude-on-amazon-bedrock-legacy.md#api-model-ids), legacy manual thinking only)
 * Claude Haiku 4.5 (`claude-haiku-4-5-20251001`, legacy manual thinking only)
 
 Claude Mythos Preview also supports thinking. See the [Configuring thinking](build-with-claude/thinking.md#configuring-thinking) section of the Thinking page.

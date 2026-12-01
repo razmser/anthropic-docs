@@ -6,7 +6,7 @@ description: Create a user profile for each end customer and send its ID on ever
 
 User profiles tell Anthropic which of your end customers each API request is for. That way, a safety enforcement action, such as a restriction or a ban, can apply to one end customer instead of your whole organization. If you aren’t sure that you need user profiles, see [How user profiles work](how-user-profiles-work.md).
 
-If you write the code that serves your end customers, you create a user profile for each one with `POST /v1/user_profiles`. You keep the opaque `uprof_` ID it returns and send it on every request you make for them.
+In the code that serves your end customers, you create a user profile for each one with `POST /v1/user_profiles`. You keep the opaque `uprof_` ID it returns and send it on every request you make for them.
 
 If you use Claude through a cloud platform, that platform determines which organization holds your user profiles and how you send their IDs. Read [Use user profiles on a cloud platform](platforms.md) before you create your first user profile.
 
@@ -15,8 +15,8 @@ If you use Claude through a cloud platform, that platform determines which organ
 You need the following:
 
 * **An organization for end-customer traffic:** Keep it separate from the one for your own usage. Separate workspaces in the same organization aren’t enough. Only the organization for end-customer traffic needs user profiles. To create another organization on the Claude API, see “How to create a new organization” in [Create and manage Workspaces in the Claude Console](https://support.claude.com/en/articles/9796807).
-* **Credentials for that organization:** To create and manage user profiles, use a [workload identity federation](../workload-identity-federation.md) or OAuth token with the `workspace:developer` scope, or an API key. A workload identity federation token is a short-lived Anthropic token that you get in exchange for one from your own identity provider. If the credential belongs to a person, they need the developer, admin, or owner role in the organization, because a workspace role isn’t enough. If it belongs to a service account, the developer or admin role in the organization or the workspace works. To send user profile IDs, any credential from that organization that can call the Messages API works. You don’t need an Admin API key.
-* **On a Microsoft Foundry deployment hosted on Anthropic, a linked organization:** Anthropic has to link the organization that holds your Foundry resource to the one that holds your user profiles. Until then, your Foundry requests can’t carry user profile IDs. See [If you use Microsoft Foundry](platforms.md#microsoft-foundry).
+* **Credentials for that organization:** To create and manage user profiles, use a [workload identity federation](../workload-identity-federation.md) or OAuth token with the `workspace:developer` scope, or a Developer API key. A workload identity federation token is a short-lived Anthropic token that you get in exchange for one from your own identity provider. The credential also needs [the developer role or higher](attribute-requests.md#which-role-a-credential-needs). A person needs it in the organization, because a workspace role isn’t enough. To send user profile IDs, any credential from that organization that can call the Messages API works. You don’t need an Admin API key.
+* **On a Microsoft Foundry deployment hosted on Anthropic, a linked organization:** The organization that holds your Foundry resource has to be linked to the one that holds your user profiles. Until then, your Foundry requests can’t carry those user profile IDs. See [If you use Microsoft Foundry](platforms.md#microsoft-foundry).
 
 ## Decide who gets a user profile
 
@@ -61,25 +61,27 @@ For more, see [What a user profile contains and how Anthropic uses it](how-user-
 
 ### Send the create request
 
-The cURL samples on this page send an access token from `ANTHROPIC_AUTH_TOKEN`, such as a [workload identity federation](../workload-identity-federation.md#authenticate-from-your-workload) token. Set that variable only in the shell where you run them, because it takes precedence over federation environment variables and federation profiles.
-
 This example creates a user profile for a company that buys API access from you, so it sets `access_type` to `passthrough`. For an `application` user profile, leave `access_type` out.
 
 <CodeGroup>
-  ```bash cURL
-  curl https://api.anthropic.com/v1/user_profiles \
-    -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
-    -H "anthropic-version: 2026-10-21" \
-    -H "content-type: application/json" \
-    -d '{
-      "name": "Acme Analytics, Inc.",
-      "access_type": "passthrough",
-      "external_user_details": {
-        "reference_id": "cust-8f2a1c",
-        "country": "US"
-      }
-    }'
-  ```
+  <CodeGroupItem>
+    This sample and others like it on this page send an access token from `ANTHROPIC_AUTH_TOKEN`, such as a [workload identity federation](../workload-identity-federation.md#authenticate-from-your-workload) token. Set that variable only in the shell where you run them, because it takes precedence over federation environment variables and federation profiles.
+
+    ```bash cURL
+    curl https://api.anthropic.com/v1/user_profiles \
+      -H "Authorization: Bearer $ANTHROPIC_AUTH_TOKEN" \
+      -H "anthropic-version: 2026-10-21" \
+      -H "content-type: application/json" \
+      -d '{
+        "name": "Acme Analytics, Inc.",
+        "access_type": "passthrough",
+        "external_user_details": {
+          "reference_id": "cust-8f2a1c",
+          "country": "US"
+        }
+      }'
+    ```
+  </CodeGroupItem>
 
   ```bash CLI
   ant user-profiles create \
@@ -227,7 +229,7 @@ Store the `id` on your customer record and have your service instances read it f
 
 Anthropic sets the following fields itself, so leave them out of your request:
 
-* `programs`: The end customer’s status in each Anthropic program, such as the Cyber Verification Program. Attribution doesn’t use this field. For what its values mean, see [which programs apply to a user profile](../user-profiles-verification-portal.md#after-the-end-customer-links-the-profile).
+* `programs`: The end customer’s status in each Anthropic program that the API reports, such as the Cyber Verification Program. Attribution doesn’t use this field. For what its values mean, see [a user profile’s program statuses](../user-profiles-verification-portal.md#after-the-end-customer-links-the-profile).
 * `enforcement_status` and `enforcement_actions`: Restrictions or bans that Anthropic has open on the end customer. See [Check whether Anthropic has restricted or banned a user profile](manage-profiles.md#check-whether-anthropic-has-restricted-or-banned-a-profile).
 
 ### Register an existing customer base
@@ -367,15 +369,14 @@ Send the user profile’s `uprof_` ID, not your own ID for the end customer, in 
   ```
 </CodeGroup>
 
-Send the header the same way on [token counting](../../build-with-claude/token-counting.md), [Message Batches](../../build-with-claude/batch-processing.md), and [OpenAI SDK compatibility](../../cli-sdks-libraries/libraries/openai-sdk.md) requests. A batch’s header applies to every request in it, so put only one end customer’s requests in each batch.
+Send the header the same way on [token counting](../../build-with-claude/token-counting.md), [Message Batches](../../build-with-claude/batch-processing.md), and [OpenAI SDK compatibility](../../cli-sdks-libraries/libraries/openai-sdk.md) requests. A batch’s header applies to every request in it, so put only one end customer’s requests in [each batch](attribute-requests.md#if-you-send-a-batch).
 
 On Amazon Bedrock, the ID goes in the request body instead, and only on the [models that accept a user profile ID](platforms.md#amazon-bedrock-models). To find where the ID goes on each cloud platform, see [Use user profiles on a cloud platform](platforms.md).
 
 Here’s how the API handles the ID:
 
 * **No ID:** Anthropic counts the request as your own usage.
-* **A malformed ID or one your organization can’t use:** The Claude API rejects the request with a `400`. See [If a request returns a `400`](attribute-requests.md#if-a-request-returns-a-400).
-* **An ID on a batch:** When you create the batch, the API checks only the ID’s format, unless the workspace has a user profile attached. See [If you send a batch](attribute-requests.md#if-you-send-a-batch).
+* **A malformed or unrecognized ID:** The Claude API rejects the request with a `400`. See [If a request returns a `400`](attribute-requests.md#if-a-request-returns-a-400).
 
 To bill a user profile’s requests to that customer’s own Claude organization, see [Linked billing](../oauth-apps/linked-billing.md).
 
@@ -385,20 +386,24 @@ A company’s user profile identifies the company, not the person a request come
 
 ## Rules and special cases
 
+### Which role a credential needs
+
+These rules apply to a credential that creates or manages user profiles. If the credential belongs to a person, they need the developer, admin, owner, or primary owner role in the organization. If the credential belongs to a service account, the developer or admin role in the organization or the workspace works.
+
 ### If a workspace has a user profile attached
 
 Once a workspace has a user profile attached, every inference request through it must carry that user profile’s ID. The API rejects a request with a different ID or none. You attach a user profile by setting `user_profile_id` in [Create Workspace](../../api/organization/workspaces/create.md) or [Update Workspace](../../api/organization/workspaces/update.md). Only deleting the user profile clears the attachment.
 
 ### If a request returns a `400`
 
-The Claude API and Claude Platform on AWS check the ID on every request. So do Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry deployments [hosted on Anthropic](../../build-with-claude/claude-in-microsoft-foundry.md#hosting-options). If the check fails, they return a `400` error of type `invalid_request_error`. The check fails in cases such as these:
+The Claude API and Claude Platform on AWS check the ID on every request. So do Claude Models on Google Cloud (Anthropic managed) and Microsoft Foundry deployments [hosted on Anthropic](../../build-with-claude/claude-in-microsoft-foundry.md#hosting-options). If the check fails, they return a `400` error of type `invalid_request_error`. The check can fail in cases such as these:
 
 * The ID is malformed.
-* The ID belongs to another organization, including one of yours on another platform, such as Claude Platform on AWS.
-* The request goes to a Microsoft Foundry deployment hosted on Anthropic before [Anthropic links the organization that holds your Foundry resource](platforms.md#microsoft-foundry) to the organization that created the user profile.
+* Outside Microsoft Foundry, the request comes from one organization, and another organization created the user profile. This can happen even if both organizations are yours, such as one on the Claude API and one on Claude Platform on AWS. To avoid that, create the user profile and send its ID from the same organization.
+* On a Microsoft Foundry deployment hosted on Anthropic, [the organization that holds your Foundry resource isn’t linked](platforms.md#microsoft-foundry) to the one that created the user profile.
 
 For Claude Models on Google Cloud (Google managed) and Amazon Bedrock, see [How each platform checks the ID](platforms.md#how-each-platform-checks-the-id).
 
 ### If you send a batch
 
-Unless the workspace has a [user profile attached](attribute-requests.md#if-a-workspace-has-a-profile-attached), creating a message batch checks only the ID’s format, not whether the ID belongs to your organization. If a well-formed ID doesn’t belong to the organization that sends the batch, the batch is still created. Each request in it then fails with an `errored` result that contains an `invalid_request_error`.
+Unless the workspace has a [user profile attached](attribute-requests.md#if-a-workspace-has-a-profile-attached), creating a message batch checks only the ID’s format. If a well-formed ID would fail the [rest of the check](attribute-requests.md#if-a-request-returns-a-400), the batch is still created. Each request in it then fails with an `errored` result that contains an `invalid_request_error`.

@@ -39,7 +39,7 @@ You need a [client SDK](../../cli-sdks-libraries/overview.md) for your language,
         For Linux environments, download the release binary directly.
 
         ```bash
-        VERSION=2.14.0
+        VERSION=2.15.0
         OS=$(uname -s | tr '[:upper:]' '[:lower:]')
         case $(uname -m) in
           x86_64) ARCH=amd64 ;;
@@ -114,7 +114,7 @@ To run the CLI examples, install the CLI:
     For Linux environments, download the release binary directly.
 
     ```bash
-    VERSION=2.14.0
+    VERSION=2.15.0
     OS=$(uname -s | tr '[:upper:]' '[:lower:]')
     case $(uname -m) in
       x86_64) ARCH=amd64 ;;

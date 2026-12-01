@@ -131,7 +131,7 @@ Only Claude Sonnet 4.5 and Claude Haiku 4.5 have **context awareness:** these mo
 
 No other model receives these tags. To give a model an explicit budget, use [task budgets](task-budgets.md) on a [model that supports them](task-budgets.md#feature-support). Task budgets are in beta.
 
-Claude Sonnet 4.5 is deprecated on [Anthropic-operated platforms](../about-claude/model-deprecations.md#overview). For its retirement date and recommended replacement, see [Model deprecations](../about-claude/model-deprecations.md#2026-09-30-claude-sonnet-4-5-model). [Partner-operated platforms](../about-claude/model-deprecations.md#overview) set their own retirement schedules.
+Claude Sonnet 4.5 is retired on [Anthropic-operated platforms](../about-claude/model-deprecations.md#overview). For its retirement date and recommended replacement, see [Model deprecations](../about-claude/model-deprecations.md#2026-09-30-claude-sonnet-4-5-model). [Partner-operated platforms](../about-claude/model-deprecations.md#overview) set their own retirement schedules.
 
 ### How it works
 

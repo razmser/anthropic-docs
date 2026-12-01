@@ -26,7 +26,6 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock:
@@ -2016,7 +2015,10 @@ PDF support is available on every model and eligible for zero data retention and
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) |
+| Available<sup>1</sup> | [Amazon Bedrock](claude-in-amazon-bedrock.md) |
+
+1. Base64 sources only.
 
 ### Data handling
 

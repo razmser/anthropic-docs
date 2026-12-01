@@ -12,6 +12,19 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
   For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
 </Tip>
 
+### December 1, 2026
+
+* We’ve launched [Claude Managed Agents](../managed-agents/overview.md) in beta on Amazon Bedrock. AWS operates it and bills your usage, and AWS IAM controls access. See [Claude in Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md#claude-managed-agents).
+
+### November 30, 2026
+
+* The [Claude Enterprise Analytics API](../manage-claude/analytics-api.md) now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at `GET /v1/organizations/analytics/projects`. The classic project usage endpoint reports classic projects only. See [How metrics are defined](../manage-claude/analytics-api.md#how-metrics-are-defined).
+* We’ve retired the Claude Sonnet 4.5 model (`claude-sonnet-4-5-20250929` and `claude-sonnet-4-5`) on the Claude API. All requests to this model on the Claude API will now return an error. We recommend upgrading to Claude Sonnet 5.5. See [Migrating from Claude Sonnet 4.5 or earlier](../models/sonnet-5-5/migration-guide.md#migrating-from-sonnet-45). To check which dates apply on other platforms, see [Model deprecations](../about-claude/model-deprecations.md).
+* The [Compliance API](../manage-claude/compliance-api.md) now covers the new projects experience, in beta for Claude Enterprise organizations. The project endpoints return these projects with `is_coordinated` set to `true` and IDs that start with `chan_`, and the remote session endpoints return their sessions. A new `project_ids[]` filter on the remote session list returns the sessions of the projects that you name, and takes only these projects’ IDs. See [The new projects experience](../manage-claude/compliance-content-data.md#the-new-projects-experience).
+* We’ve removed [fast mode](../build-with-claude/fast-mode.md) for Claude Opus 4.8. Requests to `claude-opus-4-8` with `speed: "fast"` now return an error. Claude Opus 4.8 itself remains available. To stay on it, remove `speed` from your requests to that model. To continue using fast mode, migrate to Claude Opus 5.5 and keep `speed: "fast"`. See [Migrating to Claude Opus 5.5 from Claude Opus 4.8](../models/opus-5-5/migration-guide.md#migrating-from-claude-opus-4-8) and [Availability of fast mode](../build-with-claude/fast-mode.md#feature-availability).
+* In Claude Managed Agents, update each agent that sets `speed: "fast"` on Claude Opus 4.8 (see [Update semantics](../managed-agents/agent-setup.md#update-semantics)). To stay on that model, send a `model` object that leaves out `speed` and repeats the settings that you want to keep. The update creates a new agent version. To use that version, make the same changes as in [When a model is retired](../managed-agents/migration.md#when-a-model-is-retired).
+* If your fast mode requests can fall back to Claude Opus 4.8, check that model’s fallback entry. [Fallback for fast mode requests](../build-with-claude/refusals-and-fallback.md#falling-back-from-fast-mode) says what to set for `speed` with server-side fallback and with the SDK middleware.
+
 ### November 23, 2026
 
 * A fix is live for an undercount of web searches in the [List User Activity](../api/beta/organization/analytics/users/list.md) endpoint of the [Claude Enterprise Analytics API](../manage-claude/analytics-api.md). The top-level `web_search_count` did not count every search tool that Claude uses in chats, so it left out some searches. It now includes them, so it can be higher. Most of the added searches come from [Chat and Cowork unified](../manage-claude/analytics-api.md#how-metrics-are-defined).

@@ -12,11 +12,8 @@ featureMetadata:
     - claude-mythos-5-2
     - claude-opus-5-5
     - claude-opus-5
-    - claude-opus-4-8
   supportedPlatforms:
-    Claude API:
-      availability: stable
-      note: 'Removal date: November 30, 2026. After removal, requests to `claude-opus-4-8` with `speed: "fast"` will return an error. To continue using fast mode, migrate to Claude Opus 5.5. See [Migrating to Claude Opus 5.5 from Claude Opus 4.8](../models/opus-5-5/migration-guide.md#migrating-from-claude-opus-4-8).'
+    Claude API: stable
     Claude Models on Google Cloud (Anthropic managed): stable
     Claude Models on Google Cloud (Google managed): stable
     Microsoft Foundry:
@@ -31,7 +28,7 @@ featureMetadata:
 * **Messages API**: Set `speed: "fast"` on the request.
 * **Managed Agents**: Set `speed` on the agent’s model object, for example `{"id": "claude-opus-5-5", "speed": "fast"}`.
 
-Fast mode delivers up to 2.5x higher output tokens per second at premium pricing. Set `speed: "fast"` on your request to opt in. Fast mode is available on Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. Fast mode is in research preview on Claude Opus 5 and [deprecated on Claude Opus 4.8](fast-mode.md#feature-availability).
+Fast mode delivers up to 2.5x higher output tokens per second at premium pricing. Set `speed: "fast"` on your request to opt in. Fast mode is available on Claude Fable 5.2, Claude Mythos 5.2, and Claude Opus 5.5. Fast mode is in research preview on Claude Opus 5.
 
 ## How fast mode works
 
@@ -211,7 +208,7 @@ On [Claude in Microsoft Foundry](claude-in-microsoft-foundry.md), fast mode has 
 | Claude Mythos 5.2 | `claude-mythos-5-2-fast` |
 | Claude Opus 5.5 | `claude-opus-5-5-fast` |
 
-A request that sets `speed` on a deployment of the standard model, such as `claude-opus-5-5`, returns an error.
+A deployment returns an error for a `speed` value it does not support, even if the model supports that speed. For example, a `claude-opus-5-5` deployment rejects `"fast"`, so use `claude-opus-5-5-fast` instead.
 
 ## Rate limits
 
@@ -702,7 +699,7 @@ Fast mode is priced at a multiplier on standard rates across the full context wi
 | Claude Fable 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Mythos 5.2 | $16 USD / MTok | $80 USD / MTok |
 | Claude Opus 5.5 | $8 USD / MTok | $40 USD / MTok |
-| Claude Opus 5 / Claude Opus 4.8 | $10 USD / MTok | $50 USD / MTok |
+| Claude Opus 5 | $10 USD / MTok | $50 USD / MTok |
 
 Fast mode pricing stacks with other pricing modifiers:
 
@@ -713,7 +710,7 @@ For complete pricing details, see the [Pricing](../about-claude/pricing.md#fast-
 
 ## Availability
 
-Fast mode is available or in research preview or deprecated on select models and eligible for zero data retention and HIPAA readiness.
+Fast mode is available or in research preview on select models and eligible for zero data retention and HIPAA readiness.
 
 ### API support
 
@@ -733,10 +730,8 @@ To access fast mode on Claude Opus 5, contact your account manager or [join the 
 | Available | Claude API, [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) | [Claude Opus 5.5](../models/opus-5-5/overview.md) |
 | Available<sup>1</sup> | [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md) | [Claude Opus 5.5](../models/opus-5-5/overview.md) |
 | Research preview | Claude API | [Claude Opus 5](../models/opus-5/overview.md) |
-| Deprecated<sup>2</sup> | Claude API | [Claude Opus 4.8](../models/opus-4-8/overview.md) |
 
 1. On Microsoft Foundry, fast mode has its own model IDs, which end in `-fast`. Send requests to a deployment of the fast mode model, and leave out `speed`.
-2. Removal date: November 30, 2026. After removal, requests to `claude-opus-4-8` with `speed: "fast"` will return an error. To continue using fast mode, migrate to Claude Opus 5.5. See [Migrating to Claude Opus 5.5 from Claude Opus 4.8](../models/opus-5-5/migration-guide.md#migrating-from-claude-opus-4-8).
 
 #### [Managed Agents](../managed-agents/overview.md)
 
@@ -747,9 +742,6 @@ To access fast mode on Claude Opus 5, contact your account manager or [join the 
 | ----- | ----- | ----- |
 | Available | Claude API, [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) | [Claude Opus 5.5](../models/opus-5-5/overview.md) |
 | Research preview | Claude API | [Claude Opus 5](../models/opus-5/overview.md) |
-| Deprecated<sup>1</sup> | Claude API | [Claude Opus 4.8](../models/opus-4-8/overview.md) |
-
-1. Removal date: November 30, 2026. After removal, requests to `claude-opus-4-8` with `speed: "fast"` will return an error. To continue using fast mode, migrate to Claude Opus 5.5. See [Migrating to Claude Opus 5.5 from Claude Opus 4.8](../models/opus-5-5/migration-guide.md#migrating-from-claude-opus-4-8).
 
 ### Required beta headers
 
@@ -759,7 +751,7 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Header | APIs | Models |
 | ----- | ----- | ----- |
-| `fast-mode-2026-02-01` | [Messages API](working-with-messages.md) | [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md) |
+| `fast-mode-2026-02-01` | [Messages API](working-with-messages.md) | [Claude Opus 5](../models/opus-5/overview.md) |
 
 ### Data handling
 

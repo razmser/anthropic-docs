@@ -30,9 +30,9 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: beta
+    Amazon Bedrock: beta
     Claude Platform on AWS: beta
     Claude Models on Google Cloud (Anthropic managed): beta
 ---
@@ -89,6 +89,10 @@ You also give up these cloud environment features:
 * [Repository skill discovery](skills.md#load-skills-from-a-github-repository).
 * [Environment variable credentials](vaults.md#add-a-credential) in vaults.
 * The [preinstalled runtimes and packages](cloud-sandboxes-reference.md) of a cloud sandbox. A self-hosted sandbox has whatever your worker provides.
+
+## Differences on Amazon Bedrock
+
+If you use Claude Managed Agents through Amazon Bedrock, AWS operates the service. The agent’s built-in tools run in your own AWS account or on your own machine. To set that up, follow AWS’s documentation. See [Claude Managed Agents](../build-with-claude/claude-in-amazon-bedrock.md#claude-managed-agents) in the Claude in Amazon Bedrock guide.
 
 ## Differences on cloud platforms
 

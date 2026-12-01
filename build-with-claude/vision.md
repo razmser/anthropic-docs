@@ -23,12 +23,11 @@ featureMetadata:
     - claude-opus-4-6
     - claude-sonnet-4-6
     - claude-opus-4-5-20251101
-    - claude-sonnet-4-5-20250929
   supportedPlatforms:
     Claude API: stable
     Amazon Bedrock:
       availability: stable
-      note: Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
+      note: Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size. Base64 sources only.
     Amazon Bedrock (bedrock-runtime):
       availability: stable
       note: Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
@@ -1450,4 +1449,7 @@ Vision (images) is available on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Available | All supported platforms |
+| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) |
+| Available<sup>1</sup> | [Amazon Bedrock](claude-in-amazon-bedrock.md) |
+
+1. Base64 sources only.

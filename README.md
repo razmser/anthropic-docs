@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **972 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **992 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -78,6 +78,16 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Update Agent](api/beta/agents/update.md)
 - [Versions](api/beta/agents/versions.md)
 - [List Agent Versions](api/beta/agents/versions/list.md)
+- [Compliance](api/beta/compliance.md)
+- [Review](api/beta/compliance/review.md)
+- [Cases](api/beta/compliance/review/cases.md)
+- [List Review Cases](api/beta/compliance/review/cases/list.md)
+- [Respond to Review Case](api/beta/compliance/review/cases/respond.md)
+- [Get Review Case](api/beta/compliance/review/cases/retrieve.md)
+- [Items](api/beta/compliance/review/items.md)
+- [Get Review Item](api/beta/compliance/review/items/retrieve.md)
+- [Notices](api/beta/compliance/review/notices.md)
+- [List Review Notices](api/beta/compliance/review/notices/list.md)
 - [Deployment Runs](api/beta/deployment_runs.md)
 - [List Deployment Runs](api/beta/deployment_runs/list.md)
 - [Get Deployment Run](api/beta/deployment_runs/retrieve.md)
@@ -290,6 +300,12 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Download Plugin Version Archive](api/beta/organization/plugins/versions/download.md)
 - [List Plugin Versions](api/beta/organization/plugins/versions/list.md)
 - [Get Plugin Version](api/beta/organization/plugins/versions/retrieve.md)
+- [Providers](api/beta/organization/providers.md)
+- [Google](api/beta/organization/providers/google.md)
+- [Projects](api/beta/organization/providers/google/projects.md)
+- [Data Controls](api/beta/organization/providers/google/projects/data_controls.md)
+- [Get Google-Managed Project Data Controls](api/beta/organization/providers/google/projects/data_controls/retrieve.md)
+- [Update Google-Managed Project Data Controls](api/beta/organization/providers/google/projects/data_controls/update.md)
 - [Rate Limits](api/beta/organization/rate_limits.md)
 - [List Organization Rate Limits](api/beta/organization/rate_limits/list.md)
 - [RBAC Groups](api/beta/organization/rbac_groups.md)
@@ -432,6 +448,11 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Create Enrollment URL](api/beta/user_profiles/create_enrollment_url.md)
 - [Delete User Profile](api/beta/user_profiles/delete.md)
 - [List User Profiles](api/beta/user_profiles/list.md)
+- [Providers](api/beta/user_profiles/providers.md)
+- [Google](api/beta/user_profiles/providers/google.md)
+- [Data Controls](api/beta/user_profiles/providers/google/data_controls.md)
+- [Get Google-Managed Data Controls](api/beta/user_profiles/providers/google/data_controls/retrieve.md)
+- [Update Google-Managed Data Controls](api/beta/user_profiles/providers/google/data_controls/update.md)
 - [Get User Profile](api/beta/user_profiles/retrieve.md)
 - [Update User Profile](api/beta/user_profiles/update.md)
 - [Vaults](api/beta/vaults.md)
@@ -943,7 +964,6 @@ Generated files are replaced by the next successful sync. Original content belon
 - [What's new in Claude Opus 5.5](models/opus-5-5/whats-new-opus-5-5.md)
 - [Claude Opus 5](models/opus-5/overview.md)
 - [Models overview](models/overview.md)
-- [Claude Sonnet 4.5](models/sonnet-4-5/overview.md)
 - [Claude Sonnet 4.6](models/sonnet-4-6/overview.md)
 - [Claude Sonnet 5.5 migration guide](models/sonnet-5-5/migration-guide.md)
 - [Claude Sonnet 5.5](models/sonnet-5-5/overview.md)

@@ -528,8 +528,8 @@ This affects the C#, Go, Java, PHP, and Ruby SDKs and one CLI flag. In earlier v
     * `BetaManagedAgentsEventParamsOfUserToolConfirmation`
     * `BetaManagedAgentsEventParamsOfUserDefineOutcome`
     * `BetaManagedAgentsDeploymentInitialEventParamsOfUserDefineOutcome`
-    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAgents`
-    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAdvisors`
+    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAgents` (`BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAgent` in the latest version)
+    * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAdvisors` (`BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsAdvisor` in the latest version)
 
     These four took no other argument, so they are gone. Set the union’s field to a pointer to the empty struct, such as `BetaManagedAgentsEventParamsUnion{OfUserInterrupt: &anthropic.BetaManagedAgentsUserInterruptEventParams{}}`:
 
@@ -537,6 +537,15 @@ This affects the C#, Go, Java, PHP, and Ruby SDKs and one CLI flag. In earlier v
     * `BetaManagedAgentsMultiagentRosterEntryParamsOfBetaManagedAgentsMultiagentSelfs`
     * `BetaManagedAgentsCredentialNetworkingParamsOfUnrestricted`
     * `BetaOutputBehaviorParamOfCreateNew`
+
+    The [latest version of the Go SDK](../cli-sdks-libraries/sdks/go.md#installation) drops a stray `s` from the six beta union field names below, and from the constructors named after the first two. The other four have no constructor in v2. Older v2 versions keep the `s`, so if Go reports one of these names as `undefined` or as an `unknown field`, try the other spelling.
+
+    * `OfBetaManagedAgentsAgents` becomes `OfBetaManagedAgentsAgent`.
+    * `OfBetaManagedAgentsAdvisors` becomes `OfBetaManagedAgentsAdvisor`.
+    * `OfBetaManagedAgentsMultiagentSelfs` becomes `OfBetaManagedAgentsMultiagentSelf`.
+    * `OfBetaManagedAgentsAgentWithOverridess` becomes `OfBetaManagedAgentsAgentWithOverrides`.
+    * `OfBetaManagedAgentsModelConfigsEffortBetaManagedAgentsEffortLevel` becomes `OfBetaManagedAgentsModelConfigEffortBetaManagedAgentsEffortLevel`.
+    * `OfContainers` becomes `OfContainer` in the beta unions. `MessageCreateParamsContainerUnion` keeps `OfContainers`.
   </Tab>
 
   <Tab title="Java">
@@ -877,7 +886,7 @@ Authorization: Bearer <key>
 
 <Tabs exclude="shell:cURL">
   <Tab title="CLI">
-    If `--base-url` or `ANTHROPIC_BASE_URL` points `ant` at a proxy or gateway that reads `X-Api-Key`, change it to read the key from `Authorization`. `ant` has no flag or environment variable for adding a header of your own, so it can’t send `X-Api-Key`.
+    If `--base-url` or `ANTHROPIC_BASE_URL` points `ant` at a proxy or gateway that reads `X-Api-Key`, change it to read the key from `Authorization`. If you can’t change it, see [Custom headers](../cli-sdks-libraries/cli/using.md#custom-headers).
   </Tab>
 
   <Tab title="Python">
