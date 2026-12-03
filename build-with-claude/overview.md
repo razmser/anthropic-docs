@@ -74,7 +74,9 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | [Vision (images)](vision.md) | Claude can read and analyze images that you send to it. |
 | [Web domain restrictions](../managed-agents/tools-web-restrictions.md) | Lists of allowed or blocked domains that control which sites the web search and web fetch tools can reach. |
 | [Web fetch tool](../agents-and-tools/tool-use/web-fetch-tool.md) | A server tool that lets Claude get the full content of web pages and PDF documents at given URLs. |
+| ↳ [Dynamic filtering](../agents-and-tools/tool-use/web-fetch-tool.md#dynamic-filtering) | Claude writes and runs code that filters fetched content before it reaches the context window. |
 | [Web search tool](../agents-and-tools/tool-use/web-search-tool.md) | A server tool that lets Claude search the web for current information. |
+| ↳ [Dynamic filtering](../agents-and-tools/tool-use/web-search-tool.md#dynamic-filtering) | Claude writes and runs code that filters search results before they reach the context window. |
 
 ## Messages API features
 

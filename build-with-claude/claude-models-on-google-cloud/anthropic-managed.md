@@ -608,7 +608,9 @@ The [Messages API](../../api/messages/create.md), the [Models API](../../api/mod
 * [Vision (images)](../vision.md)
 * [Web domain restrictions](../../managed-agents/tools-web-restrictions.md)
 * [Web fetch tool](../../agents-and-tools/tool-use/web-fetch-tool.md)
+  * [Dynamic filtering](../../agents-and-tools/tool-use/web-fetch-tool.md#dynamic-filtering)
 * [Web search tool](../../agents-and-tools/tool-use/web-search-tool.md)
+  * [Dynamic filtering](../../agents-and-tools/tool-use/web-search-tool.md#dynamic-filtering)
 
 ### Claude Managed Agents
 

@@ -43,6 +43,7 @@ Claude Opus 5.5 is built for long-running agentic coding and knowledge work. Typ
 | :---- | :---- |
 | Claude API | `claude-opus-5-5` |
 | [Amazon Bedrock](../../build-with-claude/claude-in-amazon-bedrock.md) | `anthropic.claude-opus-5-5` |
+| [Amazon Bedrock (bedrock-runtime)](../../build-with-claude/claude-on-amazon-bedrock-legacy.md) | `global.anthropic.claude-opus-5-5` |
 | [Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md) | `claude-opus-5-5` |
 | [Microsoft Foundry](../../build-with-claude/claude-in-microsoft-foundry.md) | `claude-opus-5-5` |
 | [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md) | `claude-opus-5-5` |
@@ -82,7 +83,7 @@ Claude Opus 5.5 is built for long-running agentic coding and knowledge work. Typ
 | [Status](../../about-claude/model-deprecations.md) | Active (latest) |
 | Released | September 22, 2026 |
 | Retirement | Not sooner than September 22, 2027 |
-| Platforms | Claude API, [Amazon Bedrock](../../build-with-claude/claude-in-amazon-bedrock.md), [Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](../../build-with-claude/claude-in-microsoft-foundry.md), [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
+| Platforms | Claude API, [Amazon Bedrock](../../build-with-claude/claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](../../build-with-claude/claude-on-amazon-bedrock-legacy.md), [Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](../../build-with-claude/claude-in-microsoft-foundry.md), [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
 
 ## Good to know
 

@@ -4576,7 +4576,7 @@ For ZDR eligibility across all features, see [API and data retention](../manage-
 
 ## Audit logging
 
-If your organization has the [Compliance API](../manage-claude/compliance-api.md) enabled, its [Activity Feed](../manage-claude/compliance-activity-feed.md) records the creation and deletion of Skills and Skill versions made with a Claude API key or from the Claude Console. Operations that occur while the Compliance API is off are not recorded and cannot be recovered later, so [set up the Compliance API](../manage-claude/compliance-api-access.md) before you rely on this audit trail.
+When your organization’s [Compliance API](../manage-claude/compliance-api.md) is on, its [Activity Feed](../manage-claude/compliance-activity-feed.md) records the creation and deletion of Skills and Skill versions. This covers changes from the Claude Console, a [CLI sign-in](../manage-claude/authentication.md#sign-in-with-the-cli), or a [Developer API key](../manage-claude/api-keys.md). Operations that occur while the Compliance API is off aren’t recorded and can’t be recovered. [Set up the Compliance API](../manage-claude/compliance-api-access.md) before you rely on this audit trail.
 
 On the following platforms, turn on the cloud provider’s logs to audit Skills API requests:
 

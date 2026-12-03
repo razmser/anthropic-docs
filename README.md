@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **992 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **993 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -890,6 +890,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Workload Identity Federation](manage-claude/workload-identity-federation.md)
 - [Workspaces](manage-claude/workspaces.md)
 - [Define your agent](managed-agents/agent-setup.md)
+- [Claude Managed Agents for Amazon Bedrock](managed-agents/amazon-bedrock.md)
 - [Session budgets](managed-agents/budgets.md)
 - [Choosing an agent environment](managed-agents/choosing-an-environment.md)
 - [Cloud sandbox reference](managed-agents/cloud-sandboxes-reference.md)

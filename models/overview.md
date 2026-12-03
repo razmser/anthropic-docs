@@ -89,7 +89,7 @@ Older models might still be available, but where possible, you should default to
 | [Claude Sonnet 5](sonnet-5/overview.md) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
 | [Claude Sonnet 4.6](sonnet-4-6/overview.md) | 1M tokens | 128K tokens | $3 / MTok | $15 / MTok |
 | Claude Sonnet 4.5 ([retired, except on Amazon Bedrock (bedrock-runtime)](../about-claude/model-deprecations.md)) | 200K tokens | 64K tokens | $3 / MTok | $15 / MTok |
-| Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed) and Bedrock](../about-claude/model-deprecations.md)) | 200K tokens | 64K tokens | $3 / MTok | $15 / MTok |
+| Claude Sonnet 4 ([retired, except on Claude Models on Google Cloud (Google managed)](../about-claude/model-deprecations.md)) | 200K tokens | 64K tokens | $3 / MTok | $15 / MTok |
 | [Claude Haiku 4.5](haiku-4-5/overview.md) | 200K tokens | 64K tokens | $1 / MTok | $5 / MTok |
 
 * **MTok:** Million tokens. $5 / MTok is $5 for every million tokens.

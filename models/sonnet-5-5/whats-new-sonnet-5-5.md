@@ -145,8 +145,15 @@ Claude Sonnet 5.5 has the same prices as Claude Sonnet 5, except for prompt cach
 Claude Sonnet 5.5 is available on:
 
 * **Claude API:** all customers, as `claude-sonnet-5-5`
-* **AWS:** [Claude in Amazon Bedrock](../../build-with-claude/claude-in-amazon-bedrock.md), as `anthropic.claude-sonnet-5-5`, and [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), as `claude-sonnet-5-5`
+
+* **AWS:**
+
+  * [Claude on Amazon Bedrock (`bedrock-runtime`)](../../build-with-claude/claude-on-amazon-bedrock-legacy.md), as `global.anthropic.claude-sonnet-5-5` or with a [regional prefix](../../build-with-claude/claude-on-amazon-bedrock-legacy.md#api-model-ids)
+  * [Claude in Amazon Bedrock (`bedrock-mantle`)](../../build-with-claude/claude-in-amazon-bedrock.md), as `anthropic.claude-sonnet-5-5` in the regions that [AWS’s model card for Claude Sonnet 5.5](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-5.html) lists for that endpoint
+  * [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), as `claude-sonnet-5-5`
+
 * **Google Cloud:** [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md), as `claude-sonnet-5-5`, and [Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md), as `claude-sonnet-5-5`
+
 * **Microsoft Foundry:** [Claude in Microsoft Foundry](../../build-with-claude/claude-in-microsoft-foundry.md), as `claude-sonnet-5-5`
 
 ## Migrate from Claude Sonnet 5

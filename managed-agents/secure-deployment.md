@@ -10,7 +10,7 @@ featureMetadata:
   betaHeader: managed-agents-2026-04-01
   zdr:
     eligibility: not-eligible
-    note: Not eligible for ZDR, except for self-hosted Managed Agents. Sessions are stateful resources; transcripts persist until you delete them.
+    note: Not eligible for ZDR, except for self-hosted Managed Agents under Legacy ZDR. Sessions are stateful resources; transcripts persist until you delete them.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -50,7 +50,7 @@ This guide lists the settings that limit what an agent on Claude Managed Agents 
 | [Give the agent the smallest tool set](secure-deployment.md#give-the-agent-the-smallest-tool-set) | `default_config.enabled` (java, php: `defaultConfig.enabled`; csharp, go: `DefaultConfig.Enabled`) on the agent toolset | `false`, then enable the tools the agent needs |
 | [Keep untrusted input away from powerful tools](secure-deployment.md#keep-untrusted-input-away-from-powerful-tools) | Which tools and credentials an agent holds when it reads untrusted input | No agent that reads untrusted input has a tool on `always_allow` that writes files, runs commands, or changes records |
 | [Set limits and a way to stop](secure-deployment.md#set-limits-and-a-way-to-stop) | `budget` (csharp, go: `Budget`) on each session and deployment | A cap sized to what you expect a run to cost |
-| [Limit where your Claude API keys work](secure-deployment.md#limit-where-your-claude-api-keys-work) | Your organization’s IP allowlist, which limits where your requests can come from | Optional, if your requests come from fixed public IP addresses that you control. Add every network first, because one you leave off loses access to covered endpoints and the Claude Console |
+| [Limit the IP addresses your requests can come from](secure-deployment.md#limit-the-ip-addresses-your-requests-can-come-from) | Your organization’s IP allowlist, which an organization admin sets up | Optional. Consider it if you use the [first-party Claude API](../api/overview.md#claude-api-vs-cloud-platforms) and your organization’s requests come from fixed public IP addresses that you control. Addresses you miss can be locked out |
 | [Optionally have an offline reviewer read every transcript](secure-deployment-monitoring.md#optionally-have-an-offline-reviewer-read-every-transcript) | An offline review job you run that reads each session’s events | Optional. A review of each session that went idle or terminated, on a schedule |
 | [Monitor sessions and review retention](secure-deployment-monitoring.md#monitor-sessions-and-review-retention) | Webhooks and session deletion | An alert when a session goes idle, reaches its budget, or terminates, and a check of why it went idle. Store the events you want to keep in your own logs, and delete sessions you no longer need |
 
@@ -871,11 +871,16 @@ A budget caps spending, but it does not limit what the agent does before the cap
 
 See [Session budgets](budgets.md), [Session operations](session-operations.md#archiving-a-session), and [Scheduled deployments](scheduled-deployments.md#managing-deployment-lifecycle).
 
-## Limit where your Claude API keys work
+## Limit the IP addresses your requests can come from
 
-If your requests come from fixed public IP addresses that you control, an organization admin can turn on [IP allowlisting](../manage-claude/ip-allowlist.md), which is in beta. [Covered endpoints](../manage-claude/ip-allowlist.md#where-the-allowlist-applies), including those for agents, sessions, and vaults, then reject API key and Workload Identity Federation requests from unlisted addresses. This makes a leaked key much harder to use.
+Consider [IP allowlisting](../manage-claude/ip-allowlist.md), which is in beta, if your organization’s requests come from fixed public IP addresses that you control. With it on, [covered endpoints](../manage-claude/ip-allowlist.md#where-the-allowlist-applies), including those for agents, sessions, and vaults, reject requests from unlisted addresses. On the covered Managed Agents endpoints, that includes requests with an API key or with an access token from [Workload Identity Federation](../manage-claude/workload-identity-federation.md). This makes a leaked key or token much harder to use on those endpoints.
 
-The allowlist covers your entire organization and the Claude Console, so the admin must first [add every network your organization uses](../manage-claude/ip-allowlist.md#avoid-locking-yourself-out). These are easy to miss:
+The allowlist applies to your entire organization, so an address left off the list loses access to the covered endpoints and the Claude Console. To [avoid a lockout](../manage-claude/ip-allowlist.md#avoid-locking-yourself-out), follow these steps:
+
+1. Collect the public IPv4 and IPv6 addresses or ranges that traffic leaves from, for every network your organization uses. Home and mobile addresses can change without notice.
+2. Have an organization admin [add all of them before saving the allowlist](../manage-claude/ip-allowlist.md#turn-on-the-allowlist).
+
+In step 1, these addresses are easy to miss:
 
 | Add the addresses of | If they are left out |
 | ----- | ----- |
@@ -887,7 +892,7 @@ Keep these points in mind:
 
 * **Agents:** The allowlist covers your requests, not the agents themselves. A session in a cloud environment has no address to add, even when a scheduled deployment starts it. You still need to [limit the network](secure-deployment.md#limit-the-network).
 * **Keys in a sandbox:** Do not rely on the allowlist to contain an agent that holds a Claude API key or Claude API access token. [Keep both away from the agent](secure-deployment.md#keep-credentials-in-vaults), even in a vault.
-* **Platforms:** IP allowlisting is not available on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS.
+* **Platforms:** For Managed Agents, IP allowlisting works only on the [first-party Claude API](../api/overview.md#claude-api-vs-cloud-platforms).
 
 See [IP allowlisting limitations](../manage-claude/ip-allowlist.md#limitations).
 

@@ -880,6 +880,7 @@
     "manage-claude/workload-identity-federation.md": "https://platform.claude.com/docs/en/manage-claude/workload-identity-federation.md",
     "manage-claude/workspaces.md": "https://platform.claude.com/docs/en/manage-claude/workspaces.md",
     "managed-agents/agent-setup.md": "https://platform.claude.com/docs/en/managed-agents/agent-setup.md",
+    "managed-agents/amazon-bedrock.md": "https://platform.claude.com/docs/en/managed-agents/amazon-bedrock.md",
     "managed-agents/budgets.md": "https://platform.claude.com/docs/en/managed-agents/budgets.md",
     "managed-agents/choosing-an-environment.md": "https://platform.claude.com/docs/en/managed-agents/choosing-an-environment.md",
     "managed-agents/cloud-sandboxes-reference.md": "https://platform.claude.com/docs/en/managed-agents/cloud-sandboxes-reference.md",
