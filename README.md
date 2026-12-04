@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **993 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **996 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -784,11 +784,14 @@ Generated files are replaced by the next successful sync. Original content belon
 - [PHP SDK](cli-sdks-libraries/sdks/php.md)
 - [Python SDK](cli-sdks-libraries/sdks/python.md)
 - [Ruby SDK](cli-sdks-libraries/sdks/ruby.md)
+- [Terraform provider](cli-sdks-libraries/sdks/terraform.md)
+- [Authenticate the Terraform provider](cli-sdks-libraries/sdks/terraform/authentication.md)
+- [How the Terraform provider behaves](cli-sdks-libraries/sdks/terraform/behavior.md)
+- [Operate the Terraform provider](cli-sdks-libraries/sdks/terraform/operations.md)
 - [TypeScript SDK](cli-sdks-libraries/sdks/typescript.md)
 - [Get your Claude API key](get-api-key.md)
 - [Get started with Claude](get-started.md)
-- [Documentation](home.md)
-- [Intro to Claude](intro.md)
+- [Start building with Claude](home.md)
 - [Verify Access Transparency events with the transparency log](manage-claude/access-transparency-log.md)
 - [Access Transparency](manage-claude/access-transparency.md)
 - [Admin API keys and tokens](manage-claude/admin-api-keys.md)

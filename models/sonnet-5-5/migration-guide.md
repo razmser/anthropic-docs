@@ -6,15 +6,29 @@ description: Switch to Claude Sonnet 5.5 from earlier Sonnet models or Claude Ha
 
 This guide lists the code changes for moving to Claude Sonnet 5.5 from Claude Sonnet 5, Claude Sonnet 4.6, Claude Sonnet 4.5, Claude Sonnet 4, Claude Sonnet 3.7, or Claude Haiku 4.5. Read the first two sections, then read down to the section for your current model. The [migration checklist](migration-guide.md#migration-checklist) lists every change by starting model.
 
-<Note>
-  This guide covers migrating [Messages API](../../build-with-claude/working-with-messages.md) code. If you use [Claude Managed Agents](../../managed-agents/overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../../managed-agents/migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
-</Note>
+Let Claude help you migrate your code
 
-Let Claude Code migrate your code for you
+Migrate an existing project:
 
 ```text
 /claude-api migrate this project to claude-sonnet-5-5
 ```
+
+Check what would break:
+
+```text
+/claude-api list what breaks moving to claude-sonnet-5-5. Don’t edit code.
+```
+
+Explain it:
+
+```text
+Read https://platform.claude.com/docs/en/models/sonnet-5-5/migration-guide and explain what changes moving to Claude Sonnet 5.5
+```
+
+<Note>
+  This guide covers migrating [Messages API](../../build-with-claude/working-with-messages.md) code. If you use [Claude Managed Agents](../../managed-agents/overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../../managed-agents/migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
+</Note>
 
 Claude Sonnet 5.5 has the same prices as Claude Sonnet 5, except for prompt cache reads, which cost $0.10 USD per million tokens, half the Claude Sonnet 5 rate. See [Pricing](../../about-claude/pricing.md). For its context window and output limits, see the [Claude Sonnet 5.5](overview.md) model page. For features and prompting, see [What’s new in Claude Sonnet 5.5](whats-new-sonnet-5-5.md#feature-support) and [Prompting Claude Sonnet 5.5](../../build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5.md).
 
