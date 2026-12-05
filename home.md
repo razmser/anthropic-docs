@@ -312,11 +312,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 4, 2026: [File checks for Inference hooks](release-notes/overview.md#inference-hooks-file-checks) — File checks for Inference hooks are in beta for Claude Enterprise organizations.
   * December 3, 2026: [Terraform provider](release-notes/overview.md#terraform-provider) — We’ve launched the Terraform provider in beta, so you can manage Claude Platform resources as code.
   * December 1, 2026: [Claude Managed Agents for Amazon Bedrock](release-notes/overview.md#claude-managed-agents-for-amazon-bedrock) — We’ve launched Claude Managed Agents in beta on Amazon Bedrock.
   * November 30, 2026: [The new projects experience in the Claude Enterprise Analytics API](release-notes/overview.md#analytics-api-new-projects-experience) — The Claude Enterprise Analytics API now reports daily usage of the new projects experience, in beta for Claude Enterprise organizations, at GET /v1/organizations/analytics/projects.
   * November 30, 2026: [Claude Sonnet 4.5 retirement](release-notes/overview.md#claude-sonnet-4-5-retirement) — We’ve retired the Claude Sonnet 4.5 model (claude-sonnet-4-5-20250929 and claude-sonnet-4-5) on the Claude API.
-  * November 30, 2026: [The new projects experience in the Compliance API](release-notes/overview.md#compliance-api-new-projects-experience) — The Compliance API now covers the new projects experience, in beta for Claude Enterprise organizations.
 
   [Release notes](release-notes/overview.md)
 

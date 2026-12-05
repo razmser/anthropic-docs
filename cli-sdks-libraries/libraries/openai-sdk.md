@@ -175,7 +175,7 @@ To use the OpenAI SDK compatibility feature, you need to:
   ```
 
   <CodeGroupItem language="PHP">
-    OpenAI has no official PHP SDK. To use Claude from PHP, use the [Anthropic SDK for PHP](../sdks/php.md) instead.
+    OpenAI has no official PHP SDK. To use Claude from PHP, use the Anthropic [PHP SDK](../sdks/php.md) instead.
   </CodeGroupItem>
 
   ```ruby Ruby
@@ -293,7 +293,7 @@ The OpenAI SDK has no `thinking` parameter, so the following example sends it as
   ```
 
   <CodeGroupItem language="PHP">
-    OpenAI has no official PHP SDK. To use Claude from PHP, use the [Anthropic SDK for PHP](../sdks/php.md) instead.
+    OpenAI has no official PHP SDK. To use Claude from PHP, use the Anthropic [PHP SDK](../sdks/php.md) instead.
   </CodeGroupItem>
 
   ```ruby Ruby

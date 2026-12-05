@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **996 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **999 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -174,6 +174,8 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Get Cost Over Time](api/beta/organization/analytics/cost_report/list.md)
 - [Plugins](api/beta/organization/analytics/plugins.md)
 - [Get Plugin Usage](api/beta/organization/analytics/plugins/list.md)
+- [Projects](api/beta/organization/analytics/projects.md)
+- [Get Project Usage](api/beta/organization/analytics/projects/list.md)
 - [Skills](api/beta/organization/analytics/skills.md)
 - [Get Skill Usage](api/beta/organization/analytics/skills/list.md)
 - [Summaries](api/beta/organization/analytics/summaries.md)
@@ -852,6 +854,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Enterprise Frontier Safeguards on Google Cloud's Agent Platform](manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform.md)
 - [Configure Inference hooks](manage-claude/inference-hooks-configuration.md)
 - [Develop an Inference hooks integration](manage-claude/inference-hooks-endpoint.md)
+- [File checks (beta)](manage-claude/inference-hooks-file-checks.md)
 - [Inference hooks](manage-claude/inference-hooks.md)
 - [IP allowlisting](manage-claude/ip-allowlist.md)
 - [OAuth endpoints and parameters](manage-claude/oauth-apps/endpoints-and-parameters.md)
