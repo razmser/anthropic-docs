@@ -14,7 +14,7 @@ If you use Claude through a cloud platform, that platform determines which organ
 
 You need the following:
 
-* **An organization for end-customer traffic:** Keep it separate from the one for your own usage. Separate workspaces in the same organization aren’t enough. Only the organization for end-customer traffic needs user profiles. To create another organization on the Claude API, see “How to create a new organization” in [Create and manage Workspaces in the Claude Console](https://support.claude.com/en/articles/9796807).
+* **An organization for end-customer traffic:** Keep it separate from the one for your own usage. Separate workspaces in the same organization aren’t enough. Only the organization for end-customer traffic needs user profiles. Before you create another organization, ask your account team or, if you don’t have one, [Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support).
 * **Credentials for that organization:** To create and manage user profiles, use a [workload identity federation](../workload-identity-federation.md) or OAuth token with the `workspace:developer` scope, or a Developer API key. A workload identity federation token is a short-lived Anthropic token that you get in exchange for one from your own identity provider. The credential also needs [the developer role or higher](attribute-requests.md#which-role-a-credential-needs). A person needs it in the organization, because a workspace role isn’t enough. To send user profile IDs, any credential from that organization that can call the Messages API works. You don’t need an Admin API key.
 * **On a Microsoft Foundry deployment hosted on Anthropic, a linked organization:** The organization that holds your Foundry resource has to be linked to the one that holds your user profiles. Until then, your Foundry requests can’t carry those user profile IDs. See [If you use Microsoft Foundry](platforms.md#microsoft-foundry).
 
@@ -65,7 +65,7 @@ This example creates a user profile for a company that buys API access from you,
 
 <CodeGroup>
   <CodeGroupItem>
-    This sample and others like it on this page send an access token from `ANTHROPIC_AUTH_TOKEN`, such as a [workload identity federation](../workload-identity-federation.md#authenticate-from-your-workload) token. Set that variable only in the shell where you run them. The SDK and the CLI also read it, and it takes precedence over federation environment variables and federation profiles.
+    This sample and others like it on this page send an access token from `ANTHROPIC_AUTH_TOKEN`, such as a [workload identity federation token](../workload-identity-federation.md#authenticate-from-your-workload). Set that variable only in the shell where you run them. The SDK and the CLI also read it, and it takes precedence over federation environment variables and federation profiles.
 
     ```bash cURL
     curl https://api.anthropic.com/v1/user_profiles \
@@ -73,7 +73,6 @@ This example creates a user profile for a company that buys API access from you,
       -H "anthropic-version: 2026-10-21" \
       -H "content-type: application/json" \
       -d '{
-        "name": "Acme Analytics, Inc.",
         "access_type": "passthrough",
         "external_user_details": {
           "reference_id": "cust-8f2a1c",
@@ -85,7 +84,6 @@ This example creates a user profile for a company that buys API access from you,
 
   ```bash CLI
   ant user-profiles create \
-    --name "Acme Analytics, Inc." \
     --access-type passthrough \
     --external-user-details '{reference_id: cust-8f2a1c, country: US}'
   ```
@@ -94,7 +92,6 @@ This example creates a user profile for a company that buys API access from you,
   client = anthropic.Anthropic()
 
   profile = client.user_profiles.create(
-      name="Acme Analytics, Inc.",
       access_type="passthrough",
       external_user_details={"reference_id": "cust-8f2a1c", "country": "US"},
   )
@@ -106,7 +103,6 @@ This example creates a user profile for a company that buys API access from you,
   const client = new Anthropic();
 
   const profile = await client.userProfiles.create({
-    name: "Acme Analytics, Inc.",
     access_type: "passthrough",
     external_user_details: { reference_id: "cust-8f2a1c", country: "US" }
   });
@@ -119,7 +115,6 @@ This example creates a user profile for a company that buys API access from you,
 
   var profile = await client.UserProfiles.Create(new()
   {
-      Name = "Acme Analytics, Inc.",
       AccessType = UserProfileAccessType.Passthrough,
       ExternalUserDetails = new()
       {
@@ -135,7 +130,6 @@ This example creates a user profile for a company that buys API access from you,
   client := anthropic.NewClient()
 
   profile, err := client.UserProfiles.New(context.Background(), anthropic.UserProfileNewParams{
-  	Name:       anthropic.String("Acme Analytics, Inc."),
   	AccessType: anthropic.UserProfileAccessTypePassthrough,
   	ExternalUserDetails: anthropic.UserProfileExternalUserDetailsParams{
   		ReferenceID: anthropic.String("cust-8f2a1c"),
@@ -158,7 +152,6 @@ This example creates a user profile for a company that buys API access from you,
       AnthropicClient client = AnthropicOkHttpClient.fromEnv();
 
       var params = UserProfileCreateParams.builder()
-          .name("Acme Analytics, Inc.")
           .accessType(UserProfileAccessType.PASSTHROUGH)
           .externalUserDetails(UserProfileExternalUserDetailsParams.builder()
               .referenceId("cust-8f2a1c")
@@ -176,7 +169,6 @@ This example creates a user profile for a company that buys API access from you,
   $client = new Client();
 
   $profile = $client->userProfiles->create(
-      name: 'Acme Analytics, Inc.',
       accessType: 'passthrough',
       externalUserDetails: ['referenceID' => 'cust-8f2a1c', 'country' => 'US'],
   );
@@ -188,7 +180,6 @@ This example creates a user profile for a company that buys API access from you,
   client = Anthropic::Client.new
 
   profile = client.user_profiles.create(
-    name: "Acme Analytics, Inc.",
     access_type: :passthrough,
     external_user_details: { reference_id: "cust-8f2a1c", country: "US" }
   )
@@ -203,7 +194,7 @@ You get the new user profile back, abridged here:
 {
   "type": "user_profile",
   "id": "uprof_011CZkZCu8hGbp5mYRQgUmz9",
-  "name": "Acme Analytics, Inc.",
+  "name": null,
   "access_type": "passthrough",
   "external_user_details": {
     "reference_id": "cust-8f2a1c",
@@ -382,7 +373,7 @@ To bill a user profile’s requests to that customer’s own Claude organization
 
 ### Identify one person within a company
 
-A company’s user profile identifies the company, not the person a request comes from. If a request comes from one person you can identify, also set [`metadata.user_id`](../../api/messages/create.md) on the Messages request to an identifier for them. That field sits in the request’s own `metadata` object, not in the user profile’s `metadata` field. The identifier is optional.
+A company’s user profile stands for the company, not the person a request comes from. If a request comes from one person you can identify, also set [`metadata.user_id`](../../api/messages/create.md) on the Messages request to an identifier for them. That field sits in the request’s own `metadata` object, not in the user profile’s `metadata` field. The identifier is optional.
 
 ## Rules and special cases
 

@@ -24,6 +24,8 @@ If your Claude Console sidebar doesn’t show **Account managed by AWS**, follow
 
   To scope them, see [IAM actions](../api/claude-platform-on-aws-iam-actions.md#encryption-keys).
 
+* If you got access through [Enterprise Frontier Safeguards](enterprise-frontier-safeguards/overview.md), you also need the [Compliance API](compliance-api-access.md#set-up-the-compliance-api) turned on and a workspace other than the Default Workspace. Otherwise, Anthropic can refuse to attach the key.
+
 * You have a workspace with no key attached, ideally a new one, because [existing data stays under Anthropic’s key](cmek-how-it-works.md#when-your-key-takes-effect). You need its compartment ID for the sample key policy.
 
 In the Claude Console, open the [Data retention](https://platform.claude.com/data-controls/retention) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](../api/organization/workspaces/retrieve.md) endpoint returns it as `compartment_id`.
@@ -200,6 +202,8 @@ Sign in to the Claude Console through AWS. To script this part instead, use the 
     <Warning>
       Attaching a key [can’t be undone](cmek-key-lifecycle.md#what-each-action-does). You can’t remove it from the workspace or replace it. If the key is deleted, Anthropic can’t recover the data it protects.
     </Warning>
+
+    Attaching a key also turns on [Access Transparency](enterprise-frontier-safeguards/human-review-and-access-transparency.md#check-access-transparency) for the workspace unless it’s already on. You can’t turn Access Transparency off.
 
     1. At the top of the Data retention page, select the workspace from the dropdown menu.
     2. Under **Encryption key**, select the key and click **Save**.

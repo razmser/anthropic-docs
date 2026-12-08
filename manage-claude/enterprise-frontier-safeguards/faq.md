@@ -34,7 +34,7 @@ To set up [Enterprise Frontier Safeguards](overview.md) (EFS), see [Setup guide]
   </Accordion>
 
   <Accordion title="Do I have to turn on EFS for my whole organization?">
-    No. On Claude Platform, getting access to EFS doesn’t turn EFS on for any workspace. Selecting EFS for one workspace doesn’t change your other workspaces. Access Transparency is an exception: once it’s on, it’s on for your whole organization, and you can’t turn it off. See [Check Access Transparency](human-review-and-access-transparency.md#check-access-transparency). If your organization has a Legacy ZDR arrangement, workspaces on **Legacy ZDR** stay there until you move them, as [Turn on EFS for a workspace](setup-console.md#turn-on-efs-for-a-workspace) describes. On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, create a new workspace instead, and select **Enterprise Frontier Safeguards** as you create it.
+    No. On Claude Platform, getting access to EFS doesn’t turn EFS on for any workspace. Selecting EFS for one workspace doesn’t change your other workspaces. Access Transparency is an exception on Claude Platform and Claude Models on Google Cloud (Anthropic managed): it turns on for your whole organization. You can’t turn it off. See [Check Access Transparency](human-review-and-access-transparency.md#check-access-transparency). If your organization has a Legacy ZDR arrangement, workspaces on **Legacy ZDR** stay there until you move them, as [Turn on EFS for a workspace](setup-console.md#turn-on-efs-for-a-workspace) describes. On Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, create a new workspace instead, and select **Enterprise Frontier Safeguards** as you create it.
 
     A request from a workspace on **Legacy ZDR** to a model that [requires 30-day data retention](../api-and-data-retention.md#model-specific-data-retention-requirements) fails with a 400 error unless Anthropic has authorized your organization to use it under Legacy ZDR. Send those requests from a workspace that uses EFS or Anthropic-managed storage instead.
   </Accordion>
@@ -126,7 +126,7 @@ To set up [Enterprise Frontier Safeguards](overview.md) (EFS), see [Setup guide]
 
 ## EFS on Claude Platform on AWS
 
-To set up EFS on Claude Platform on AWS, follow [Set up Enterprise Frontier Safeguards on Claude Platform on AWS](setup-claude-platform-on-aws.md). Customer-managed encryption keys are available there with AWS KMS.
+To set up EFS on Claude Platform on AWS, follow [Set up Enterprise Frontier Safeguards on Claude Platform on AWS](setup-claude-platform-on-aws.md). Customer-managed encryption keys are available there with AWS KMS. Access Transparency turns on for one workspace at a time. See [Check Access Transparency](human-review-and-access-transparency.md#check-access-transparency).
 
 ## EFS on Claude Models on Google Cloud (Anthropic managed)
 

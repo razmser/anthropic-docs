@@ -28,9 +28,9 @@ Then, check which steps you can undo and what else each step changes. Only a [cu
 
 | Step | Can you undo it? | What else it changes |
 | ----- | ----- | ----- |
-| Get access for an organization | Not by yourself. You can’t turn off [Access Transparency](human-review-and-access-transparency.md#check-access-transparency) once it’s on. To remove your organization’s access, contact your Anthropic account team. | Turns on the [Compliance API](../compliance-api.md) for your organization (see [Accept the terms](setup-console.md#get-access)). On Claude Platform, [Access Transparency](human-review-and-access-transparency.md#check-access-transparency) also turns on once you configure your workspace. Getting access doesn’t turn EFS on for any workspace. |
-| [Attach a customer-managed key](customer-managed-keys.md#attach-a-customer-managed-key) | No. It’s permanent. | Turns off some features. See [what changes with a key](../cmek-coverage-claude-platform.md#turned-off-or-changed). |
-| Use [customer-owned storage](external-storage.md) | Partly. You can [change or stop using your bucket](external-storage-manage.md#change-or-stop-using-your-bucket), but stopping takes the workspace off EFS. | Needs Anthropic [Human Review](human-review-and-access-transparency.md#turn-off-anthropic-human-review) off, so people at your organization must review [Safety Cases](flagged-cases.md#where-cases-arrive). Plan to use the bucket with [one Anthropic organization only](external-storage.md#before-you-begin). |
+| Get access for an organization | Not by yourself. Getting access can turn on [Access Transparency](human-review-and-access-transparency.md#check-access-transparency), which you can’t turn off. To remove your organization’s access, contact your Anthropic account team. | Turns on the [Compliance API](../compliance-api.md) for your organization. Getting access doesn’t turn EFS on for any workspace. |
+| [Attach a customer-managed key](customer-managed-keys.md#attach-a-customer-managed-key) | No. It’s permanent. | Turns on Access Transparency and turns off some features. See [what changes with a key](../cmek-coverage-claude-platform.md#turned-off-or-changed). |
+| Use [customer-owned storage](external-storage.md) | Partly. You can [change or stop using your bucket](external-storage-manage.md#change-or-stop-using-your-bucket), but stopping takes the workspace off EFS. | Turns on Access Transparency. Needs Anthropic [Human Review](human-review-and-access-transparency.md#turn-off-anthropic-human-review) off, so people at your organization must review [Safety Cases](flagged-cases.md#where-cases-arrive). Plan to use the bucket with [one Anthropic organization only](external-storage.md#before-you-begin). |
 
 Finally, answer these questions:
 
@@ -79,12 +79,13 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
 
 <AccordionGroup>
   <Accordion title="You can’t turn off Access Transparency once it’s on">
-    [Access Transparency](human-review-and-access-transparency.md#check-access-transparency) records Anthropic personnel access to [the data that it covers](../access-transparency.md#what-access-transparency-covers). When it turns on depends on where you use Claude:
+    [Access Transparency](human-review-and-access-transparency.md#check-access-transparency) records Anthropic personnel access to [the data that it covers](../access-transparency.md#what-access-transparency-covers). When it turns on, and for which workspaces, depends on where you use Claude:
 
-    * On Claude Platform or Claude Models on Google Cloud (Anthropic managed), it turns on the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review. If a workspace already has a key, a bucket, or Anthropic Human Review off, Access Transparency turns on when you get access.
-    * On Claude Platform on AWS, it turns on when you get access.
+    * **Claude Platform or Claude Models on Google Cloud (Anthropic managed):** It turns on for your whole organization the first time you start connecting a bucket, attach a customer-managed key, or turn off Anthropic Human Review.
+    * **Claude Platform on AWS:** It turns on for one workspace at a time, when you turn on EFS for the workspace or attach a customer-managed key to it.
+    * **All three, when you get access to EFS:** It turns on for your whole organization if a workspace already has a customer-managed key, a bucket, or Anthropic Human Review off.
 
-    Once it’s on, it’s on for every workspace in the organization. If another Claude Console organization under the same [parent organization](../compliance-api-access.md#which-key-do-you-need) has Access Transparency, now or later, you can’t turn it off in that organization either. An organization linked to your Verification Portal profile, now or later, can also get Access Transparency. To find out which of your organizations have Access Transparency, ask your Anthropic account team.
+    If another Claude Console organization under the same [parent organization](../compliance-api-access.md#which-key-do-you-need) has Access Transparency, now or later, you can’t turn it off in that organization either. An organization linked to your Verification Portal profile, now or later, can also get Access Transparency. To find out which of your organizations and workspaces have Access Transparency, ask your Anthropic account team.
   </Accordion>
 
   <Accordion title="The Compliance API turns on and starts recording activity">

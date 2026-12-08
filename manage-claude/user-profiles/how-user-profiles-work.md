@@ -22,19 +22,10 @@ A user profile contains only what you send about the end customer, plus any [pro
 
 Anthropic processes user profiles in accordance with the [Privacy Policy](https://www.anthropic.com/legal/privacy). The [feature eligibility tables](../api-and-data-retention.md#feature-eligibility) cover how long Anthropic keeps user profile data.
 
-How much you send is up to you. For example, this [`POST /v1/user_profiles`](../../api/user_profiles/create.md) request sends only the end customer’s name:
+How much you send is up to you, because every field is optional. A [`POST /v1/user_profiles`](../../api/user_profiles/create.md) request can even send an empty JSON object, `{}`. Without an `access_type`, the request makes an [`application` user profile](attribute-requests.md#decide-who-gets-a-profile), the type for end customers who use your product. A fuller request adds other details:
 
 ```json
 {
-  "name": "Ana García"
-}
-```
-
-Every field is optional, so you can send an empty JSON object, `{}`, instead. Without an `access_type`, the request makes an [`application` user profile](attribute-requests.md#decide-who-gets-a-profile) for an end customer who uses your product. A fuller request adds other details:
-
-```json
-{
-  "name": "Ana García",
   "external_user_details": {
     "entity_type": "individual",
     "country": "ES",
@@ -49,7 +40,7 @@ Every field is optional, so you can send an empty JSON object, `{}`, instead. Wi
 }
 ```
 
-Each of these returns the user profile with its `uprof_` ID, as in the [example response](attribute-requests.md#send-the-create-request). For the rules on these fields, see [What to tell Anthropic about an end customer](attribute-requests.md#what-to-tell-anthropic-about-an-end-customer).
+Either request returns the user profile with its `uprof_` ID, as in the [example response](attribute-requests.md#send-the-create-request). For the rules on these fields, see [What to tell Anthropic about an end customer](attribute-requests.md#what-to-tell-anthropic-about-an-end-customer).
 
 ## When to use it
 
