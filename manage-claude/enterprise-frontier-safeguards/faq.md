@@ -45,6 +45,14 @@ To set up [Enterprise Frontier Safeguards](overview.md) (EFS), see [Setup guide]
     EFS applies from the time the configuration takes effect. Data written earlier remains where it was written until it expires.
   </Accordion>
 
+  <Accordion title="Can I send protected health information (PHI) to a workspace that uses EFS?">
+    No.
+
+    EFS is not a [HIPAA-eligible service](../api-and-data-retention.md#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+
+    For where to run workloads with PHI, see [Plan your setup](setup-console.md#plan-your-setup).
+  </Accordion>
+
   <Accordion title="Does EFS support the Batch API?">
     No, because the [Batch API](../../build-with-claude/batch-processing.md) keeps no Transcript for your team to review. Send each request on its own through the Messages API instead, or send batches from a workspace that isn’t on EFS and has Anthropic Human Review on.
   </Accordion>

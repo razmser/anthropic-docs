@@ -28,6 +28,7 @@ When triggered, the skill equips Claude with:
 * **Prompt caching:** Prefix-stability design, breakpoint placement, and silent-invalidator audit
 * **Model migration:** Step-by-step guidance for migrating to newer Claude models (including the breaking changes and behavior shifts on [Claude Opus 5.5](../../models/opus-5-5/migration-guide.md#migrating-from-claude-opus-5), [Claude Sonnet 5.5](../../models/sonnet-5-5/migration-guide.md#migrating-from-claude-sonnet-5), [Claude Haiku 5.5](../../models/haiku-5-5/migration-guide.md), and [Claude Fable 5.2](../../models/fable-5-2/migration-guide.md))
 * **Preserved thinking migration:** Finding, measuring, and fixing the history edits that invalidate `thinking` blocks, available through the `/claude-api preserved-thinking-migration` subcommand
+* **User profile setup:** Changing your code to [create user profiles and attribute requests](../../manage-claude/user-profiles/attribute-requests.md) for the end customers who use Claude through your product, available through the `/claude-api user-profiles` subcommand of the skill bundled with the latest version of Claude Code
 * **Current model information:** Model IDs, context window sizes, and pricing
 * **Common pitfalls:** Detailed guidance on avoiding frequent mistakes when integrating with the API
 

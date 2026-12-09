@@ -676,7 +676,7 @@ No event you send resumes a session paused at its budget. The work that the budg
 
 ## Answer tool calls that pause the session
 
-A session pauses when the agent calls a [custom tool](tools.md#custom-tools), and when a tool call needs your confirmation under a [permission policy](permission-policies.md). Both pauses follow the same sequence:
+A session pauses when the agent calls a [custom tool](tools.md#custom-tools) or when a tool call needs your confirmation under a [permission policy](permission-policies.md). Both pauses follow the same sequence:
 
 1. The session emits the tool call as an `agent.custom_tool_use`, `agent.tool_use`, or `agent.mcp_tool_use` event.
 2. The session pauses with a `session.status_idle` event whose `stop_reason.type` is `requires_action`. The blocking event IDs are in the `stop_reason.event_ids` array.
@@ -687,9 +687,9 @@ In a multiagent session, the server cross-posts a subagent’s blocking events t
 
 ### Return a custom tool result
 
-The `agent.custom_tool_use` event contains the tool name and input. Run the tool in your system. Then send a `user.custom_tool_result` event, passing the event ID in the `custom_tool_use_id` (java: `customToolUseId`; php: `customToolUseID`; csharp, go: `CustomToolUseID`) parameter along with the result content.
+The `agent.custom_tool_use` event contains the tool name and input. Run the tool in your system. Then, send a `user.custom_tool_result` event, passing the event ID in the `custom_tool_use_id` (java: `customToolUseId`; php: `customToolUseID`; csharp, go: `CustomToolUseID`) parameter along with the result content.
 
-You can send the result as soon as the `agent.custom_tool_use` event arrives, without waiting for `session.status_idle`. The session still emits `session.status_idle` with a `requires_action` stop reason for the call, and your client can ignore it. The server accepts a second result for the same call, but that result has no effect.
+Without waiting for `session.status_idle`, you can send the result as soon as the `agent.custom_tool_use` event arrives. The session still emits `session.status_idle` with a `requires_action` stop reason for the call, and your client can ignore it. The server accepts a second result for the same call, but that result has no effect.
 
 When you [reconnect to a paused session](events-and-streaming.md#reconnect-without-missing-events), `stop_reason.event_ids` on the latest `session.status_idle` event lists the calls to answer.
 
@@ -1090,7 +1090,7 @@ The following example approves every pending call:
   ```
 </CodeGroup>
 
-The previous example approves each call after the session goes idle. If the agent has [workflow runs](workflow-runs.md) open, a tool call can wait for your confirmation while the session stays `running`. Don’t wait for the idle event: when an `agent.tool_use` or `agent.mcp_tool_use` event arrives whose [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`)](permission-policies.md#see-how-each-call-was-evaluated) is `ask`, answer it. The sample in [Follow a run](workflow-runs.md#follow-a-run) answers custom tool calls this way, and its introduction says how to add confirmations.
+The previous example approves each call after the session goes idle. If the agent has [workflow runs](workflow-runs.md) open, a tool call can wait for your confirmation while the session stays `running`. Don’t wait for the idle event: when an `agent.tool_use` or `agent.mcp_tool_use` event arrives whose [`evaluated_permission` (java, php: `evaluatedPermission`; csharp, go: `EvaluatedPermission`) value](permission-policies.md#see-how-each-call-was-evaluated) is `ask`, answer it. The sample in [Follow a run](workflow-runs.md#follow-a-run) answers custom tool calls this way, and its introduction says how to add confirmations.
 
 ## Resume an idle session
 
@@ -1766,7 +1766,7 @@ If the agent’s primary model does not support mid-conversation system injectio
 
 ### System messages while a tool call is pending
 
-While the session is idle with a `requires_action` stop reason, a `system.message` must trail a tool result event in the same request. Sent on its own or with a `user.message`, it is rejected until the pending tool events are resolved.
+While the session is idle with a `requires_action` stop reason, a `system.message` must trail a tool result event in the same request. If you send it on its own or with a `user.message`, the API rejects it until you resolve the pending tool events.
 
 ## Next steps
 

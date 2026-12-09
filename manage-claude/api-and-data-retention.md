@@ -68,11 +68,21 @@ The Claude API supports HIPAA-ready integrations for organizations that handle p
 ### What HIPAA readiness does not cover
 
 * **Claude consumer products:** Claude Free, Pro, Max, and Ultra plans.
+
 * **Claude Console:** Usage through the Claude Console interface (enabling HIPAA readiness from Console settings is supported; processing PHI through the Console is not covered).
+
 * **Partner-operated platforms:** Claude Models on Google Cloud (Google managed) and Amazon Bedrock. Refer to those platforms’ compliance documentation.
+
 * **Third-party integrations:** Data processed by external tools or services connected to your application.
+
 * **Claude Code:** Claude Code is not covered under HIPAA readiness.
+
+* **[Enterprise Frontier Safeguards](enterprise-frontier-safeguards/overview.md) (EFS):**
+
+  EFS is not a [HIPAA-eligible service](api-and-data-retention.md#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
+
 * **Beta features:** Features in beta are generally not covered under the BAA unless explicitly listed as eligible in the [feature eligibility table](api-and-data-retention.md#feature-eligibility).
+
 * **Flagged content and legal holds:** See [Retention regardless of arrangement](api-and-data-retention.md#retention-regardless-of-arrangement).
 
 ### PHI handling guidelines

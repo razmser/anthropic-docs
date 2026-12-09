@@ -21,6 +21,7 @@ Claude Enterprise (claude.ai) organizations call the Admin API with an Enterpris
 * The [Usage and Cost Analytics API](usage-cost-analytics-api.md), which is in beta and takes a key with the `read:analytics` scope.
 * Enterprise-only endpoints: groups, custom-role reads, and the [Spend Limits API](spend-limits-api.md).
 * The [Plugins API](plugins-api.md), the [Claude Tag API](claude-tag-api.md), and the [Claude Code Managed Settings API](../api/beta/organization/claude_code/managed_settings.md), which are Enterprise-only and in beta.
+* The [IP allowlist endpoints](ip-allowlist-api.md), which are in beta and are also available to Claude Console organizations.
 
 For members, invites, groups, and custom roles, see [User management](user-management.md).
 

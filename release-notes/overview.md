@@ -12,6 +12,21 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
   For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
 </Tip>
 
+### December 9, 2026
+
+* You can now read and replace the IP allowlist of your Claude Console or Claude Enterprise (claude.ai) organization with the Admin API. This capability is in beta. See [Manage the IP allowlist with the Admin API](../manage-claude/ip-allowlist-api.md) for the credentials, the beta header, and the limits.
+* A Compliance Access Key with the `read:compliance_org_data` scope can now read your organization’s connectors and connector requests through the Admin API’s Connectors API. The Connectors API is in beta for Claude Enterprise organizations. The [Activity Feed](../manage-claude/compliance-activity-feed.md) records the approvals, denials, and blocks that Enterprise Admin API keys make. See [Read connectors and connector requests](../manage-claude/compliance-org-data.md#read-connectors-and-connector-requests).
+* The Compliance API [Activity Feed](../manage-claude/compliance-activity-feed.md) now shows the Microsoft Purview sensitivity labels (MIP labels) of files that members upload to a chat or project. The file metadata and chat messages endpoints can return the labels of files in chats too. Labels are in beta for Claude Enterprise organizations. See [Microsoft Purview sensitivity labels (MIP labels)](../manage-claude/compliance-content-data.md#sensitivity-labels).
+* Security posture is out of beta for Claude Enterprise organizations. See [Security posture in the Compliance API](../manage-claude/compliance-security-posture/overview.md).
+* You can now [pause an agent](../managed-agents/self-hosted/pause-an-agent.md) in self-hosted Claude Managed Agents. One request interrupts the agent’s running sessions and refuses new work until you unpause the agent. Some work can continue during a pause.
+* We’ve added [workload authorization grants](../managed-agents/self-hosted/workload-authorization-grants.md) in beta to self-hosted Claude Managed Agents, as part of agent identity. Your server can get an OAuth access token for each agent, in place of a token that you supply. Agents can then call MCP servers that an authorization server protects.
+
+### December 8, 2026
+
+* [Centralized Management](https://support.claude.com/en/articles/18232924-get-started-with-centralized-management) is out of beta. Once your parent organization is enrolled and includes a Claude Enterprise organization, you can create Admin API keys at admin.claude.com that work across all its organizations. New Admin API keys from claude.ai and the Claude Console cover one organization. Existing keys keep their access. See [Keys under Centralized Management](../manage-claude/admin-api-keys.md#keys-under-centralized-management).
+* Compliance API keys restricted to one organization can read more of the [Activity Feed](../manage-claude/compliance-activity-feed.md). They return sign-ins, sign-outs, and changes to the parent organization’s security settings. The change reaches parent organizations gradually. Keys for the parent organization return the same activities as before. A page can hold fewer than `limit` activities, so keep paging until `has_more` is `false`. See [Activities copied to each organization](../manage-claude/compliance-activity-feed.md#activities-copied-to-each-organization).
+* We’ve launched [workload authorization grants](../managed-agents/workload-authorization-grants.md) in beta for Claude Managed Agents on the Claude API, as part of agent identity. An agent can call an OAuth-protected MCP server as itself, with no secret for you to store. To use them, [request access](https://claude.com/form/workload-authorization-grants).
+
 ### December 4, 2026
 
 * [File checks](../manage-claude/inference-hooks-file-checks.md) for Inference hooks are in beta for Claude Enterprise organizations. Your AI security server can allow or deny some files that members upload on claude.ai before they’re stored.

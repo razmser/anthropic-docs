@@ -98,9 +98,7 @@ A small number of Messages API parameters are **not** supported in batch request
 | `fallbacks` ([Server-side fallback](refusals-and-fallback.md#server-side-fallback)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Refusals in Message Batches](refusals-and-fallback.md#refusals-in-message-batches). |
 | `max_tokens: 0` | See [Batch limitations](batch-processing.md#batch-limitations). |
 
-<Tip>
-  Because batches can take longer than 5 minutes to process, consider using the [1-hour cache duration](prompt-caching.md#1-hour-cache-duration) with prompt caching for better cache hit rates when processing batches with shared context.
-</Tip>
+Because batches can take longer than 5 minutes to process, consider using the [1-hour cache duration](prompt-caching.md#1-hour-cache-duration) with prompt caching for better cache hit rates when processing batches with shared context.
 
 ## Pricing
 

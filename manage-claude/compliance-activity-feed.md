@@ -60,7 +60,7 @@ On [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/clau
 
 Filter by organization, actor, activity type, or a `created_at` time window using the dotted sub-parameters `created_at.gte`, `.gt`, `.lte`, and `.lt`. See the [API reference](../api/compliance/activities/list.md) for each parameter’s type and accepted values.
 
-Repeatable parameters use array-bracket query syntax: pass `activity_types[]=...`, `actor_ids[]=...`, or `organization_ids[]=...` once for each value. A request that filters by `organization_ids[]` does not return [activities that belong to an account](compliance-activity-feed.md#activities-that-belong-to-an-account).
+Repeatable parameters use array-bracket query syntax: pass `activity_types[]=...`, `actor_ids[]=...`, or `organization_ids[]=...` once for each value. A request that filters by `organization_ids[]` does not return [activities that belong to an account](compliance-activity-feed.md#activities-that-belong-to-an-account). To read an organization’s sign-ins and sign-outs, use a key restricted to it; see [Activities copied to each organization](compliance-activity-feed.md#activities-copied-to-each-organization).
 
 ```bash cURL
 curl --fail-with-body -sS -G \
@@ -95,7 +95,7 @@ To page through activities:
 
 * Pass the response’s `last_id` as `after_id` to advance to the next page in result order. With activities sorted newest first, the next page contains older entries.
 * Pass `first_id` as `before_id` to return to the previous page.
-* Stop when `has_more` is `false`.
+* Stop when `has_more` is `false`. A page can hold fewer than `limit` activities while `has_more` is `true`.
 
 The cursor parameter sets the page direction; the endpoint’s sort order sets the time direction. The same `after_id` parameter reaches older activities here. Chats sort oldest first; see [Retrieve and delete chats, files, and projects](compliance-content-data.md) for the cursor semantics there.
 
@@ -149,7 +149,7 @@ Every entry in `data` is an Activity with this top-level shape:
 | ----- | ----- | ----- |
 | `id` | string | Unique identifier for the activity. |
 | `created_at` | RFC 3339 string | When the activity occurred. |
-| `organization_id` | string or null | Organization where the activity occurred, or `null` for events not tied to an organization, such as [activities that belong to an account](compliance-activity-feed.md#activities-that-belong-to-an-account). |
+| `organization_id` | string or null | Organization where the activity occurred, or `null` for events not tied to an organization, such as [activities that belong to an account](compliance-activity-feed.md#activities-that-belong-to-an-account). On a [copy of an activity](compliance-activity-feed.md#activities-copied-to-each-organization), the organization it was copied to. |
 | `organization_uuid` | string or null | Same scoping as `organization_id`, expressed as a UUID. |
 | `actor` | Actor union | Who or what performed the activity. See the following actor table. |
 | `type` | string | The activity type, for example `claude_chat_created`. |
@@ -185,6 +185,29 @@ Activities about a file, project document, or artifact do not include its name o
   **Build forward-compatible handlers.** Pass through unrecognized `type` and `actor.type` values, and ignore fields your handler does not expect, so your integration keeps working when new activity types ship.
 </Note>
 
+## Activities copied to each organization
+
+Sign-ins, sign-outs, and some setting changes are recorded once for your [parent organization](compliance-api.md#how-the-compliance-api-works). The feed also records a copy for each linked organization that the activity applies to. A [key restricted to one organization](compliance-api-access.md#set-up-the-compliance-api) reads its organization’s copies.
+
+The feed copies these activity types only:
+
+| Activity | Types | Linked organizations that get a copy |
+| ----- | ----- | ----- |
+| Sign-in or sign-out | `sso_login_succeeded`, `magic_link_login_succeeded`, `social_login_succeeded`, `user_logged_out` | The member’s organizations |
+| Failed sign-in | `sso_login_failed`, `magic_link_login_failed` | The organizations of the member with that email address |
+| Security setting change | `org_sso_toggled`, `org_domain_sso_enforcement_updated`, `org_connector_domain_guard_updated`, `org_compliance_api_settings_updated` | Every organization that the setting applies to |
+
+If a setting was changed from one organization’s settings page, that organization has the original activity instead of a copy.
+
+Which key you use decides whether a request returns copies:
+
+* **Key for one organization:** The request returns that organization’s copies.
+* **Key for the parent organization:** The request never returns copies, even when it filters by `organization_ids[]`. To read the original activities, leave out that filter.
+
+A copy has its own `id`, and its `organization_id` is the organization it was copied to.
+
+The feed doesn’t backfill copies. Activities from before December 2026 have none.
+
 ## Activities that belong to an account
 
 Some activities belong to a member’s account rather than to one organization, so their `organization_id` is `null`. The Activity Feed records them only for members whose email address is on a domain that your [parent organization](compliance-api.md#how-the-compliance-api-works) has verified. These activities are:
@@ -201,7 +224,7 @@ Some `user_consent_recorded` and `claude_user_settings_updated` activities have 
 
 Until about 17:00 UTC on November 13, 2026, the feed could also record these activities for members on other domains. Those activities stay in the feed.
 
-Only a [key for the parent organization](compliance-api-access.md#set-up-the-compliance-api) returns these activities. An organization with no parent organization does not receive them.
+Only a [key for the parent organization](compliance-api-access.md#set-up-the-compliance-api) returns these activities. An organization with no parent organization does not receive them. A key for one linked organization returns [copies of sign-ins and sign-outs](compliance-activity-feed.md#activities-copied-to-each-organization) instead.
 
 To record these activities for members on other domains, verify those domains.
 
@@ -210,6 +233,10 @@ To record these activities for members on other domains, verify those domains.
 </Warning>
 
 To verify a domain, follow the **Verify your domain(s)** step in [Set up single sign-on (SSO)](https://support.claude.com/en/articles/13132885-set-up-single-sign-on-sso). Each subdomain counts separately: verifying `example.com` does not cover `eu.example.com`. Recording starts when you verify a domain, and the feed does not backfill earlier activity. The feed does not record these activities for members whose domain you cannot verify, such as `gmail.com`.
+
+## Microsoft Purview sensitivity labels (MIP labels)
+
+The Activity Feed shows the sensitivity labels of files that members upload to a chat or project. See [Microsoft Purview sensitivity labels (MIP labels)](compliance-content-data.md#sensitivity-labels).
 
 ## Next steps
 

@@ -128,4 +128,5 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | ↳ [Prebuilt self-hosted workers](../managed-agents/self-hosted-sandboxes-workers.md) | Workers in the `ant` CLI and the Python, TypeScript, and Go SDKs that claim sessions from a self-hosted environment and run their tool calls. |
 | [Session viewer](../managed-agents/session-observability.md) | A session viewer in the Claude Console and per-session usage totals, to see what an agent did and what it used. |
 | [Vaults](../managed-agents/vaults.md) | Stores of per-user credentials for third-party services that you register once and reference by ID when you create a session. |
+| ↳ [Workload authorization grants](../managed-agents/workload-authorization-grants.md) | Short-lived signed grants that let an agent call an OAuth-protected MCP server as itself, with no secret for you to store. |
 | [Webhooks](../managed-agents/webhooks.md) | Notifications to your HTTPS endpoint when events happen in your Managed Agents resources, such as a change in a session’s status. |
