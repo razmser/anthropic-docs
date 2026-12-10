@@ -59,6 +59,8 @@ The agent toolset includes the following tools. All are enabled by default when 
 
 When a tool output exceeds 100,000 characters (about 25,000 tokens), it is automatically written to a file in the [sandbox](environments.md). The model receives a truncated preview with the file path and can read the full content from there.
 
+In a session with [async tools](async-tools.md), the agent calls its tools from scripts, and several scripts can use the shell. See [Shell commands](async-tools-rules.md#shell-commands).
+
 ## Configuring the toolset
 
 Enable the full toolset with `agent_toolset_20260401` when creating an agent. Use the `configs` (csharp, go: `Configs`) array to disable specific tools or override their settings. Each entry is identified by its `name` (csharp, go: `Name`), which takes a value from the Name column in [Available tools](tools.md#available-tools). An entry also accepts an optional `type` (csharp, go: `Type`) field with the same value.
@@ -565,6 +567,8 @@ The following example creates an agent with one custom tool, `get_weather`, and 
 New custom tool names can’t start with `mcp__` or `ant__`, or match the name of a built-in agent tool. A request that breaks this rule returns a 400 error. However, an existing custom tool might start with `ant__`. An agent with such a tool accepts an update only if the update sends `tools` (csharp, go: `Tools`) without that name, so rename or remove the tool in your next update. A new session is refused with a 400 error if such a tool is on its agent (after any [overrides](sessions.md#override-agent-configuration-for-a-session)), on an agent in the `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) list of `subagents` (csharp, go: `Subagents`), or on an agent in the `predefined_agents` (java, php: `predefinedAgents`; csharp, go: `PredefinedAgents`) list of `workflows` (csharp, go: `Workflows`). Sessions that already exist aren’t affected.
 
 The agent calls its custom tools during a session. To receive the calls and return results, see [Answer tool calls that pause the session](events-and-streaming.md#handling-custom-tool-calls).
+
+To have the server check each call to a custom tool, set its `permission_policy` (java, php: `permissionPolicy`; csharp, go: `PermissionPolicy`) to `{"type": "auto"}` and [run only the calls that are allowed](permission-policies.md#act-on-the-outcome-of-each-call).
 
 For sessions that run in a self-hosted sandbox, the environment worker can [serve custom tools from the sandbox](self-hosted-sandboxes-custom-tools.md). These can include tools that wrap an MCP server inside your network.
 

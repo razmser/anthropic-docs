@@ -313,8 +313,8 @@ The [client SDK](../cli-sdks-libraries/overview.md) supports Claude Platform on 
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.18.0")
-        implementation("com.anthropic:anthropic-java-aws:3.18.0")
+        implementation("com.anthropic:anthropic-java:3.20.0")
+        implementation("com.anthropic:anthropic-java-aws:3.20.0")
         ```
       </Tab>
 
@@ -323,12 +323,12 @@ The [client SDK](../cli-sdks-libraries/overview.md) supports Claude Platform on 
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.18.0</version>
+            <version>3.20.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-aws</artifactId>
-            <version>3.18.0</version>
+            <version>3.20.0</version>
         </dependency>
         ```
       </Tab>
@@ -598,7 +598,7 @@ See the [comparison table](claude-platform-on-aws.md#claude-platform-on-aws-vs-a
 
 Sessions and self-hosted workers on Claude Platform on AWS differ from first-party Claude Managed Agents in three ways:
 
-* **Autonomous-session reauthentication:** A session can run autonomously, without any [user events](../managed-agents/reference.md#event-types), for up to 6 hours. After 6 hours, the session requires reauthentication before it continues. To reauthenticate, send any user-role event to the session (see [Session event stream](../managed-agents/events-and-streaming.md)). First-party Claude Managed Agents has no autonomous-session runtime limit.
+* **Autonomous-session reauthentication:** A session can run autonomously, without any [user events](../managed-agents/reference.md#event-types), for up to 6 hours. After 6 hours, the session requires reauthentication before it continues. To reauthenticate, send any user-role event to the session (see [Session event stream](../managed-agents/events-and-streaming.md)).
 * **[Memory stores in self-hosted sandboxes](../managed-agents/self-hosted-sandboxes-memory.md):** A session that runs on a self-hosted environment cannot attach memory stores; a session that includes one is rejected at creation. Sessions on cloud environments attach memory stores as usual. On first-party Claude Managed Agents, sessions on both cloud and self-hosted environments can attach memory stores.
 * **[Worker authentication on self-hosted environments](../managed-agents/self-hosted-sandboxes.md#prerequisites):** A worker authenticates with AWS IAM (SigV4) or an [API key generated in the AWS Console](claude-platform-on-aws.md#api-key-authentication), not an environment key. Environment keys generated in the Claude Console don’t work with the Claude Platform on AWS endpoint.
 

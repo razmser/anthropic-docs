@@ -23,8 +23,11 @@ Anthropic provides two kinds of tools: **server tools** that run on Anthropic’
 | [Text editor tool](text-editor-tool.md) | `text_editor_20250728`<br />`text_editor_20250124` | Client | None |
 | [Computer use tool](computer-use-tool.md) | `computer_toolset_20260801`<br />`computer_20251124`<br />`computer_20250124` | Client | None<br />`computer-use-2025-11-24`<br />`computer-use-2025-01-24` |
 | [Browser use tool](browser-use-tool.md) | `browser_toolset_20260801` | Client | None |
+| [Wait tool](make-tool-calls-async.md#declare-the-wait-tool) | `wait_20261101` | Client | None |
 
 For model compatibility, see each tool’s page. Supported models vary by tool and by tool version. To check from your code whether a model accepts web search or code execution, see [Using the Models API](../../models/overview.md#using-the-models-api).
+
+The wait tool is part of [async tools](async-tools.md). That page lists its models, and [Make tool calls async](make-tool-calls-async.md) covers its use.
 
 <Note>
   The tool search `type` values also accept undated aliases: `tool_search_tool_regex` and `tool_search_tool_bm25`. These resolve to the latest dated version.
@@ -94,6 +97,8 @@ Every tool in the `tools` array, including user-defined tools, accepts optional 
 | `allowed_callers` | Restrict which callers can call the tool | All tools except `mcp_toolset` (on `computer_toolset_20260801` and `browser_toolset_20260801`, only `["direct"]` is accepted; see [Client toolsets](tool-reference.md#client-toolsets)) | [Programmatic tool calling](programmatic-tool-calling.md#the-allowed-callers-field) |
 | `input_examples` | Provide example input objects to show Claude how to call the tool | User-defined and Anthropic-schema client tools, except `computer_toolset_20260801` and `browser_toolset_20260801`. Not available on server tools. | [Define tools](define-tools.md#providing-tool-use-examples) |
 | `eager_input_streaming` | Enable fine-grained input streaming (`true`) or keep standard buffered streaming (`false`) for this tool | User-defined tools only | [Fine-grained tool streaming](fine-grained-tool-streaming.md) |
+
+The wait tool is an exception to this table. Of the properties in it, the wait tool accepts only `cache_control`, and the API returns a 400 error for any of the others.
 
 ### `allowed_callers` values
 

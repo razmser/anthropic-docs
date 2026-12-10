@@ -177,8 +177,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.18.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.18.0")
+        implementation("com.anthropic:anthropic-java:3.20.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.20.0")
         ```
       </Tab>
 
@@ -187,12 +187,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.18.0</version>
+            <version>3.20.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.18.0</version>
+            <version>3.20.0</version>
         </dependency>
         ```
       </Tab>
@@ -560,6 +560,7 @@ The [Messages API](../../api/messages/create.md), the [Models API](../../api/mod
 * [Computer use tool](../../agents-and-tools/tool-use/computer-use-tool.md)
 * [Context editing](../context-editing.md) (Beta)
 * [Custom tools](../../agents-and-tools/tool-use/define-tools.md)
+  * [Async tools](../../agents-and-tools/tool-use/async-tools.md)
 * [Data residency](../../manage-claude/data-residency.md)
 * [Effort](../effort.md)
   * [Per-message effort](../effort-per-message.md) (Beta)
@@ -617,6 +618,7 @@ The [Messages API](../../api/messages/create.md), the [Models API](../../api/mod
 [Claude Managed Agents](../../managed-agents/overview.md) is available through Claude Models on Google Cloud (Anthropic managed), including [sessions](../../managed-agents/sessions.md) and the following features:
 
 * [Agent configurations](../../managed-agents/agent-setup.md) (Beta)
+* [Async tools in Claude Managed Agents](../../managed-agents/async-tools.md) (Beta)
 * [Cloud sandboxes](../../managed-agents/environments.md) (Beta)
 * [Event deltas](../../managed-agents/event-deltas.md) (Beta)
 * [GitHub access](../../managed-agents/github.md) (Beta)

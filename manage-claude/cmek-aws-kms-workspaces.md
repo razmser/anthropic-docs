@@ -12,7 +12,7 @@ Add a workspace’s [compartment ID](cmek-how-it-works.md#what-one-key-protects)
 
 In the Claude Console, open the [Data retention](https://platform.claude.com/data-controls/retention) page and select the workspace from the dropdown menu at the top. Copy the **Compartment ID** under **Encryption key**. The [Get Workspace](../api/organization/workspaces/retrieve.md) endpoint returns it as `compartment_id`.
 
-A Claude Enterprise organization has one compartment ID. Copy it from your key under **Encryption keys** in [claude.ai > Organization settings > Data and privacy](https://claude.ai/admin-settings/data-privacy-controls).
+A Claude Enterprise organization has one compartment ID. Copy it from your key in the **Encryption keys** section of the [Data and privacy](https://claude.ai/admin-settings/data-privacy-controls) page under **Organization settings** in claude.ai.
 
 ## Add the condition to the key policy
 

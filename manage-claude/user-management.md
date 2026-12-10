@@ -24,7 +24,7 @@ The Admin API is a single set of endpoints under `https://api.anthropic.com/v1/o
 | [Members](user-management.md#members) and [invites](user-management.md#invites) | Available (see the [Admin API](admin-api.md) page) | Available (this page) |
 | [Groups](user-management.md#groups) | Not available | Available (this page) |
 | [Custom roles](user-management.md#custom-roles) | Not available | Available, read-only (this page) |
-| [Plugins](plugins-api.md) and [Claude Tag](claude-tag-api.md) | Not available | Available in beta |
+| [Plugins](plugins-api.md), [project tags](https://platform.claude.com/docs/en/manage-claude/project-tags), and [Claude Tag](claude-tag-api.md) | Not available | Available in beta |
 | [IP allowlist](ip-allowlist-api.md) | Available in beta | Available in beta |
 | [Spend limits](spend-limits-api.md) | Not available | Available |
 | Usage and cost reports | Available through the [Usage and Cost Analytics API](usage-cost-analytics-api.md) | Available through the [Usage and Cost Analytics API](usage-cost-analytics-api.md) and the [Claude Enterprise Analytics API](analytics-api.md#get-access-to-the-claude-enterprise-analytics-api) |
@@ -754,7 +754,7 @@ The request doesn’t delete anything that is already stored on a device.
 
 The request doesn’t end any of the following:
 
-* **API keys:** They keep working, including Admin API keys that the person created. To stop an Enterprise Admin API key, delete it in the **Keys** section of the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** > **API**). If the key isn’t listed there, delete it on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys).
+* **API keys:** They keep working, including Admin API keys that the person created. To stop an Enterprise Admin API key, delete it in the **Keys** section of the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**API** under **Organization settings**). If the key isn’t listed there, delete it on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys).
 * **OAuth tokens for other organizations:** To end them, send the request in each organization with that organization’s key. The person has the same `id` in every organization. OAuth tokens issued to the person’s account and not to an organization also keep working, and this request can’t end them.
 * **Claude Code cloud sessions and routines:** Sessions that run on Anthropic’s infrastructure or in one of your [self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments) keep running. Work that’s in progress when you send the request or that starts soon after can fail, but the session continues. The person’s [routines](https://code.claude.com/docs/en/routines) that run on a schedule or on GitHub events keep starting new sessions. The **Sign out everywhere** action leaves these running too.
 * **Computers linked to Cowork:** They stay linked.
@@ -2693,7 +2693,7 @@ No. [Signing a member out](user-management.md#sign-a-member-out-everywhere) ends
 
 The key keeps working. Admin API keys belong to the organization, not to individual users, and a key created in claude.ai does not expire. Removing the creator from the organization or deprovisioning them through your identity provider ends their own access, but not the keys they created. Downgrading their role does not change the keys either: each key stays active with its original scopes.
 
-A key’s secret still works for anyone who has a copy. When you offboard someone who created Admin API keys, create replacement keys and switch your integrations to them, as [Replace an Admin API key](admin-api-keys.md#replace-an-admin-api-key) describes. Then delete the old keys in the **Keys** section of the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai (**Organization settings** > **API**) or on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys).
+A key’s secret still works for anyone who has a copy. When you offboard someone who created Admin API keys, create replacement keys and switch your integrations to them, as [Replace an Admin API key](admin-api-keys.md#replace-an-admin-api-key) describes. Then, delete the old keys in the **Keys** section of the [API settings](https://claude.ai/admin-settings/api-access) page in claude.ai or on the [API keys page of admin.claude.com](https://admin.claude.com/api-keys). The claude.ai page is **API** under **Organization settings**.
 
 ## See also
 

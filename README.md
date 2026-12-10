@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **1092 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **1107 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -42,6 +42,10 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Troubleshoot MCP tunnels](agents-and-tools/mcp-tunnels/troubleshooting.md)
 - [Remote MCP servers](agents-and-tools/remote-mcp-servers.md)
 - [Advisor tool](agents-and-tools/tool-use/advisor-tool.md)
+- [Async tool errors](agents-and-tools/tool-use/async-tool-errors.md)
+- [Build an async tool loop](agents-and-tools/tool-use/async-tool-loop.md)
+- [Async tools with other features](agents-and-tools/tool-use/async-tools-with-other-features.md)
+- [Async tools](agents-and-tools/tool-use/async-tools.md)
 - [Bash tool](agents-and-tools/tool-use/bash-tool.md)
 - [Browser and computer use with the SDK toolsets](agents-and-tools/tool-use/browser-use-sdk.md)
 - [Browser use tool](agents-and-tools/tool-use/browser-use-tool.md)
@@ -50,8 +54,11 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Computer use tool](agents-and-tools/tool-use/computer-use-tool.md)
 - [Define tools](agents-and-tools/tool-use/define-tools.md)
 - [Fine-grained tool streaming](agents-and-tools/tool-use/fine-grained-tool-streaming.md)
+- [Handle async tool output safely](agents-and-tools/tool-use/handle-async-tool-output-safely.md)
 - [Handle tool calls](agents-and-tools/tool-use/handle-tool-calls.md)
 - [How tool use works](agents-and-tools/tool-use/how-tool-use-works.md)
+- [Make tool calls async](agents-and-tools/tool-use/make-tool-calls-async.md)
+- [Manage async tool calls](agents-and-tools/tool-use/manage-async-tool-calls.md)
 - [Manage tool context](agents-and-tools/tool-use/manage-tool-context.md)
 - [Memory tool](agents-and-tools/tool-use/memory-tool.md)
 - [Tool use with Claude](agents-and-tools/tool-use/overview.md)
@@ -976,6 +983,14 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Accept workload authorization grants](managed-agents/accept-workload-authorization-grants.md)
 - [Define your agent](managed-agents/agent-setup.md)
 - [Claude Managed Agents for Amazon Bedrock](managed-agents/amazon-bedrock.md)
+- [Errors in sessions with async tools](managed-agents/async-tools-errors.md)
+- [Async tools with other session features](managed-agents/async-tools-features.md)
+- [Manage a session with async tools](managed-agents/async-tools-manage.md)
+- [Script and thread rules for async tools](managed-agents/async-tools-rules.md)
+- [Run a session with async tools](managed-agents/async-tools-run.md)
+- [Use async tools safely](managed-agents/async-tools-safety.md)
+- [Build a client for async tools](managed-agents/async-tools-tutorial.md)
+- [Async tools in Claude Managed Agents](managed-agents/async-tools.md)
 - [Session budgets](managed-agents/budgets.md)
 - [Choosing an agent environment](managed-agents/choosing-an-environment.md)
 - [Cloud sandbox reference](managed-agents/cloud-sandboxes-reference.md)

@@ -174,6 +174,9 @@ A replayed thinking block passes the prefix check only while the `system` prompt
 * A per-turn reminder that was injected and later removed
 * A rebuilt `system` prompt or `tools` array
 * Client-side compaction that kept recent turns and their thinking verbatim
+* An [async tool call](../agents-and-tools/tool-use/async-tools.md) running during [compaction at a token threshold](compaction-threshold.md) and later edited or removed (see [Preserved thinking](../agents-and-tools/tool-use/async-tools-with-other-features.md#preserved-thinking) in Async tools with other features)
+
+For such a call, the error comes from your edit or removal and not from the compaction. After a summary, Claude still receives both a call that was running at that point and its latest result. Leave the call and that result as they are in `messages`. Send the call’s later results in new blocks.
 
 Server-side [compaction at a token threshold](compaction-threshold.md) and [context editing](context-editing.md) never trigger this error. With [on-demand compaction](compaction-on-demand.md), thinking in the turns you keep after the summary triggers it when one of the [conditions for kept thinking](compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid) doesn’t hold. For requests that don’t set `thinking.block_binding.prefix_mismatch_behavior`, see [Which models run the prefix check](preserved-thinking/prefix-checks.md#enforcement).
 

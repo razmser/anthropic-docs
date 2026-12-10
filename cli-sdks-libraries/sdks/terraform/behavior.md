@@ -54,7 +54,9 @@ Which workspace a credential acts in depends on its type and its [OAuth scopes](
 | Federation or login token whose only scope is `org:admin` | None. |
 | Admin API key | None. |
 
-The last two rows are organization-level credentials. A block that uses one can’t set `workspace_id`. Some [personal keys and service account keys](../../../manage-claude/api-keys.md#key-types) are scoped to the organization, not to one workspace. The provider treats such a key as an organization-level credential.
+The credentials in the last two rows are organization-level. A block that uses one can’t set `workspace_id`.
+
+Some [personal keys and service account keys](../../../manage-claude/api-keys.md#key-types) are scoped to the organization, not to one workspace. The provider treats such a key as an organization-level credential.
 
 A login with only `org:admin` isn’t tied to a workspace. A federation token with only that scope is tied to one, but you can’t pin it with `workspace_id`. For such a token to manage [organization webhooks](../../../manage-claude/organization-webhooks.md#before-you-begin), that workspace must be your organization’s [default workspace](../../../manage-claude/workspaces.md#how-workspaces-work). The table’s first row says how a federation token gets its workspace.
 
@@ -104,7 +106,7 @@ This table shows which credentials the resources on this page accept on the Clau
 | Resources | Federation profile | Login | Workspace-scoped [Developer API key](../../../manage-claude/api-keys.md#key-types) | [Admin API key](../../../manage-claude/admin-api-keys.md) |
 | ----- | ----- | ----- | ----- | ----- |
 | [Managed Agents resources](behavior.md#managed-agents-resources) | [Rule with `workspace:developer`](authentication.md#run-terraform-from-a-pipeline). No other scope works. | With the default scopes, as [Run Terraform at a terminal](authentication.md#run-terraform-at-a-terminal) describes.<br />`--scope org:admin` replaces them. | Yes | No |
-| [Organization resources](behavior.md#organization-resources): workspaces, workspace members, external keys, OpenTelemetry destinations, and organization user data sources | [Rule with `org:admin`](authentication.md#organization-credentials) | [`--scope org:admin`](authentication.md#organization-credentials) | No | Yes |
+| [Organization resources](behavior.md#organization-resources): workspaces, workspace members, external keys, OpenTelemetry destinations, and organization user data sources | [Rule with `org:admin`](authentication.md#organization-credentials) | [`--scope org:admin`](authentication.md#organization-credentials) | No | Yes, except for changes to OpenTelemetry destinations. |
 | [Organization resources](behavior.md#organization-resources): service accounts, workspace service accounts, federation issuers, federation rules, and federation rule workspaces | [Rule with `org:admin`](authentication.md#organization-credentials) | [`--scope org:admin`](authentication.md#organization-credentials) | No | No. These endpoints need an `org:admin` token. |
 
 In this table, a token from the [federation environment variables](../../../manage-claude/wif-reference.md#environment-variables) counts as a federation profile. A token in `ANTHROPIC_AUTH_TOKEN` or the block’s `auth_token` counts as the credential that it came from.
@@ -119,7 +121,7 @@ If Terraform already manages any of these resources, it can’t tell whether the
 
 To fix the error, give the provider block that manages the resources a credential with `org:admin`, and then run the command again. The credential’s user or service account needs the admin organization role. For instructions, see [Organization credentials](authentication.md#organization-credentials).
 
-A [personal or service account key](../../../manage-claude/api-keys.md#key-types) scoped to the organization can’t manage Managed Agents resources through the provider. It also can’t manage service accounts, workspace service accounts, or federation resources. To manage workspaces, workspace members, external keys, and OpenTelemetry destinations, its user or service account needs the admin organization role.
+A [personal or service account key](../../../manage-claude/api-keys.md#key-types) scoped to the organization can’t manage Managed Agents resources through the provider. It also can’t manage service accounts, workspace service accounts, or federation resources. To manage workspaces, workspace members, and external keys, its user or service account needs the admin organization role. The key can read OpenTelemetry destinations but can’t create, change, or destroy them. If an apply revokes the credentials that a destination uses at your observability platform, the key can’t give the destination new ones. The destination’s exports then stop.
 
 ## Resources on each cloud platform
 

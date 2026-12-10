@@ -477,7 +477,7 @@ The following Messages API modifiers do **not** apply to Claude Managed Agents s
 | ----- | ----- | ----- |
 | Session runtime | $0.08 USD per session-hour | `running` status duration |
 
-Runtime is measured to the millisecond and accrues only while the session’s status is `running`. Time spent `idle` (waiting for your next message or a tool confirmation), `rescheduling`, or `terminated` does not count toward runtime.
+Runtime is measured to the millisecond and accrues only while the session’s status is `running`. Time spent `idle` (waiting for your next message or a tool confirmation), `rescheduling`, or `terminated` does not count toward runtime. A session with async tools stays `running` while other work continues, even when a tool call waits for your answer. See the [cost and budgets of async tools](../managed-agents/async-tools-run.md#cost-and-budgets).
 
 <Note>
   Session runtime replaces the [code execution](pricing.md#code-execution-tool) container-hour billing model when using Claude Managed Agents. You are not separately billed for container hours on top of session runtime.
@@ -510,7 +510,7 @@ If prompt caching is active and 40,000 of the input tokens are cache reads:
 
 When building agents with Claude:
 
-1. **Use appropriate models:** Choose Haiku for simple tasks, Sonnet for most production workloads, and Opus for the most complex reasoning.
+1. **Use appropriate models:** Start with Claude Opus 5.5 for most workloads. Then, try a lower [effort](../build-with-claude/effort.md) level, Claude Sonnet 5.5, or Claude Haiku 5.5, and compare cost per completed task. See [Optimizing for cost and intelligence](models/optimizing-for-cost-and-intelligence.md).
 2. **Implement prompt caching:** Reduce costs for repeated context.
 3. **Batch operations:** Use the Batch API for non-time-sensitive tasks.
 4. **Monitor usage patterns:** Track token consumption to identify optimization opportunities.

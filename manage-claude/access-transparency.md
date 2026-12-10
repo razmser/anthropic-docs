@@ -59,7 +59,7 @@ To enable Access Transparency:
   </Step>
 
   <Step title="Receive events through the Compliance API">
-    `anthropic_access` activities appear in your existing Activity Feed under your existing Compliance Access Key; no new endpoint or credentials are required.
+    `anthropic_access` activities appear in your existing Activity Feed under your existing Compliance Access Key; no new endpoint or credentials are required. If the Compliance API is off for your organization, see [Set up the Compliance API](compliance-api-access.md#set-up-the-compliance-api) to turn it on and create a key.
   </Step>
 </Steps>
 

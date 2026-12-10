@@ -28,7 +28,9 @@ First, decide which [workspaces](../workspaces.md) use Enterprise Frontier Safeg
   EFS is not a [HIPAA-eligible service](../api-and-data-retention.md#hipaa-readiness) and is not covered under your Business Associate Agreement (BAA). Do not send protected health information (PHI) to a workspace that uses EFS.
 </Warning>
 
-If your BAA coverage relies on a [Legacy Zero Data Retention (ZDR)](faq.md#glossary) arrangement, continue to use a Legacy ZDR workspace for workloads that process PHI. Otherwise, use a separate organization with HIPAA readiness turned on for those workloads. To check what your BAA covers, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+If your company has a BAA and already has access to EFS, decide where workloads that process PHI run. If your BAA coverage relies on a [Legacy Zero Data Retention (ZDR)](faq.md#glossary) arrangement, continue to use a Legacy ZDR workspace for them. Otherwise, use a separate organization with HIPAA readiness turned on. To check what your BAA covers, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+
+HIPAA readiness needs a BAA with Anthropic, and EFS is not currently available to a company that has one. Ask your Anthropic account team before you turn on HIPAA readiness.
 
 Then, check which steps you can undo and what else each step changes. Only a [customer-managed key](customer-managed-keys.md) is optional.
 
@@ -71,6 +73,8 @@ To set up Enterprise Frontier Safeguards, you need the following:
 
 ## 1. Get access
 
+If your company has a Business Associate Agreement (BAA) with Anthropic, EFS is not currently available for your organization.
+
 To get access on Claude Platform, an Organization Admin accepts the terms for your organization. Accepting the terms also enables an Organization Admin to turn off Anthropic Human Review. If your Anthropic account team has already given your organization access, skip this section.
 
 <Warning>
@@ -95,7 +99,9 @@ Accepting the terms changes more than the workspaces you plan to use. Read these
   </Accordion>
 
   <Accordion title="The Compliance API turns on and starts recording activity">
-    If any of those organizations has a [parent organization](../compliance-api-access.md#which-key-do-you-need), this happens in every organization under that parent, even if someone had turned the Compliance API off. Where people sign in to apps such as Claude Code and Cowork with a Claude subscription plan, the Compliance API also stores session transcripts.
+    You can’t turn the Compliance API off yourself in a Claude Console organization that has Enterprise Frontier Safeguards. An organization that’s linked to your [Verification Portal](https://portal.anthropic.com) profile after you accept can get the Compliance API too.
+
+    If a Claude Console organization has a [parent organization](../compliance-api-access.md#which-key-do-you-need), the Compliance API doesn’t spread to that parent or to the other organizations under it. To learn which key reads the organization’s activity, see [Linked Claude Console organizations with Enterprise Frontier Safeguards](../compliance-api-access.md#linked-organizations-with-efs).
   </Accordion>
 
   <Accordion title="Anthropic can copy data to your storage">
@@ -132,7 +138,7 @@ With EFS, Anthropic Human Review is always off, so your organization is responsi
 
 Decide who on your team reviews Safety Cases. To learn how Safety Cases reach your team, see [Get Safety Cases](flagged-cases.md#prepare).
 
-If your organization has both a [Legacy Zero Data Retention (ZDR)](faq.md#glossary) arrangement and a Business Associate Agreement (BAA) with Anthropic, you have one more step. Each time you turn on EFS for a workspace, the Claude Console shows a required checkbox about protected health information.
+Some organizations that already have access to EFS have one more step. It applies if your organization has both a [Legacy Zero Data Retention (ZDR)](faq.md#glossary) arrangement and a Business Associate Agreement (BAA) with Anthropic. Each time you turn on EFS for a workspace, the Claude Console shows a required checkbox about protected health information.
 
 <Steps>
   <Step title="Select Enterprise Frontier Safeguards">

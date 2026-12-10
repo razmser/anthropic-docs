@@ -110,6 +110,8 @@ Each model’s `capabilities` object also includes [`server_tools`](../api/model
 
 The top-level [`code_execution`](../api/models.md#model_capabilities.code_execution) capability is a different check. It reports whether code that Claude runs in the code execution tool can call the request’s other tools, as in [programmatic tool calling](../agents-and-tools/tool-use/programmatic-tool-calling.md). For Claude Haiku 4.5, for example, the Models API reports `server_tools.code_execution.supported` as `true` and `code_execution.supported` as `false`.
 
+Each model’s `capabilities` object also includes `async_tools`, which reports whether the model supports [async tools](../agents-and-tools/tool-use/async-tools.md). With async tools, you answer a slow tool call right away and send its result later. When `async_tools.supported` is `false`, a request returns a 400 error if it has the `wait_20261101` tool or a `tool_result` block with `status: "running"`. Even when `supported` is `true`, the API can still reject such a request for another reason. Examples are a call that [can’t be async](../agents-and-tools/tool-use/make-tool-calls-async.md#which-calls-can-be-async) and an organization with HIPAA readiness enabled.
+
 The API reference lists the List Models endpoint’s parameters and full response.
 
 (See the `models/list` method in [the API reference](../api/models/list.md).)

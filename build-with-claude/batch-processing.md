@@ -97,6 +97,7 @@ A small number of Messages API parameters are **not** supported in batch request
 | `speed` ([Fast mode](fast-mode.md)) | Fast mode tunes synchronous latency, which doesn’t apply to asynchronous batch processing. |
 | `fallbacks` ([Server-side fallback](refusals-and-fallback.md#server-side-fallback)) | Server-side fallback doesn’t apply to batches. To retry refused requests, see [Refusals in Message Batches](refusals-and-fallback.md#refusals-in-message-batches). |
 | `max_tokens: 0` | See [Batch limitations](batch-processing.md#batch-limitations). |
+| `status` on a `tool_result` block and the `wait_20261101` tool ([Async tools](../agents-and-tools/tool-use/async-tools.md)) | Async tools aren’t available in batch requests. |
 
 Because batches can take longer than 5 minutes to process, consider using the [1-hour cache duration](prompt-caching.md#1-hour-cache-duration) with prompt caching for better cache hit rates when processing batches with shared context.
 
@@ -1846,7 +1847,7 @@ Note that the failure of one request in a batch does not affect the processing o
   </Accordion>
 
   <Accordion title="Can I use the Message Batches API with other API features?">
-    Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, and `max_tokens: 0`) are not supported. See [What can be batched](batch-processing.md#what-can-be-batched) for the full list.
+    Yes, the Message Batches API supports nearly all features available in the Messages API, including most beta features. A small number of parameters (`stream`, `speed`, `fallbacks`, and `max_tokens: 0`) are not supported. [Async tools](../agents-and-tools/tool-use/async-tools.md) aren’t available either. See [What can be batched](batch-processing.md#what-can-be-batched) for the full list.
   </Accordion>
 
   <Accordion title="How does the Message Batches API affect pricing?">

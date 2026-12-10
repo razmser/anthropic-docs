@@ -195,6 +195,8 @@ If [workflow runs](workflow-runs.md#budgets-and-limits) are open, each one that 
 
 A thread whose final request both crosses the cap and completes its turn reports `end_turn` on its own `session.thread_status_idle` event while the session still reports `budget_reached`; treat the session-level `stop_reason` (java, php: `stopReason`; csharp, go: `StopReason`) as the signal that the session paused at its budget.
 
+In a session with [async tools](async-tools.md), the platform also checks the cap before each tool call. New calls don’t run once the session reaches the cap. Open work, including a call that you allow at the cap, can add to list cost until it ends. An idle event with `requires_action` can come before `budget_reached`. After your confirmation or tool result, the session can go `running` again with no model request before it goes idle with `budget_reached`. See the [budget rules for async tools](async-tools-features.md#session-budgets).
+
 ### Events accepted at the cap
 
 While the session is at or over its budget, it accepts only events that settle work already in progress:

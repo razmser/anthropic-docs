@@ -302,7 +302,8 @@ The span has the [token usage attributes](spans.md#token-usage).
 * **Parent of the API span:**
 
   * **Messages API:** The [`anthropic.messages.create`](spans.md#anthropic-messages-create) span for the request in which the API runs the tool.
-  * **Managed Agents:** The [`anthropic.session.turn`](spans.md#anthropic-session-turn) span for the turn in which the tool runs. For a tool use that waits for a [`user.tool_confirmation`](../beta/sessions/events.md#beta_managed_agents_user_tool_confirmation_event) event, that is the turn that starts because of the confirmation.
+  * **Managed Agents without async tools:** The [`anthropic.session.turn`](spans.md#anthropic-session-turn) span for the turn in which the tool runs. For a tool use that waits for a [`user.tool_confirmation`](../beta/sessions/events.md#beta_managed_agents_user_tool_confirmation_event) event, that is the turn that starts because of the confirmation.
+  * **Managed Agents with [async tools](../../managed-agents/async-tools.md):** The `anthropic.session.turn` span for the turn in which the tool runs. The script that the agent writes to call its tools has no span. If the thread is `running` when it reads a `user.tool_confirmation`, no turn span starts. The tool use and its confirmation can then be in one turn span. If the confirmation takes an idle thread to `running`, it starts a turn span, even when other calls still wait on the application.
   * For a tool use from code that another tool runs, the tool span for that tool. On the Messages API, that tool is the [code execution tool](../../agents-and-tools/tool-use/code-execution-tool.md).
 
 * **Children of the SDK span:** The spans that the tool’s code starts.
