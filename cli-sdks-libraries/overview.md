@@ -1,7 +1,7 @@
 ---
 title: SDKs, CLI, and libraries
 url: https://platform.claude.com/docs/en/cli-sdks-libraries/overview
-description: "Official tools for building with the Claude API: client SDKs in seven languages, the ant CLI, the Terraform provider, and framework-specific libraries."
+description: "Official tools for building with the Claude API: client SDKs, the ant CLI, the Terraform provider, and framework-specific libraries."
 ---
 
 Anthropic provides four kinds of official tooling for building with the Claude API:
@@ -70,7 +70,7 @@ Each major version of a client SDK sends one [API version](../api/versioning.md)
 | TypeScript | `1.20.0` | [`@anthropic-ai/sdk`](https://www.npmjs.com/package/@anthropic-ai/sdk) |
 | C# | `13.20.0` | [`Anthropic`](https://www.nuget.org/packages/Anthropic) |
 | Go | `2.21.0` | [`github.com/anthropics/anthropic-sdk-go/v2`](https://pkg.go.dev/github.com/anthropics/anthropic-sdk-go/v2) |
-| Java | `3.20.0` | [`com.anthropic:anthropic-java`](https://central.sonatype.com/artifact/com.anthropic/anthropic-java) |
+| Java | `3.21.0` | [`com.anthropic:anthropic-java`](https://central.sonatype.com/artifact/com.anthropic/anthropic-java) |
 | PHP | `1.20.0` | [`anthropic-ai/sdk`](https://packagist.org/packages/anthropic-ai/sdk) |
 | Ruby | `2.20.0` | [`anthropic` on RubyGems](https://rubygems.org/gems/anthropic) |
 

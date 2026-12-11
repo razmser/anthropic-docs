@@ -247,6 +247,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -596,6 +598,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -937,6 +941,8 @@ An Admin API key with the `write:compliance_review_cases` scope can call this en
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -1432,6 +1438,8 @@ An Admin API key with the `read:compliance_review_cases` scope can call this end
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1699,6 +1707,8 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -3220,7 +3230,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                                   Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                              - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                              - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                                 `javascript_exec`'s config overrides.
 
@@ -4703,7 +4713,7 @@ The API key must have the `read:compliance_review_items`, `read:compliance_user_
 
                               When true, guarantees schema validation on tool names and inputs
 
-                          - `BetaToolSearchToolBm25_20251119 object`
+                          - `BetaToolSearchToolBM25_20251119 object`
 
                             - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -5881,13 +5891,7 @@ curl https://api.anthropic.com/v1/compliance/review/items/$ITEM_ID \
           "service_tier": "standard",
           "speed": "standard"
         },
-        "input_transformations": [
-          {
-            "path": "path",
-            "reason": "model_binding_mismatch",
-            "type": "thinking_dropped"
-          }
-        ]
+        "input_transformations": []
       },
       "type": "create_message"
     },

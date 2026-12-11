@@ -125,6 +125,8 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1813,7 +1815,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
                             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                           `javascript_exec`'s config overrides.
 
@@ -3294,7 +3296,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
                         When true, guarantees schema validation on tool names and inputs
 
-                    - `BetaToolSearchToolBm25_20251119 object`
+                    - `BetaToolSearchToolBM25_20251119 object`
 
                       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -4381,7 +4383,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
   - `BetaAdvisorTool20260301 object`
 
-  - `BetaToolSearchToolBm25_20251119 object`
+  - `BetaToolSearchToolBM25_20251119 object`
 
   - `BetaToolSearchToolRegex20251119 object`
 
@@ -5793,7 +5795,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
                         Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                    - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                    - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                       `javascript_exec`'s config overrides.
 
@@ -7276,7 +7278,7 @@ Learn more about the Messages API in our [user guide](../../../get-started.md)
 
                     When true, guarantees schema validation on tool names and inputs
 
-                - `BetaToolSearchToolBm25_20251119 object`
+                - `BetaToolSearchToolBM25_20251119 object`
 
                   - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -8677,6 +8679,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
+- `mcp_server_name_invalid` (HTTP status 400)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `media_download_failed` (HTTP status 400)
 
   One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
@@ -8918,13 +8924,7 @@ curl https://api.anthropic.com/v1/messages \
     "service_tier": "standard",
     "speed": "standard"
   },
-  "input_transformations": [
-    {
-      "path": "path",
-      "reason": "model_binding_mismatch",
-      "type": "thinking_dropped"
-    }
-  ]
+  "input_transformations": []
 }
 ```
 

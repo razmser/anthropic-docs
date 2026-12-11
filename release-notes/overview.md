@@ -14,7 +14,8 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
 
 ### December 10, 2026
 
-* You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost. List your tag keys, add values to a tag key’s list, and set the tags on claude.ai projects from your own systems. The Admin API for project tags is in beta. See [Classify Claude Enterprise usage and cost with project tags](https://platform.claude.com/docs/en/manage-claude/project-tags).
+* You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost. List your tag keys, add values to a tag key’s list, and set the tags on claude.ai projects from your own systems. The Admin API for project tags is in beta. See [Classify Claude Enterprise usage and cost with project tags](../manage-claude/project-tags.md).
+* The API emits [`anthropic.messages.create`](../api/opentelemetry/spans.md#anthropic-messages-create-in-a-message-batch) spans for the requests in a [Message Batch](../build-with-claude/batch-processing.md) when it processes them. A large batch can send many spans. With Full content, these spans include the requests’ prompts and replies. To turn off these spans for a batch, send its create request with a `traceparent` header with the sampled flag off.
 
 ### December 9, 2026
 
@@ -25,7 +26,7 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
 * The Compliance API [Activity Feed](../manage-claude/compliance-activity-feed.md) now shows the Microsoft Purview sensitivity labels (MIP labels) of files that members upload to a chat or project. The file metadata and chat messages endpoints can return the labels of files in chats too. Labels are in beta for Claude Enterprise organizations. See [Microsoft Purview sensitivity labels (MIP labels)](../manage-claude/compliance-content-data.md#sensitivity-labels).
 * We’ve launched async tools in beta for Claude Managed Agents. With async tools, the agent can keep working and respond to your messages while its tool calls run. To turn them on, set `async_tools` to `{"type": "enabled"}` when you create a session. Async tools change how your client answers tool calls, so read [Async tools in Claude Managed Agents](../managed-agents/async-tools.md) first.
 * API keys from the Claude Console, including Admin API keys, can now only view and test telemetry destinations. To add, change, disable, or delete one, use the Console, sign in to the `ant` CLI as an admin, or use a service account’s `org:admin` token. With a sign-in or a token, leave `ANTHROPIC_API_KEY` unset. See [Admin API and CLI](../manage-claude/opentelemetry/api.md#admin-api-and-cli).
-* Security posture is out of beta for Claude Enterprise organizations. See [Security posture in the Compliance API](../manage-claude/compliance-security-posture/overview.md).
+* Security center is out of beta for Claude Enterprise organizations. See [Security posture in the Compliance API](../manage-claude/compliance-security-posture/overview.md).
 * You can now [pause an agent](../managed-agents/self-hosted/pause-an-agent.md) in self-hosted Claude Managed Agents. One request interrupts the agent’s running sessions and refuses new work until you unpause the agent. Some work can continue during a pause.
 * We’ve added [workload authorization grants](../managed-agents/self-hosted/workload-authorization-grants.md) in beta to self-hosted Claude Managed Agents, as part of agent identity. Your server can get an OAuth access token for each agent, in place of a token that you supply. Agents can then call MCP servers that an authorization server protects.
 

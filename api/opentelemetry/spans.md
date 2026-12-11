@@ -188,6 +188,23 @@ The span has the [token usage attributes](spans.md#token-usage). The SDK span al
 
 A request’s spans don’t have the response’s server tool usage counts, such as `web_search_requests`. Instead, the API emits a [tool span](spans.md#anthropic-tool-use-anthropic-mcp-tool-use-and-anthropic-custom-tool-use) for each use of a server tool.
 
+### `anthropic.messages.create` for a request in a Message Batch
+
+The same as the API’s [`anthropic.messages.create`](spans.md#anthropic-messages-create) span, except for the following:
+
+* **Source:** The API, when it processes a request in a [Message Batch](../../build-with-claude/batch-processing.md).
+* **Parent:** None.
+
+The span doesn’t have the [request span attributes](spans.md#request-span-attributes) or `user.id`. It doesn’t have `anthropic.request.service_tier` either, because a batch ignores a request’s `service_tier`. It has the following attribute too:
+
+| Attribute | Type | Description |
+| ----- | ----- | ----- |
+| `anthropic.message.batch.id` | `string` | The ID of the batch that the request is in. |
+
+The API can process a request more than once, so a request can have more than one span, each in its own trace. If an attempt fails and the API retries it, that attempt’s span can have the status `ERROR` even though the request succeeds later. The batch’s results have each request’s outcome. In [content mode](../../manage-claude/opentelemetry.md#choose-a-content-mode), only the trace for the attempt that produces the result has the reply and the content on tool spans.
+
+A large batch can send many spans. If your destination can’t keep up, the API drops these spans before the spans for your other requests. To turn off these spans for a batch, send its create request with a [`traceparent` header](../../manage-claude/opentelemetry/api.md#connect-api-spans-to-your-own-traces) with the sampled flag off, for example `traceparent: 00-4bf92f3577b34da6a3ce929d0e0e4736-00f067aa0ba902b7-00`. In the SDK, the flag follows your sampler.
+
 ### `anthropic.messages.count_tokens`
 
 * **Source:** The SDK. The API doesn’t emit a span for [`POST /v1/messages/count_tokens`](../messages/count_tokens.md).

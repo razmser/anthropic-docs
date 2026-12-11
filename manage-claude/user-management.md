@@ -24,7 +24,7 @@ The Admin API is a single set of endpoints under `https://api.anthropic.com/v1/o
 | [Members](user-management.md#members) and [invites](user-management.md#invites) | Available (see the [Admin API](admin-api.md) page) | Available (this page) |
 | [Groups](user-management.md#groups) | Not available | Available (this page) |
 | [Custom roles](user-management.md#custom-roles) | Not available | Available, read-only (this page) |
-| [Plugins](plugins-api.md), [project tags](https://platform.claude.com/docs/en/manage-claude/project-tags), and [Claude Tag](claude-tag-api.md) | Not available | Available in beta |
+| [Plugins](plugins-api.md), [project tags](project-tags.md), and [Claude Tag](claude-tag-api.md) | Not available | Available in beta |
 | [IP allowlist](ip-allowlist-api.md) | Available in beta | Available in beta |
 | [Spend limits](spend-limits-api.md) | Not available | Available |
 | Usage and cost reports | Available through the [Usage and Cost Analytics API](usage-cost-analytics-api.md) | Available through the [Usage and Cost Analytics API](usage-cost-analytics-api.md) and the [Claude Enterprise Analytics API](analytics-api.md#get-access-to-the-claude-enterprise-analytics-api) |

@@ -35,7 +35,7 @@ featureMetadata:
     Claude Models on Google Cloud (Anthropic managed): stable
     Claude Models on Google Cloud (Google managed):
       availability: stable
-      note: Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
+      note: Only base64 image sources. A lower [request size limit](../api/overview.md#request-size-limits) than the Claude API's.
     Microsoft Foundry: stable
 ---
 
@@ -1439,9 +1439,11 @@ Vision (images) is available on every model.
 | Status | Cloud platforms |
 | ----- | ----- |
 | Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Microsoft Foundry](claude-in-microsoft-foundry.md) |
-| Available<sup>1</sup> | [Amazon Bedrock](claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md) |
+| Available<sup>1</sup> | [Amazon Bedrock](claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md) |
+| Available<sup>2</sup> | [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md) |
 
 1. Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
+2. Only base64 image sources. A lower [request size limit](../api/overview.md#request-size-limits) than the Claude API’s.
 
 #### [Managed Agents](../managed-agents/overview.md)
 

@@ -51,7 +51,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
       </Tab>
 
       <Tab title="go install">
-        You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+        You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
         ```bash
         go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -204,7 +204,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
           </Tab>
 
           <Tab title="go install">
-            You can also install the CLI from source with `go install`, which requires Go 1.26.10 or later.
+            You can also install the CLI from source with `go install`, which requires Go 1.26.11 or later.
 
             ```bash
             go install github.com/anthropics/anthropic-cli/v2/cmd/ant@latest
@@ -517,7 +517,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
             }
 
             dependencies {
-                implementation("com.anthropic:anthropic-java:3.20.0")
+                implementation("com.anthropic:anthropic-java:3.21.0")
             }
 
             application {
@@ -543,7 +543,7 @@ By the end of this quickstart, you’ll have sent Claude a question and gotten i
                 <dependency>
                   <groupId>com.anthropic</groupId>
                   <artifactId>anthropic-java</artifactId>
-                  <version>3.20.0</version>
+                  <version>3.21.0</version>
                 </dependency>
               </dependencies>
             </project>

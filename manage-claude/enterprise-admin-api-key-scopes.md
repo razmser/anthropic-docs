@@ -31,7 +31,7 @@ Both scopes act on projects across your organization, private projects included.
 
 The Admin API for project tags is in beta. The Claude Help Center’s [Track spend by cost code with project tags](https://support.claude.com/en/articles/18251257-track-spend-by-cost-code-with-project-tags) article says which organizations can use project tags.
 
-For the endpoints these scopes cover, see [Classify Claude Enterprise usage and cost with project tags](https://platform.claude.com/docs/en/manage-claude/project-tags).
+For the endpoints these scopes cover, see [Classify Claude Enterprise usage and cost with project tags](project-tags.md).
 
 ### Admin API IP allowlist
 

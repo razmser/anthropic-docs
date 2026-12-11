@@ -127,6 +127,8 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -1815,7 +1817,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
                             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                           `javascript_exec`'s config overrides.
 
@@ -3296,7 +3298,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
                         When true, guarantees schema validation on tool names and inputs
 
-                    - `BetaToolSearchToolBm25_20251119 object`
+                    - `BetaToolSearchToolBM25_20251119 object`
 
                       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -4383,7 +4385,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
   - `BetaAdvisorTool20260301 object`
 
-  - `BetaToolSearchToolBm25_20251119 object`
+  - `BetaToolSearchToolBM25_20251119 object`
 
   - `BetaToolSearchToolRegex20251119 object`
 
@@ -5795,7 +5797,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
                         Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                    - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                    - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                       `javascript_exec`'s config overrides.
 
@@ -7278,7 +7280,7 @@ Learn more about the Messages API in our [user guide](../../get-started.md)
 
                     When true, guarantees schema validation on tool names and inputs
 
-                - `BetaToolSearchToolBm25_20251119 object`
+                - `BetaToolSearchToolBM25_20251119 object`
 
                   - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -8679,6 +8681,10 @@ On a streaming call, the errors listed below apply when the API rejects the requ
 
   The request sets no `inference_geo`, and its workspace has no default inference geo that the request can use. Set `inference_geo` on the request, or set the workspace's default.
 
+- `mcp_server_name_invalid` (HTTP status 400)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
+
 - `media_download_failed` (HTTP status 400)
 
   One or more images or documents in the request could not be downloaded from their URLs, and trying again is not expected to help. Fix the URL of each block in `paths`, send its content another way, or remove it, then retry.
@@ -8920,13 +8926,7 @@ curl https://api.anthropic.com/v1/messages \
     "service_tier": "standard",
     "speed": "standard"
   },
-  "input_transformations": [
-    {
-      "path": "path",
-      "reason": "model_binding_mismatch",
-      "type": "thinking_dropped"
-    }
-  ]
+  "input_transformations": []
 }
 ```
 
@@ -9104,6 +9104,8 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -10781,7 +10783,7 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
 
                             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                           `javascript_exec`'s config overrides.
 
@@ -12262,7 +12264,7 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
 
                         When true, guarantees schema validation on tool names and inputs
 
-                    - `BetaToolSearchToolBm25_20251119 object`
+                    - `BetaToolSearchToolBM25_20251119 object`
 
                       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -13128,7 +13130,7 @@ Learn more about token counting in our [user guide](../../build-with-claude/toke
 
   - `BetaAdvisorTool20260301 object`
 
-  - `BetaToolSearchToolBm25_20251119 object`
+  - `BetaToolSearchToolBM25_20251119 object`
 
   - `BetaToolSearchToolRegex20251119 object`
 
@@ -13217,6 +13219,10 @@ Each code below is the value of `error.details.error_code` in the response body.
 - `document_text_limit_exceeded` (HTTP status 400)
 
   The request's PDFs hold too much text, or its cited documents and web search results could be split into too many sentences. Send less text.
+
+- `mcp_server_name_invalid` (HTTP status 400)
+
+  The model does not accept the name of an MCP server that the request names, in `mcp_servers` or in an `mcp_tool_use` block. Rename the server everywhere the request names it, then retry.
 
 - `media_processing_failed` (HTTP status 400)
 
@@ -15464,7 +15470,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                      - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                      - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                         `javascript_exec`'s config overrides.
 
@@ -16945,7 +16951,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                       When true, guarantees schema validation on tool names and inputs
 
-                  - `BetaToolSearchToolBm25_20251119 object`
+                  - `BetaToolSearchToolBM25_20251119 object`
 
                     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -18462,9 +18468,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         pattern: ^srvtoolu_[a-zA-Z0-9_]+$
 
-### Beta Browser Javascript Exec Config
+### Beta Browser JavaScript Exec Config
 
-- `BetaBrowserJavascriptExecConfig object`
+- `BetaBrowserJavaScriptExecConfig object`
 
   `javascript_exec`'s config overrides.
 
@@ -18476,9 +18482,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-### Beta Browser Javascript Exec Input
+### Beta Browser JavaScript Exec Input
 
-- `BetaBrowserJavascriptExecInput object`
+- `BetaBrowserJavaScriptExecInput object`
 
   Execute JavaScript in the page context and return the value of the last
   expression. The code runs with access to the DOM, `window`, and page variables.
@@ -18492,9 +18498,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     Tab to act on. Defaults to the active tab when omitted.
 
-### Beta Browser Javascript Exec Tool Use Block
+### Beta Browser JavaScript Exec Tool Use Block
 
-- `BetaBrowserJavascriptExecToolUseBlock object`
+- `BetaBrowserJavaScriptExecToolUseBlock object`
 
   - `type: "tool_use"`
 
@@ -18504,7 +18510,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     pattern: ^[a-zA-Z0-9_-]+$
 
-  - `input: BetaBrowserJavascriptExecInput`
+  - `input: BetaBrowserJavaScriptExecInput`
 
     Execute JavaScript in the page context and return the value of the last
     expression. The code runs with access to the DOM, `window`, and page variables.
@@ -21952,7 +21958,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Which party invoked the tool call: the model directly, or a server tool on its behalf.
 
-  - `BetaBrowserJavascriptExecToolUseBlock object`
+  - `BetaBrowserJavaScriptExecToolUseBlock object`
 
     - `type: "tool_use"`
 
@@ -21962,7 +21968,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       pattern: ^[a-zA-Z0-9_-]+$
 
-    - `input: BetaBrowserJavascriptExecInput`
+    - `input: BetaBrowserJavaScriptExecInput`
 
       Execute JavaScript in the page context and return the value of the last
       expression. The code runs with access to the DOM, `window`, and page variables.
@@ -22128,7 +22134,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-    - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+    - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
       `javascript_exec`'s config overrides.
 
@@ -22511,7 +22517,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-  - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+  - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
     `javascript_exec`'s config overrides.
 
@@ -25070,7 +25076,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                   `javascript_exec`'s config overrides.
 
@@ -26553,7 +26559,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                 When true, guarantees schema validation on tool names and inputs
 
-            - `BetaToolSearchToolBm25_20251119 object`
+            - `BetaToolSearchToolBM25_20251119 object`
 
               - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -27241,7 +27247,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                     Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                   `javascript_exec`'s config overrides.
 
@@ -28724,7 +28730,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                 When true, guarantees schema validation on tool names and inputs
 
-            - `BetaToolSearchToolBm25_20251119 object`
+            - `BetaToolSearchToolBM25_20251119 object`
 
               - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -32916,7 +32922,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                       Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                  - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                  - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                     `javascript_exec`'s config overrides.
 
@@ -34399,7 +34405,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                   When true, guarantees schema validation on tool names and inputs
 
-              - `BetaToolSearchToolBm25_20251119 object`
+              - `BetaToolSearchToolBM25_20251119 object`
 
                 - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -36240,7 +36246,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                       Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                  - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                  - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                     `javascript_exec`'s config overrides.
 
@@ -37721,7 +37727,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                   When true, guarantees schema validation on tool names and inputs
 
-              - `BetaToolSearchToolBm25_20251119 object`
+              - `BetaToolSearchToolBM25_20251119 object`
 
                 - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -42634,7 +42640,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                         Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                    - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                    - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                       `javascript_exec`'s config overrides.
 
@@ -44117,7 +44123,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                     When true, guarantees schema validation on tool names and inputs
 
-                - `BetaToolSearchToolBm25_20251119 object`
+                - `BetaToolSearchToolBM25_20251119 object`
 
                   - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -46718,7 +46724,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                         Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                    - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                    - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                       `javascript_exec`'s config overrides.
 
@@ -48199,7 +48205,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                     When true, guarantees schema validation on tool names and inputs
 
-                - `BetaToolSearchToolBm25_20251119 object`
+                - `BetaToolSearchToolBM25_20251119 object`
 
                   - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -50611,7 +50617,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                           `javascript_exec`'s config overrides.
 
@@ -52092,7 +52098,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                         When true, guarantees schema validation on tool names and inputs
 
-                    - `BetaToolSearchToolBm25_20251119 object`
+                    - `BetaToolSearchToolBM25_20251119 object`
 
                       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -54275,7 +54281,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                         Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                    - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                    - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                       `javascript_exec`'s config overrides.
 
@@ -55758,7 +55764,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                     When true, guarantees schema validation on tool names and inputs
 
-                - `BetaToolSearchToolBm25_20251119 object`
+                - `BetaToolSearchToolBM25_20251119 object`
 
                   - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -58170,7 +58176,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                      - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                      - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                         `javascript_exec`'s config overrides.
 
@@ -59653,7 +59659,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                       When true, guarantees schema validation on tool names and inputs
 
-                  - `BetaToolSearchToolBm25_20251119 object`
+                  - `BetaToolSearchToolBM25_20251119 object`
 
                     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -62085,7 +62091,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                           `javascript_exec`'s config overrides.
 
@@ -63568,7 +63574,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                         When true, guarantees schema validation on tool names and inputs
 
-                    - `BetaToolSearchToolBm25_20251119 object`
+                    - `BetaToolSearchToolBM25_20251119 object`
 
                       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -65941,7 +65947,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                 Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-            - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+            - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
               `javascript_exec`'s config overrides.
 
@@ -67424,7 +67430,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
             When true, guarantees schema validation on tool names and inputs
 
-        - `BetaToolSearchToolBm25_20251119 object`
+        - `BetaToolSearchToolBM25_20251119 object`
 
           - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -68183,7 +68189,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                 Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-            - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+            - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
               `javascript_exec`'s config overrides.
 
@@ -69666,7 +69672,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
             When true, guarantees schema validation on tool names and inputs
 
-        - `BetaToolSearchToolBm25_20251119 object`
+        - `BetaToolSearchToolBM25_20251119 object`
 
           - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -70344,7 +70350,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -71827,7 +71833,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       When true, guarantees schema validation on tool names and inputs
 
-  - `BetaToolSearchToolBm25_20251119 object`
+  - `BetaToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -73049,7 +73055,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                       Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                  - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                  - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                     `javascript_exec`'s config overrides.
 
@@ -74532,7 +74538,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                   When true, guarantees schema validation on tool names and inputs
 
-              - `BetaToolSearchToolBm25_20251119 object`
+              - `BetaToolSearchToolBM25_20251119 object`
 
                 - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -76608,7 +76614,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
           `javascript_exec`'s config overrides.
 
@@ -78091,7 +78097,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         When true, guarantees schema validation on tool names and inputs
 
-    - `BetaToolSearchToolBm25_20251119 object`
+    - `BetaToolSearchToolBM25_20251119 object`
 
       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -78665,7 +78671,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
             Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-        - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+        - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
           `javascript_exec`'s config overrides.
 
@@ -80148,7 +80154,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         When true, guarantees schema validation on tool names and inputs
 
-    - `BetaToolSearchToolBm25_20251119 object`
+    - `BetaToolSearchToolBM25_20251119 object`
 
       - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -81182,9 +81188,9 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
     minLength: 1, maxLength: 64, pattern: ^[a-zA-Z0-9_-]+$
 
-### Beta Tool Search Tool Bm25 20251119
+### Beta Tool Search Tool BM25 20251119
 
-- `BetaToolSearchToolBm25_20251119 object`
+- `BetaToolSearchToolBM25_20251119 object`
 
   - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -82122,7 +82128,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-      - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+      - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
         `javascript_exec`'s config overrides.
 
@@ -83605,7 +83611,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
       When true, guarantees schema validation on tool names and inputs
 
-  - `BetaToolSearchToolBm25_20251119 object`
+  - `BetaToolSearchToolBM25_20251119 object`
 
     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -84977,7 +84983,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         Which party invoked the tool call: the model directly, or a server tool on its behalf.
 
-    - `BetaBrowserJavascriptExecToolUseBlock object`
+    - `BetaBrowserJavaScriptExecToolUseBlock object`
 
       - `type: "tool_use"`
 
@@ -84987,7 +84993,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
         pattern: ^[a-zA-Z0-9_-]+$
 
-      - `input: BetaBrowserJavascriptExecInput`
+      - `input: BetaBrowserJavaScriptExecInput`
 
         Execute JavaScript in the page context and return the value of the last
         expression. The code runs with access to the DOM, `window`, and page variables.
@@ -87623,7 +87629,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                           Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                      - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                      - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                         `javascript_exec`'s config overrides.
 
@@ -89104,7 +89110,7 @@ curl https://bedrock-mantle.$AWS_REGION.api.aws/anthropic/v1/messages/count_toke
 
                       When true, guarantees schema validation on tool names and inputs
 
-                  - `BetaToolSearchToolBm25_20251119 object`
+                  - `BetaToolSearchToolBM25_20251119 object`
 
                     - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -91890,6 +91896,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -93598,7 +93606,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
                                 Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                            - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                            - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                               `javascript_exec`'s config overrides.
 
@@ -95079,7 +95087,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
                             When true, guarantees schema validation on tool names and inputs
 
-                        - `BetaToolSearchToolBm25_20251119 object`
+                        - `BetaToolSearchToolBM25_20251119 object`
 
                           - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 
@@ -96166,7 +96174,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
       - `BetaAdvisorTool20260301 object`
 
-      - `BetaToolSearchToolBm25_20251119 object`
+      - `BetaToolSearchToolBM25_20251119 object`
 
       - `BetaToolSearchToolRegex20251119 object`
 
@@ -96512,6 +96520,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -96859,6 +96869,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -97216,6 +97228,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -97554,6 +97568,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
@@ -97783,6 +97799,8 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
   - `"ce-claude-code-managed-settings-2026-10-06"`
 
   - `"ce-connectors-2026-09-16"`
+
+  - `"ce-project-tags-2026-10-09"`
 
   - `"efs-2026-10-01"`
 
@@ -99240,7 +99258,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
                               Whether this member is offered to the model. Default is per member, per the toolset's documentation. A member whose enabled resolves false is withheld from the served schema.
 
-                          - `javascript_exec: optional BetaBrowserJavascriptExecConfig or null`
+                          - `javascript_exec: optional BetaBrowserJavaScriptExecConfig or null`
 
                             `javascript_exec`'s config overrides.
 
@@ -100723,7 +100741,7 @@ Learn more about the Message Batches API in our [user guide](../../build-with-cl
 
                           When true, guarantees schema validation on tool names and inputs
 
-                      - `BetaToolSearchToolBm25_20251119 object`
+                      - `BetaToolSearchToolBM25_20251119 object`
 
                         - `type: "tool_search_tool_bm25_20251119" or "tool_search_tool_bm25"`
 

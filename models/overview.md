@@ -74,11 +74,11 @@ Older models might still be available, but where possible, you should default to
 | [Claude Opus 5.5](opus-5-5/overview.md) | 1M tokens | 128K tokens | $4 / MTok | $20 / MTok |
 | [Claude Sonnet 5.5](sonnet-5-5/overview.md) | 1M tokens | 128K tokens | $2 / MTok | $10 / MTok |
 | [Claude Haiku 5.5](haiku-5-5/overview.md) | 1M tokens | 128K tokens | From $0.10 / MTok | From $0.50 / MTok |
-| [Claude Mythos 5.2](mythos-5-2/overview.md) ([limited availability](https://support.claude.com/en/articles/14604842)) | 1M tokens | 128K tokens | $8 / MTok | $40 / MTok |
+| [Claude Mythos 5.2](mythos-5-2/overview.md) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $8 / MTok | $40 / MTok |
 | [Claude Fable 5.1](fable-5-1/overview.md) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
-| [Claude Mythos 5.1](mythos-5-1/overview.md) ([limited availability](https://support.claude.com/en/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
+| [Claude Mythos 5.1](mythos-5-1/overview.md) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
 | [Claude Fable 5](fable-5/overview.md) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
-| [Claude Mythos 5](mythos-5/overview.md) ([limited availability](https://support.claude.com/en/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
+| [Claude Mythos 5](mythos-5/overview.md) ([limited availability](https://support.claude.com/articles/14604842)) | 1M tokens | 128K tokens | $10 / MTok | $50 / MTok |
 | [Claude Opus 5](opus-5/overview.md) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
 | [Claude Opus 4.8](opus-4-8/overview.md) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
 | [Claude Opus 4.7](opus-4-7/overview.md) | 1M tokens | 128K tokens | $5 / MTok | $25 / MTok |
@@ -93,7 +93,7 @@ Older models might still be available, but where possible, you should default to
 | [Claude Haiku 4.5](haiku-4-5/overview.md) | 200K tokens | 64K tokens | $1 / MTok | $5 / MTok |
 
 * **MTok:** Million tokens. $5 / MTok is $5 for every million tokens.
-* **Limited access:** Available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/en/articles/14604842). To request access, apply to the program that covers your use case.
+* **Limited access:** Available only to organizations verified through Anthropic’s verification programs, such as the [Cyber Verification Program](https://support.claude.com/articles/14604842). To request access, apply to the program that covers your use case.
 * **Retired:** May still be available on other cloud platforms. See [Model deprecations](../about-claude/model-deprecations.md) for more.
 
 ## Using the Models API

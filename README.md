@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **1107 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **1122 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -245,6 +245,17 @@ Generated files are replaced by the next successful sync. Original content belon
 - [List API Keys](api/beta/organization/api_keys/list.md)
 - [Retrieve API Key (Admin API)](api/beta/organization/api_keys/retrieve.md)
 - [Update API Key](api/beta/organization/api_keys/update.md)
+- [Apps](api/beta/organization/apps.md)
+- [Project Tag Keys](api/beta/organization/apps/project_tag_keys.md)
+- [List Project Tag Keys](api/beta/organization/apps/project_tag_keys/list.md)
+- [Get Project Tag Key](api/beta/organization/apps/project_tag_keys/retrieve.md)
+- [Values](api/beta/organization/apps/project_tag_keys/values.md)
+- [Add Project Tag Value](api/beta/organization/apps/project_tag_keys/values/create.md)
+- [List Project Tag Values](api/beta/organization/apps/project_tag_keys/values/list.md)
+- [Projects](api/beta/organization/apps/projects.md)
+- [Tags](api/beta/organization/apps/projects/tags.md)
+- [Get Project Tags](api/beta/organization/apps/projects/tags/retrieve.md)
+- [Update Project Tags](api/beta/organization/apps/projects/tags/update.md)
 - [Claude Code](api/beta/organization/claude_code.md)
 - [Managed Settings](api/beta/organization/claude_code/managed_settings.md)
 - [Configuration](api/beta/organization/claude_code/managed_settings/configuration.md)
@@ -957,6 +968,10 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Set up OpenTelemetry with the Anthropic SDK](manage-claude/opentelemetry/sdk.md)
 - [Organization webhooks](manage-claude/organization-webhooks.md)
 - [Plugins API](manage-claude/plugins-api.md)
+- [Classify Claude Enterprise usage and cost with project tags](manage-claude/project-tags.md)
+- [Project IDs for project tags](manage-claude/project-tags/project-ids.md)
+- [Project tag rules and limits](manage-claude/project-tags/rules-and-limits.md)
+- [Project tags troubleshooting](manage-claude/project-tags/troubleshooting.md)
 - [Rate Limits API](manage-claude/rate-limits-api.md)
 - [Spend Limits API](manage-claude/spend-limits-api.md)
 - [Usage and Cost Analytics API](manage-claude/usage-cost-analytics-api.md)

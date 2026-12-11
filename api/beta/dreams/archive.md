@@ -131,6 +131,8 @@ See the [Dreams guide](../../../managed-agents/dreams.md#archive-a-dream) to lea
 
   - `"ce-connectors-2026-09-16"`
 
+  - `"ce-project-tags-2026-10-09"`
+
   - `"efs-2026-10-01"`
 
   - `"google-managed-data-controls-2026-09-01"`
