@@ -269,6 +269,8 @@ The same as [`anthropic.sessions.<method>`](spans.md#anthropic-sessions-method),
 
 A turn starts when its thread enters the `running` state and ends when the thread leaves it.
 
+The API emits the span for a turn that starts because a workflow run ended, and the spans under it, even when the session’s requests had the [sampled flag](../../manage-claude/opentelemetry/api.md#connect-api-spans-to-your-own-traces) off.
+
 | Attribute | Type | Description |
 | ----- | ----- | ----- |
 | `gen_ai.operation.name` | `string` | `invoke_agent` |

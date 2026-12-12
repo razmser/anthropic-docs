@@ -155,15 +155,7 @@ Structure your application so that Claude can reliably distinguish untrusted con
 * **Red-team your own agent.** Before deploying, test your workflow with documents, emails, and tool outputs that deliberately contain injection attempts, and confirm that Claude ignores them and that your screening and confirmation steps catch the rest.
 
 <Note>
-  If you’re using the 
-
-  [computer use tool](../../agents-and-tools/tool-use/computer-use-tool.md)
-
-   or the 
-
-  [browser use tool](../../agents-and-tools/tool-use/browser-use-tool.md)
-
-  , Anthropic runs additional classifiers on what the tools return, such as screenshots or page text. The classifiers scan this content for potential prompt injections and steer Claude to check whether the instruction really came from you before acting. See those pages for details and opt-out information.
+  If you’re using the [computer use tool](../../agents-and-tools/tool-use/computer-use-tool.md) or the [browser use tool](../../agents-and-tools/tool-use/browser-use-tool.md), Anthropic runs additional classifiers on what the tools return, such as screenshots or page text. The classifiers scan this content for potential prompt injections and steer Claude to check whether the instruction really came from you before acting. See those pages for details and opt-out information.
 </Note>
 
 ## Continuous monitoring

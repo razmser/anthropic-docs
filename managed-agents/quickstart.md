@@ -827,15 +827,7 @@ On Windows, you can install the CLI inside [Windows Subsystem for Linux (WSL)](h
     </CodeGroup>
 
     <Tip>
-      This quickstart uses a cloud environment. To decide whether to run tools on your own infrastructure with a 
-
-      [self-hosted sandbox](self-hosted-sandboxes.md)
-
-       instead, see 
-
-      [Choosing an agent environment](choosing-an-environment.md)
-
-      .
+      This quickstart uses a cloud environment. To decide whether to run tools on your own infrastructure with a [self-hosted sandbox](self-hosted-sandboxes.md) instead, see [Choosing an agent environment](choosing-an-environment.md).
     </Tip>
   </Step>
 

@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **1122 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **1126 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -1016,6 +1016,10 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Session event stream](managed-agents/events-and-streaming.md)
 - [Adding files](managed-agents/files.md)
 - [Accessing GitHub](managed-agents/github.md)
+- [Claude API restrictions in limited sandboxes](managed-agents/limited-sandbox-api-calls.md)
+- [Move Claude API calls out of limited sandboxes](managed-agents/limited-sandbox-api-calls/migration.md)
+- [Claude API calls that fail from limited sandboxes](managed-agents/limited-sandbox-api-calls/rejected-calls.md)
+- [Troubleshoot Claude API calls from limited sandboxes](managed-agents/limited-sandbox-api-calls/troubleshooting.md)
 - [MCP connector](managed-agents/mcp-connector.md)
 - [Using agent memory](managed-agents/memory.md)
 - [Migration](managed-agents/migration.md)
