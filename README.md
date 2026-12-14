@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **1126 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **1128 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -242,6 +242,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Users](api/beta/organization/analytics/users.md)
 - [List User Activity](api/beta/organization/analytics/users/list.md)
 - [API Keys](api/beta/organization/api_keys.md)
+- [Delete Admin API Key](api/beta/organization/api_keys/delete.md)
 - [List API Keys](api/beta/organization/api_keys/list.md)
 - [Retrieve API Key (Admin API)](api/beta/organization/api_keys/retrieve.md)
 - [Update API Key](api/beta/organization/api_keys/update.md)
@@ -678,6 +679,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Users](api/organization/analytics/users.md)
 - [List User Activity](api/organization/analytics/users/list.md)
 - [API Keys](api/organization/api_keys.md)
+- [Delete Admin API Key](api/organization/api_keys/delete.md)
 - [List API Keys](api/organization/api_keys/list.md)
 - [Retrieve API Key (Admin API)](api/organization/api_keys/retrieve.md)
 - [Update API Key](api/organization/api_keys/update.md)
