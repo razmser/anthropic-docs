@@ -10,8 +10,6 @@ description: Learn how to stop a sandbox by hand on a self-hosted Claude Managed
 
 Compromised code can freeze its worker and keep running with the sandbox’s network access. Stop a sandbox yourself if you suspect that it’s compromised or if its session is still `pausing` after a minute.
 
-This page covers the same releases as [Pause an agent on your server](pause-an-agent.md#pause-the-agent).
-
 ## Before you begin
 
 You need an administrator’s credential and a terminal, set up as for [pausing an agent](pause-an-agent.md#before-you-begin).

@@ -56,6 +56,8 @@ This guide lists the settings that limit what an agent on Claude Managed Agents 
 
 [Security risks and sandbox boundaries](secure-deployment-risks.md) explains why these settings matter and what they do not protect against. To review and monitor sessions, see [Review and monitor agent sessions](secure-deployment-monitoring.md).
 
+On Amazon Bedrock, some of these settings are not available or have other defaults, so check [what differs on Amazon Bedrock](amazon-bedrock.md#what-differs-from-the-other-guides) first. For what you secure there, see AWS’s [Security and IAM roles for Claude Managed Agents](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-security.html).
+
 If you use Claude Models on Google Cloud (Anthropic managed), read [Access through Google Cloud IAM](secure-deployment.md#access-through-google-cloud-iam) before you rely on workspaces to limit access.
 
 The [Claude API skill](../agents-and-tools/agent-skills/claude-api-skill.md) that ships with Claude Code has a `managed-agents-secure` command that checks an agent, its environments, and its vaults against this guide:

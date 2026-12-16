@@ -20,6 +20,7 @@ For Claude Platform, see [What CMEK covers on Claude Platform](cmek-coverage-cla
 * Claude Science, which is in beta.
 * Plugin versions in the [Plugins API](plugins-api.md#customer-managed-encryption-keys): each version’s display name, description, version number, release notes, files, and list of components, such as its skills and commands.
 * Compliance API [local session transcripts](compliance-sessions.md#retrieve-local-sessions) from sessions on users’ machines. If your key can’t be used, the messages endpoint returns [503 Service Unavailable](compliance-errors.md#local-sessions-temporarily-unavailable) instead of transcript content. Session metadata is still listed.
+* [Comments on Security posture attestations](compliance-security-posture/attestation-retention.md#data-handling-settings), but not the rest of each attestation.
 * Backups and snapshots, which inherit the key.
 
 ## Turned off or changed

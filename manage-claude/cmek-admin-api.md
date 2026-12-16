@@ -11,6 +11,7 @@ Creating an external key is what **Add key** does in the Claude Console, and val
 ## Before you start
 
 * CMEK is [turned on for your organization](cmek.md#availability).
+* The Compliance API is on, and Anthropic has [approved your organization for Access Transparency](access-transparency.md#access-transparency-with-customer-managed-keys).
 * You have an [Admin API key](admin-api-keys.md). The samples read it from `ANTHROPIC_API_KEY`.
 * You’ve created your key in [AWS KMS](cmek-aws-kms.md#encryption-key-setup), [Google Cloud KMS](cmek-google-cloud-kms.md#encryption-key-setup), or [Azure Key Vault](cmek-azure-key-vault.md#encryption-key-setup), and kept the values the setup steps tell you to copy.
 * You have a workspace that [retains data](cmek-data-retention.md#data-retention), ideally a new one, because [existing data stays under Anthropic’s key](cmek-how-it-works.md#when-your-key-takes-effect).

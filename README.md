@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **1156 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **1166 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -944,6 +944,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Compliance API FAQ](manage-claude/compliance-faq.md)
 - [Design your compliance integration](manage-claude/compliance-integration-patterns.md)
 - [List organizations, users, roles, groups, and settings](manage-claude/compliance-org-data.md)
+- [Attestation retention and encryption](manage-claude/compliance-security-posture/attestation-retention.md)
 - [Check stored Security posture events against current results](manage-claude/compliance-security-posture/check-events-against-results.md)
 - [Detect changes in Security posture](manage-claude/compliance-security-posture/detect-changes.md)
 - [Security posture events reference](manage-claude/compliance-security-posture/events-reference.md)
@@ -1005,7 +1006,7 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Report usage and cost by project and project tag](manage-claude/usage-cost-analytics-api/projects-and-project-tags.md)
 - [Rules and limits for reports by project and project tag](manage-claude/usage-cost-analytics-api/projects-and-project-tags/rules-and-limits.md)
 - [Troubleshoot reports by project and project tag](manage-claude/usage-cost-analytics-api/projects-and-project-tags/troubleshooting.md)
-- [Usage and Cost API](manage-claude/usage-cost-api.md)
+- [Usage and Cost API (legacy)](manage-claude/usage-cost-api.md)
 - [User management](manage-claude/user-management.md)
 - [Send an end customer a link to the Verification Portal](manage-claude/user-profiles-verification-portal.md)
 - [User profiles](manage-claude/user-profiles.md)
@@ -1082,19 +1083,28 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Use the console on your server](managed-agents/self-hosted/console.md)
 - [Differences from the hosted service](managed-agents/self-hosted/differences.md)
 - [Email](managed-agents/self-hosted/email.md)
+- [Git repositories for self-hosted Claude Managed Agents](managed-agents/self-hosted/git-repositories.md)
 - [Inference provider](managed-agents/self-hosted/inference-provider.md)
+- [Feature support by inference provider](managed-agents/self-hosted/inference-provider/feature-support.md)
 - [Keep a pause through a database restore](managed-agents/self-hosted/keep-a-pause-through-a-database-restore.md)
 - [Deploy on Kubernetes](managed-agents/self-hosted/kubernetes.md)
+- [MCP servers for self-hosted Claude Managed Agents](managed-agents/self-hosted/mcp-servers.md)
 - [Pause an agent on your server](managed-agents/self-hosted/pause-an-agent.md)
 - [Get started with self-hosted Claude Managed Agents](managed-agents/self-hosted/quickstart.md)
+- [Restore a database backup](managed-agents/self-hosted/restore-a-backup.md)
 - [Risk detection](managed-agents/self-hosted/risk-detection.md)
 - [Investigate a flagged agent](managed-agents/self-hosted/risk-detection/investigate-a-flagged-agent.md)
 - [Risk detection pricing](managed-agents/self-hosted/risk-detection/pricing.md)
 - [Risk detection settings, results, and limits](managed-agents/self-hosted/risk-detection/settings-and-limits.md)
 - [Turn on risk detection for your agents](managed-agents/self-hosted/risk-detection/setup.md)
 - [Risk detection troubleshooting](managed-agents/self-hosted/risk-detection/troubleshooting.md)
+- [Roll back an upgrade](managed-agents/self-hosted/roll-back.md)
+- [Sandbox files and time limit in self-hosted Claude Managed Agents](managed-agents/self-hosted/sandbox-files.md)
 - [Stop a sandbox on your server](managed-agents/self-hosted/stop-a-sandbox.md)
+- [Self-hosted Claude Managed Agents troubleshooting](managed-agents/self-hosted/troubleshooting.md)
 - [Upgrade self-hosted Claude Managed Agents](managed-agents/self-hosted/upgrade.md)
+- [Special cases for self-hosted upgrades](managed-agents/self-hosted/upgrade/special-cases.md)
+- [Web tools for self-hosted Claude Managed Agents](managed-agents/self-hosted/web-tools.md)
 - [Workload authorization grants](managed-agents/self-hosted/workload-authorization-grants.md)
 - [Inspect sessions and track usage](managed-agents/session-observability.md)
 - [Session operations](managed-agents/session-operations.md)

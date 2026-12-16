@@ -46,6 +46,8 @@ Skills reach your agent in two ways: attach them through the agent’s `skills` 
 
 To learn how to author custom skills, see [Agent Skills](../agents-and-tools/agent-skills/overview.md) and [Skill authoring best practices](../agents-and-tools/agent-skills/best-practices.md). To upload a custom skill to your workspace, see [Create a custom skill](skills.md#create-a-custom-skill).
 
+On Amazon Bedrock, agents get skills from folders, without the Skills API or a GitHub repository, as [Claude Managed Agents for Amazon Bedrock](amazon-bedrock.md#what-differs-from-the-other-guides) explains.
+
 ## Create a custom skill
 
 A custom skill is a directory containing a `SKILL.md` file plus any supporting files, uploaded to your workspace as a zip archive or as individual files. Creating the skill returns the `skill_*` ID you reference when attaching it to an agent. Anthropic pre-built skills are already available in every workspace and don’t require this step. To use only pre-built skills, skip to [Attach skills to an agent](skills.md#attach-skills-to-an-agent).

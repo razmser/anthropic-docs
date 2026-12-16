@@ -99,9 +99,7 @@ Dynamic filtering runs web search from inside [code execution](code-execution-to
 
 To call web search directly, without dynamic filtering, set `allowed_callers: ["direct"]`. Models that don’t support programmatic tool calling require this setting. Without it, the API returns a 400 error that tells you to set it.
 
-<Note>
-  The web search tool (with and without dynamic filtering) is available on the Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md), and [Microsoft Foundry](../../build-with-claude/claude-in-microsoft-foundry.md). On Microsoft Foundry, deployments [hosted on Azure](../../build-with-claude/claude-in-microsoft-foundry.md#additional-features-not-supported-when-hosted-on-azure) support only the basic web search tool (`web_search_20250305`, without dynamic filtering). Deployments hosted on Anthropic support all versions. On Claude Models on Google Cloud (Google managed), only the basic web search tool (without dynamic filtering) is available.
-</Note>
+Dynamic filtering is available on the Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md), and [Microsoft Foundry](../../build-with-claude/claude-in-microsoft-foundry.md) deployments hosted on Anthropic. For every platform that supports web search, see [Availability](web-search-tool.md#feature-availability).
 
 The following examples use `web_search_20260318`:
 

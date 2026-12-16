@@ -66,7 +66,7 @@ A member with **Can view** or **Can manage** sees every comment that the page di
 
 When you give a member **Can view** or **Can manage**, you give that member access to all of these comments.
 
-A member with **Can manage** can also replace and delete comments, including comments that other members saved. See [What Anthropic stores when someone attests](overview.md#what-anthropic-stores-when-someone-attests).
+A member with **Can manage** can also replace and delete comments, including comments that other members saved. See [Attestation retention and encryption](attestation-retention.md).
 
 <Warning>
   Clearing an attestation deletes its comment, whoever clears it. The deletion cannot be undone. For the other costs of a clear, see [Before you clear an attestation](refused-saves.md#before-you-clear-an-attestation).

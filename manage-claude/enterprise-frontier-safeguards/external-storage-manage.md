@@ -5,7 +5,7 @@ description: Check your bucket's status, fix the bucket if it stops working, and
 ---
 
 <Warning>
-  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms) and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Settings and behavior can change during the beta.
+  Enterprise Frontier Safeguards is in beta. It’s available under your agreement with Anthropic, such as the Internal use only terms, the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms).
 </Warning>
 
 Use this page after a workspace uses [customer-owned storage](customer-owned-storage.md) with [Enterprise Frontier Safeguards](overview.md) (EFS). It covers how to check your bucket’s status, fix the bucket if it stops working, and change or stop using it.
