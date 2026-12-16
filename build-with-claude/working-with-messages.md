@@ -553,7 +553,7 @@ The `message` in each 400 error says what caused it.
 
 In place of a prefill, end `messages` with a `user` message. Then, choose an approach by what you want from the response:
 
-* **JSON that follows a schema:** Use [structured outputs](structured-outputs.md), which constrain the response to follow the schema. With an `enum` in the schema, they also constrain a value to fixed options, apart from its capitalization (see the [Invalid outputs](structured-outputs.md#invalid-outputs) section of that page).
+* **JSON that follows a schema:** Use [structured outputs](structured-outputs.md), which make the response follow the schema. With an `enum` in the schema, they also limit a value to fixed options, apart from its capitalization (see the [Invalid outputs](structured-outputs.md#invalid-outputs) section of that page).
 * **Another output format:** Describe the format in the system prompt, which is the request’s [`system` field](../api/messages/create.md#create.system).
 * **No preamble:** Ask in the system prompt for a direct answer.
 * **A continuation, fewer refusals, or a consistent role:** See the [Migrating away from prefilled responses](prompt-engineering/claude-prompting-best-practices.md#migrating-away-from-prefilled-responses) section of the Prompting best practices page.

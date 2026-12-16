@@ -321,7 +321,7 @@ Your organization’s plugins and plugin marketplaces are part of the Admin API�
 
 Each call reads one organization. A key that covers the parent organization reads the linked organization it was created in. To [read a different organization](plugins-api.md#reading-another-organization-under-the-same-parent), pass the `organization_id` query parameter (a linked organization’s UUID or its `org_`-prefixed ID). A key restricted to one organization reads only that organization. A key with no organization of its own must always pass `organization_id`. These calls count against the Admin API’s [rate limits](plugins-api.md#rate-limiting), not the Compliance API’s.
 
-Creating or changing plugins, their installation settings, or a marketplace’s settings requires an Admin API key with `write:plugins`. Of the read calls, only downloading the files of a plugin in a member’s personal marketplace records an [Activity Feed](compliance-activity-feed.md) event (`claude_plugin_archive_accessed`). See the [Plugins API](plugins-api.md) guide for each endpoint, request examples, and the [events the API records](plugins-api.md#activity-feed-events).
+To create, change, or delete plugins, or to change their installation settings or a marketplace’s settings, use an [Enterprise Admin API key](admin-api-keys.md#create-a-key-for-a-claude-enterprise-organization) with `write:plugins`. Of the read calls, the [Activity Feed](compliance-activity-feed.md) can record only one: a download of a plugin’s files from a member’s personal marketplace (`claude_plugin_archive_accessed`). See the [Plugins API](plugins-api.md) guide for each endpoint, request examples, and the [events the API records](plugins-api.md#activity-feed-events).
 
 ## Read connectors and connector requests
 

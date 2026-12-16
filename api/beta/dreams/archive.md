@@ -414,6 +414,7 @@ See the [Dreams guide](../../../managed-agents/dreams.md#archive-a-dream) to lea
 ```bash
 curl https://api.anthropic.com/v1/dreams/$DREAM_ID/archive \
     -X POST \
+    -H 'Content-Length: 0' \
     -H 'anthropic-version: 2026-10-21' \
     -H 'anthropic-beta: dreaming-2026-04-21' \
     -H "Authorization: Bearer $ANTHROPIC_API_KEY"

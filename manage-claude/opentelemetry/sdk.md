@@ -31,6 +31,7 @@ featureMetadata:
     Amazon Bedrock: beta
     Amazon Bedrock (bedrock-runtime): beta
     Claude Platform on AWS: beta
+    Claude Models on Google Cloud (Anthropic managed): beta
     Claude Models on Google Cloud (Google managed): beta
     Microsoft Foundry: beta
 ---
@@ -615,9 +616,7 @@ To stop the SDK from sending these headers, for example when your HTTP client in
     const client = new Anthropic({ openTelemetry: { propagation: false } });
     ```
 
-    <Warning>
-      Set `propagation: false` if you use `@opentelemetry/instrumentation-undici`, which `@opentelemetry/auto-instrumentations-node` includes. Otherwise, an [undici instrumentation bug](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711) adds a second `traceparent` header to each request, which makes the trace context invalid.
-    </Warning>
+    Set `propagation: false` if you use `@opentelemetry/instrumentation-undici`, which `@opentelemetry/auto-instrumentations-node` includes. Otherwise, an [undici instrumentation bug](https://github.com/open-telemetry/opentelemetry-js-contrib/issues/3711) adds a second `traceparent` header to each request, which makes the trace context invalid.
   </CodeGroupItem>
 
   ```csharp C#
@@ -658,7 +657,7 @@ While the SDK calls an [MCP tool](../../agents-and-tools/mcp-connector.md#client
 
 ### Identify your end users
 
-[Baggage](https://opentelemetry.io/docs/concepts/signals/baggage/) is a set of key-value pairs that a request carries in its W3C `baggage` header. To set the [`user.id`](../../api/opentelemetry/spans.md#user.id) attribute on the API spans for a request, send the request with a `user.id` baggage entry set to your end user’s ID. Use an opaque ID, not an email address: to protect user privacy, the API drops any `user.id` that contains one.
+[Baggage](https://opentelemetry.io/docs/concepts/signals/baggage/) is a set of key-value pairs in a request’s W3C `baggage` header. To set [`user.id`](../../api/opentelemetry/spans.md#user.id) on the [API spans](api.md) for a request, send a `user.id` baggage entry with your end user’s ID. Use an opaque ID, not an email address: to protect user privacy, the API drops any `user.id` that contains one.
 
 <CodeGroup>
   ```bash cURL
@@ -803,6 +802,7 @@ While the SDK calls an [MCP tool](../../agents-and-tools/mcp-connector.md#client
 | The Java SDK doesn’t send spans to the registered tracer provider, or doesn’t send trace context to the API | Another dependency sets `opentelemetry-api` below 1.57.0. Upgrade `opentelemetry-api` to 1.57.0 or later. |
 | The SDK spans don’t nest under your spans, or the spans that your tool creates don’t nest under the tool span | Call the SDK from inside one of your own spans, as the example in [Connect API spans to your own traces](api.md#connect-api-spans-to-your-own-traces) does. In Go, start the spans that your tool creates from the `ctx` that the tool runner passes to it. |
 | Requests from the SDK don’t have a `traceparent` header | Register the W3C trace context propagator with OpenTelemetry. The SDK writes the headers with your application’s propagator. |
+| API spans don’t have `user.id` | Except in C#, register the W3C baggage propagator with OpenTelemetry. Make sure that the ID doesn’t contain an email address. The API doesn’t set `user.id` if your organization has a [HIPAA or FERPA data-handling restriction with Anthropic](../opentelemetry.md#choose-a-content-mode). For Managed Agents turns, see [`anthropic.session.turn`](../../api/opentelemetry/spans.md#anthropic-session-turn). |
 | A stream’s SDK span doesn’t end or doesn’t have the response | See [Tracing a stream](sdk.md#trace-a-stream). |
 | Each request appears twice | A request’s SDK span and API span have the same name. Use the span kind or `service.name` to tell them apart. If another library also traces the SDK, turn off one of the two. |
 
@@ -818,7 +818,7 @@ SDK tracing is in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | Claude API, [Amazon Bedrock](../../build-with-claude/claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](../../build-with-claude/claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](../../build-with-claude/claude-in-microsoft-foundry.md) |
+| Beta | All supported platforms |
 
 #### [Managed Agents](../../managed-agents/overview.md)
 
@@ -827,4 +827,4 @@ SDK tracing is in beta on every model.
 
 | Status | Cloud platforms |
 | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md) |
+| Beta | Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |

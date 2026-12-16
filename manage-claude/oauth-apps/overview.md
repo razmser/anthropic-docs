@@ -8,7 +8,9 @@ description: Where to start with Claude Platform OAuth and Linked billing, and h
   Claude Platform OAuth is a Beta Service: prerelease software provided under your agreement with Anthropic, such as the [Commercial Terms of Service](https://www.anthropic.com/legal/commercial-terms), and the [Service Specific Terms](https://www.anthropic.com/legal/service-specific-terms). Endpoints, parameters, and behavior can change during the beta. It might not be suitable for production use.
 </Warning>
 
-Claude Platform OAuth is how a customer approves your product to use their Claude organization. It powers [Linked billing](linked-billing.md), which lets your customers pay for the Claude usage in your product through their own Claude organization. To call Claude for your own product with your organization’s credentials, you don’t need an OAuth app: see [Authentication](../authentication.md).
+Claude Platform OAuth is how a customer approves your product to use their Claude organization. It powers [Linked billing](linked-billing.md), which lets your customers pay for the Claude usage in your product through their own Claude organization.
+
+To call Claude for your own product with your organization’s credentials, you don’t need an OAuth app: see [Authentication](../authentication.md).
 
 To offer Linked billing, you need an OAuth app and an [identity provider](overview.md#no-client-secret) that issues tokens to your back end. Your customers need a Claude organization that pays Anthropic directly: see [Eligible customers](linked-billing.md#eligible-customers).
 
@@ -16,7 +18,7 @@ To offer Linked billing, you need an OAuth app and an [identity provider](overvi
 
 A customer approves your app once. That creates a connection, which ties their Claude organization to your app until they or you end it.
 
-A user at your customer’s company clicks the [Link your Claude organization button](linked-billing/link-button.md) in your product. Your back end sends them to Claude’s approval page on `auth.claude.com`. If they have the Admin or Billing role in the customer’s organization, they approve your app, and the browser comes back with a one-time code. Your back end exchanges the code for the connection’s ID and OAuth tokens. After that, Anthropic can bill the customer’s organization for requests that your back end makes for them.
+A user at your customer’s company clicks the [Link your Claude organization button](buttons.md#linked-billing) in your product. Your back end sends them to Claude’s approval page on `auth.claude.com`. If they have the Admin or Billing role in the customer’s organization, they approve your app, and the browser comes back with a one-time code. Your back end exchanges the code for the connection’s ID and OAuth tokens. After that, Anthropic can bill the customer’s organization for requests that your back end makes for them.
 
 <Frame>
   ![Sequence diagram: the person approves your app at auth.claude.com, then your back end exchanges the one-time code](https://platform.claude.com/docs/images/linked-billing-round-trip.svg)
@@ -30,9 +32,9 @@ Someone without either role can’t approve: see [What your customers see](linke
 
 Your OAuth app is your product’s registration with Anthropic. An Admin of your Claude organization creates it in the Claude Console, and it gives your product a client ID. On the approval page, customers see its name, its logo, and what it asks for.
 
-### An identity provider instead of a client secret
+### An identity provider for your back end
 
-Every request that your back end sends to `auth.claude.com` carries a token from your identity provider, through [Workload Identity Federation](../workload-identity-federation.md). Anthropic doesn’t issue client secrets for OAuth apps. Any OpenID Connect issuer works, and there are [guides for common identity providers](../workload-identity-federation.md#identity-providers).
+Your back end can authenticate its requests to `auth.claude.com` with a token from your identity provider, through [Workload Identity Federation](../workload-identity-federation.md). Any OpenID Connect issuer works, and there are [guides for common identity providers](../workload-identity-federation.md#identity-providers).
 
 ## Choose your path
 

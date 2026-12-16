@@ -12,6 +12,19 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
   For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
 </Tip>
 
+### December 16, 2026
+
+* [API tracing](../manage-claude/opentelemetry/api.md) now covers the [advisor tool](../agents-and-tools/tool-use/advisor-tool.md)’s calls to its model. Each call has an [`anthropic.model_request`](../api/opentelemetry/spans.md#anthropic-model-request) span with the advisor’s model and token usage.
+* [API tracing](../manage-claude/opentelemetry/api.md) now covers compactions in Managed Agents sessions. A compaction’s model and token usage are now on the spans for its model requests, so update any queries that read them from the compaction span. See [`anthropic.compaction`](../api/opentelemetry/spans.md#anthropic-compaction).
+
+### December 15, 2026
+
+* The Claude API has started to reject more calls from Claude Managed Agents cloud sandboxes with `limited` network access, such as calls with another organization’s API key or token. The errors reach sandboxes in stages. For the calls and how to move them, see [Claude API restrictions in limited sandboxes](../managed-agents/limited-sandbox-api-calls.md).
+* [API tracing](../manage-claude/opentelemetry/api.md) is now available on [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md). With the `roles/claude.admin` role, add an OpenTelemetry destination in the Claude Console or with the Admin API, and the API exports spans for your requests to it. See [OpenTelemetry tracing for the Claude API](../manage-claude/opentelemetry.md).
+* [API tracing](../manage-claude/opentelemetry/api.md) now covers requests to the [OpenAI-compatible endpoint](../cli-sdks-libraries/libraries/openai-sdk.md), `POST /v1/chat/completions`, with an [`anthropic.chat.completions.create`](../api/opentelemetry/spans.md#anthropic-chat-completions-create) span. A destination set to [Full content](../manage-claude/opentelemetry.md#choose-a-content-mode) also receives these requests’ prompts and responses.
+* [API tracing](../manage-claude/opentelemetry/api.md) now covers the requests and notifications that the API sends to your MCP servers, such as `initialize`, `tools/list`, and `tools/call`. Each one has an [MCP client span](../api/opentelemetry/spans.md#mcp-client-spans) on the Messages API and in Managed Agents sessions. The `traceparent` that your server receives references that span.
+* The latest [Terraform provider](../cli-sdks-libraries/sdks/terraform.md) release includes breaking changes: some arguments and attributes are now objects. Setting one as a string stops `terraform plan`. Comparing one with a string gives no error and can make Terraform change, destroy, or create resources. See the [provider’s changelog](https://github.com/anthropics/terraform-provider-anthropic/blob/main/CHANGELOG.md) for the full list and the steps.
+
 ### December 14, 2026
 
 * The [Plugins API](../manage-claude/plugins-api.md) is out of beta and no longer requires the `ce-plugins-2026-09-01` beta header. A request without the header must include a valid `anthropic-version` header. Its response has `content_scan.reason` values with underscores in place of hyphens, such as `credential_exposure` for `credential-exposure`. SDK and `ant` CLI releases that send the header get hyphens, so check code that compares these values before you upgrade. Claude Enterprise organizations can use the API to inventory their plugins, publish new versions from their own pipelines, and control who can use each plugin.
@@ -24,6 +37,7 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
 
 * You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost. List your tag keys, add values to a tag key’s list, and set the tags on claude.ai projects from your own systems. The Admin API for project tags is in beta. See [Classify Claude Enterprise usage and cost with project tags](../manage-claude/project-tags.md).
 * The API emits [`anthropic.messages.create`](../api/opentelemetry/spans.md#anthropic-messages-create-in-a-message-batch) spans for the requests in a [Message Batch](../build-with-claude/batch-processing.md) when it processes them. A large batch can send many spans. With Full content, these spans include the requests’ prompts and replies. To turn off these spans for a batch, send its create request with a `traceparent` header with the sampled flag off.
+* You can now break down usage and cost by claude.ai project and project tag in the Usage and Cost Analytics API. This is in beta for Claude Enterprise organizations with access to project tags. See [Report usage and cost by project and project tag](../manage-claude/usage-cost-analytics-api/projects-and-project-tags.md).
 
 ### December 9, 2026
 

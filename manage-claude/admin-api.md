@@ -1830,6 +1830,7 @@ On [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/clau
 * The [Usage and Cost Analytics API](usage-cost-analytics-api.md) endpoints, which are in beta: `/v1/organizations/analytics/usage` and `/v1/organizations/analytics/cost`.
 * The usage endpoint of the legacy [Usage and Cost API](usage-cost-api.md): `/v1/organizations/usage_report/messages`.
 * The [Rate Limits API](rate-limits-api.md) endpoints that read limits: `GET /v1/organizations/rate_limits` and `GET /v1/organizations/workspaces/{workspace_id}/rate_limits`.
+* The endpoints of the [telemetry destinations API](../api/beta/organization/telemetry_destinations.md), to [send OpenTelemetry traces](opentelemetry/api.md#admin-api-and-cli) to your observability platform.
 
 ## Best practices
 

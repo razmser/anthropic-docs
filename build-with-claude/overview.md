@@ -61,7 +61,7 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | [Service tiers](../api/service-tiers.md) | Lets a request use your organization’s Priority Tier capacity. |
 | [Session budgets](../managed-agents/budgets.md) | A hard spending limit in US dollars on one session, measured at public list prices. |
 | [Streaming refusals](../test-and-evaluate/strengthen-guardrails/handle-streaming-refusals.md) | A streamed response ends with `stop_reason` `"refusal"` when streaming classifiers stop it for a possible policy violation. |
-| [Structured outputs](structured-outputs.md) | Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable. |
+| [Structured outputs](structured-outputs.md) | Makes Claude’s response follow a JSON schema that you give, so the output is valid and parseable. |
 | [Task budgets](task-budgets.md) | Tells Claude how many tokens it has for a full agentic loop, so it can plan its work and finish before the budget runs out. |
 | [Thinking](thinking.md) | Claude works through a problem in thinking blocks before it writes its answer. |
 | ↳ [Adaptive thinking](thinking-steering-and-cost.md) | Thinking mode in which Claude decides, for each request, whether to think and how much. |

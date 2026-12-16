@@ -269,7 +269,7 @@ description: Build with Claude models through the Messages API or Claude Managed
     </HomeFeature>
 
     <HomeFeature title="Structured outputs" href="https://platform.claude.com/docs/en/build-with-claude/structured-outputs" art="structured-outputs">
-      Constrains Claude’s response to a JSON schema that you give, so the output is valid and parseable.
+      Makes Claude’s response follow a JSON schema that you give, so the output is valid and parseable.
     </HomeFeature>
 
     <HomeFeature title="Effort" href="https://platform.claude.com/docs/en/build-with-claude/effort" art="effort">
@@ -312,11 +312,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
-  * December 14, 2026: [Plugins API out of beta](release-notes/overview.md#plugins-api-out-of-beta) — The Plugins API is out of beta and no longer requires the ce-plugins-2026-09-01 beta header.
-  * December 11, 2026: [Delete projects in the new projects experience through the Compliance API](release-notes/overview.md#compliance-api-delete-new-projects) — The Compliance API can delete projects in the new projects experience and their files.
-  * December 10, 2026: [Admin API project tags](release-notes/overview.md#admin-api-project-tags) — You can now use the Admin API to manage the project tags that classify your Claude Enterprise organization’s usage and cost.
-  * December 10, 2026: [OpenTelemetry spans for Message Batch requests](release-notes/overview.md#opentelemetry-message-batch-spans) — The API emits anthropic.messages.create spans for the requests in a Message Batch when it processes them.
-  * December 9, 2026: [Permission policies on custom tools](release-notes/overview.md#custom-tool-permission-policies) — We’ve added permission policies to custom tools in Claude Managed Agents.
+  * December 16, 2026: [OpenTelemetry spans for advisor calls](release-notes/overview.md#opentelemetry-advisor-call-spans) — API tracing now covers the advisor tool’s calls to its model.
+  * December 16, 2026: [OpenTelemetry spans for compactions](release-notes/overview.md#opentelemetry-compaction-spans) — API tracing now covers compactions in Managed Agents sessions.
+  * December 15, 2026: [Claude API calls from limited sandboxes](release-notes/overview.md#managed-agents-limited-sandbox-api-calls) — The Claude API has started to reject more calls from Claude Managed Agents cloud sandboxes with limited network access, such as calls with another organization’s API key or token.
+  * December 15, 2026: [OpenTelemetry API tracing on Claude Models on Google Cloud (Anthropic managed)](release-notes/overview.md#opentelemetry-api-tracing-google-cloud) — API tracing is now available on Claude Models on Google Cloud (Anthropic managed).
+  * December 15, 2026: [OpenTelemetry spans for the OpenAI-compatible endpoint](release-notes/overview.md#opentelemetry-chat-completions-spans) — API tracing now covers requests to the OpenAI-compatible endpoint, POST /v1/chat/completions, with an anthropic.chat.completions.create span.
 
   [Release notes](release-notes/overview.md)
 
