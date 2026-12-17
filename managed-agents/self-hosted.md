@@ -71,6 +71,8 @@ flowchart LR
 
 The self-hosted sandboxes [Security model](self-hosted-sandboxes-security.md) applies here, with two differences. What that page assigns to Anthropic is your responsibility, including securing the server, hosting memory stores, and detecting unusual usage. That page also suggests a separate workspace and environment for each trust boundary. Here, each trust level needs its own deployment, as [Multitenancy](self-hosted-data-and-access.md#multitenancy) explains.
 
+With dynamic workflows, agents write scripts that run in your server’s own process, outside any sandbox. Workflows are on by default, so review [how workflows run on your server](self-hosted/dynamic-workflows.md#how-it-works).
+
 ## The three credentials
 
 | Credential | Who holds it | What it authenticates |

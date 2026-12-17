@@ -57,7 +57,7 @@ These rules apply to the keys and values in requests and in rows:
 
 ## Limits on grouping by project or project tag
 
-These limits apply to a request that groups by project, by project tag, or by both. They don’t apply to a request that only filters by project or project tag.
+These limits apply to a request that groups by project, by project tag, or by both. They don’t apply to a request that only filters by project or project tag. For a report that includes chat and session tags, see [Limits on grouping by `tags.claude_apps`](rules-and-limits.md#limits-on-grouping-by-claude-apps).
 
 The limits depend on whether the request also groups by another dimension, such as `model`. Every dimension counts as another dimension except `claude_project_id`, project tags, `cost_type`, and `token_type`.
 
@@ -107,3 +107,18 @@ In a report by project tag, an upgrade has these effects:
 
 * **If the upgrade copied the classic project’s tags:** Both IDs’ usage is under the same tag value until a tag changes on one of them.
 * **If it didn’t:** Usage under the `chan_` ID from before a tag is set on that ID has no tag value.
+
+## Chat and session tags
+
+To [include chat and session tags](chat-and-session-tags.md), put `claude_apps` in place of `claude_project` when you [group or filter by a tag](rules-and-limits.md#group-and-filter-parameters). For example, a filter in a URL is `tags[claude_apps][cost_code][]=CC-4410`. With the SDK or the `ant` CLI, the `tags` (cli: `--tags`; csharp, go: `Tags`) filter nests each key and its values under `claude_apps` (java, php: `claudeApps`; csharp, go: `ClaudeApps`).
+
+The rules for [request logs](rules-and-limits.md#project-tag-filters-in-request-logs), [keys and values](rules-and-limits.md#project-tag-keys-and-values), and [parent organization keys](rules-and-limits.md#if-you-use-a-parent-organizations-key) apply to these tags too.
+
+Members can add a tag to chats and sessions if its `allow_on_chats_and_sessions` (java, php: `allowOnChatsAndSessions`; csharp, go: `AllowOnChatsAndSessions`) is `true` in [List Project Tag Keys](../../../api/beta/organization/apps/project_tag_keys/list.md). That request takes an Enterprise Admin API key with the `read:project_tags` scope.
+
+### Limits on grouping by `tags.claude_apps`
+
+`tags.claude_apps[<key>]` has the [limits on grouping by project tag](rules-and-limits.md#limits-on-grouping), with these differences:
+
+* **With `claude_project_id`:** `time_bucket_width` (java, php: `timeBucketWidth`; csharp, go: `TimeBucketWidth`) must be `1d` or not set.
+* **With any other tag, project tags included:** The limits for grouping with another dimension apply, so the longest range is 3 days. Both kinds of tag count toward the limit of five tags, and neither counts toward the limit of five dimensions.

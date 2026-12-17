@@ -1,11 +1,11 @@
 ---
-title: Troubleshoot MCP tunnels
+title: Troubleshoot MCP tunnels on Claude Platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/troubleshooting
 description: Diagnose connectivity, TLS, IP validation, and OAuth routing issues in a tunnel stack.
 ---
 
 <Note>
-  MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+  MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](claude-enterprise/overview.md).
 </Note>
 
 A request through the tunnel can fail at one of three layers; diagnose them in order: the outbound connection to the [tunnel edge](concepts.md#components), the [inner TLS](concepts.md#components) from Anthropic to your [proxy](concepts.md#components), then routing and IP validation toward the [upstream MCP server](concepts.md#components).
@@ -20,7 +20,7 @@ A request through the tunnel can fail at one of three layers; diagnose them in o
 | Proxy logs `IP validation failed: <ip> is not a private address` | Upstream MCP server resolves outside RFC1918. | See [Upstream IP validation](troubleshooting.md#upstream-ip-validation). |
 | Proxy exits with `cannot unmarshal !!seq into map[string]string` | `routes` is a YAML list. | Use `routes: { name: http://host:port }`. |
 | Proxy exits with `open /data/tls.key: permission denied` | The key is `0600`; the proxy container runs non-root. | `chmod 644 data/tls.key`. |
-| `curl https://<proxy>:8080` fails with `wrong version number` | Expected; the listener is plaintext WebSocket. TLS occurs inside the WS stream. | Verify through a [Managed Agent or the Messages API](overview.md#use-the-tunneled-mcp-servers) instead. |
+| `curl https://<proxy>:8080` fails with `wrong version number` | Expected; the listener is plaintext WebSocket. TLS occurs inside the WS stream. | Verify through a [Managed Agent or the Messages API](claude-platform/overview.md#use-the-tunneled-mcp-servers) instead. |
 
 The following sections cover failures that need more than a one-line fix.
 
@@ -104,7 +104,7 @@ See the [certificate requirements](reference.md#certificate-requirements) for th
 
 ## Upstream IP validation
 
-For SSRF protection, the proxy only dials addresses in the RFC1918 private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) by default. Only IPv4 is supported for the proxy-to-upstream connection. (The cloudflared-to-edge egress range in [Network requirements](overview.md#network-requirements) is a different hop.)
+For SSRF protection, the proxy only dials addresses in the RFC1918 private ranges (`10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`) by default. Only IPv4 is supported for the proxy-to-upstream connection. (The cloudflared-to-edge egress range in [Network requirements](claude-platform/overview.md#network-requirements) is a different hop.)
 
 If the proxy logs `IP validation failed: <ip> is not a private address`, the upstream hostname resolved outside that set. On Kubernetes, some managed distributions allocate the Service CIDR outside RFC1918; if `kubectl get svc kubernetes -n default -o jsonpath='{.spec.clusterIP}'` returns an address outside the private ranges, look up your cluster’s Service CIDR and add it.
 

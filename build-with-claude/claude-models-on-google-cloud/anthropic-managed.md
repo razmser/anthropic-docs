@@ -192,7 +192,7 @@ export ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID="wrkspc_01AbCdEf23GhIj"
 
 ### Install an SDK
 
-The [SDK client](../../cli-sdks-libraries/overview.md) for Claude Models on Google Cloud (Anthropic managed) is `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`). The client resolves your Google credentials. It also builds the base URL from your project, location, and workspace ID.
+The [SDK client](../../cli-sdks-libraries/overview.md) for Claude Models on Google Cloud (Anthropic managed) is `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`; rust: `google_cloud::Client`). The client resolves your Google credentials. It also builds the base URL from your project, location, and workspace ID.
 
 <Note>
   The SDK client for Claude Models on Google Cloud (Anthropic managed) is in beta.
@@ -229,8 +229,8 @@ Install the package that provides the client:
     <Tabs>
       <Tab title="Gradle">
         ```kotlin
-        implementation("com.anthropic:anthropic-java:3.22.0")
-        implementation("com.anthropic:anthropic-java-google-cloud:3.22.0")
+        implementation("com.anthropic:anthropic-java:3.24.0")
+        implementation("com.anthropic:anthropic-java-google-cloud:3.24.0")
         ```
       </Tab>
 
@@ -239,12 +239,12 @@ Install the package that provides the client:
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         <dependency>
             <groupId>com.anthropic</groupId>
             <artifactId>anthropic-java-google-cloud</artifactId>
-            <version>3.22.0</version>
+            <version>3.24.0</version>
         </dependency>
         ```
       </Tab>
@@ -262,6 +262,13 @@ Install the package that provides the client:
     gem install anthropic googleauth
     ```
   </Tab>
+
+  <Tab title="Rust">
+    ```bash
+    cargo add anthropic --features google-cloud
+    cargo add tokio --features macros,rt-multi-thread
+    ```
+  </Tab>
 </Tabs>
 
 To use the `ant` CLI instead, [install or update the CLI](../../cli-sdks-libraries/cli/quickstart.md#installation) to the latest version. A version without support for Claude Models on Google Cloud (Anthropic managed) ignores the `ANTHROPIC_GOOGLE_CLOUD_*` variables. It then does one of the following:
@@ -277,13 +284,13 @@ Claude Models on Google Cloud (Anthropic managed) serves Claude API endpoints un
 https://claude.googleapis.com/v1/projects/{project}/locations/global/workspaces/{workspace}/invoke
 ```
 
-The [organization-level routes](anthropic-managed.md#iam-roles), whose paths start with `/v1/organizations/`, and the [user profile](../../manage-claude/user-profiles.md) routes under `/v1/user_profiles` use a base URL without the workspace:
+The [organization-level routes](anthropic-managed.md#iam-roles) under `/v1/organizations/`, the [user profile](../../manage-claude/user-profiles.md) routes under `/v1/user_profiles`, and the routes under `/v1/compliance/` use a base URL without the workspace:
 
 ```text wrap
 https://claude.googleapis.com/v1/projects/{project}/locations/global/claudeOrganization/invoke
 ```
 
-If you don’t [set the base URL](anthropic-managed.md#project-location-and-workspace-resolution), the SDK client chooses between these two for each request.
+If you don’t [set the base URL](anthropic-managed.md#project-location-and-workspace-resolution), the latest version of the SDK client chooses between these two for each request.
 
 Append the Claude API path to the base URL. For example, the [Messages API](../../api/messages/create.md) is at `.../invoke/v1/messages`. Three things differ from a Claude API request:
 
@@ -452,6 +459,20 @@ Before running these examples, complete the steps in [Before making API calls](a
 
   puts message
   ```
+
+  ```rust Rust
+  use anthropic::{
+      platforms::google_cloud,
+      types::messages::{MessageCreateParams, MessageParam, Model},
+  };
+
+  let client = google_cloud::Client::from_env()?;
+
+  let question = MessageParam::user("Hello, Claude");
+  let params = MessageCreateParams::new(Model::ClaudeOpus5_5, [question], 1024);
+  let message = client.messages().create(params).await?;
+  println!("{message:#?}");
+  ```
 </CodeGroup>
 
 To call the API over raw HTTP, send an access token from Application Default Credentials. On a machine with the gcloud CLI, `gcloud auth application-default print-access-token` prints one. Access tokens are short-lived, so generate a new one when you need it instead of storing it. For other credential sources, see [Authentication](anthropic-managed.md#authentication).
@@ -486,12 +507,12 @@ A request for a model that your Anthropic organization doesn’t have access to 
 
 ## Project, location, and workspace resolution
 
-The client for Claude Models on Google Cloud (Anthropic managed) takes the settings in the following table. A value you pass when you create the client wins over the environment variable. To set the project and workspace ID explicitly, pass `project` (go: `Project`; java: `.project()`; csharp: `GoogleCloudClientOptions.Project`; cli: `--google-cloud-project`) and `workspace_id` (typescript, php: `workspaceId`; go: `WorkspaceID`; java: `.workspaceId()`; csharp: `GoogleCloudClientOptions.WorkspaceId`; cli: `--google-cloud-workspace-id`).
+The client for Claude Models on Google Cloud (Anthropic managed) takes the settings in the following table. A value you pass when you create the client wins over the environment variable. To set the project and workspace ID explicitly, pass `project` (go: `Project`; java, rust: `.project()`; csharp: `GoogleCloudClientOptions.Project`; cli: `--google-cloud-project`) and `workspace_id` (typescript, php: `workspaceId`; go: `WorkspaceID`; java: `.workspaceId()`; csharp: `GoogleCloudClientOptions.WorkspaceId`; cli: `--google-cloud-workspace-id`; rust: `.workspace_id()`).
 
 | Setting | Environment variable | If unset |
 | ----- | ----- | ----- |
 | Project ID | `ANTHROPIC_GOOGLE_CLOUD_PROJECT`, then `GOOGLE_CLOUD_PROJECT` | The project that Application Default Credentials reports, when the credential type carries one |
-| Workspace ID | `ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID` | The client raises an error unless you set the base URL. [Organization-level routes](anthropic-managed.md#iam-roles) and [user profile](../../manage-claude/user-profiles.md) routes don’t need a workspace ID. |
+| Workspace ID | `ANTHROPIC_GOOGLE_CLOUD_WORKSPACE_ID` | The client raises an error unless you set the base URL. [Organization-level routes](anthropic-managed.md#iam-roles), [user profile](../../manage-claude/user-profiles.md) routes, and the routes under `/v1/compliance/` don’t need a workspace ID. |
 | Location | `ANTHROPIC_GOOGLE_CLOUD_LOCATION` | `global` |
 | Base URL | `ANTHROPIC_GOOGLE_CLOUD_BASE_URL` | Derived from the project, location, and workspace ID |
 
@@ -541,8 +562,8 @@ Claude Models on Google Cloud (Anthropic managed) doesn’t use API keys. In the
 
 The SDK client for Claude Models on Google Cloud (Anthropic managed) checks for credentials in the following order. The client uses the first one it finds:
 
-1. A token provider that you pass as `token_provider` (typescript: `bearerTokenProvider`; csharp: `GoogleCloudClientOptions.TokenProvider`; go: `TokenSource`; java: `.bearerTokenSupplier()`; php: `tokenProvider`) when you create the client. It’s a function or token source that returns an access token. The client asks it for a token on every request. Caching and refreshing the token are up to you.
-2. A Google credentials object that you pass as `credentials` (typescript: `googleAuth`; csharp: `GoogleCloudClientOptions.GoogleCredential`; java: `.googleCredentials()`; php: `googleCredentials`; ruby: `google_credentials`) when you create the client. The Go SDK doesn’t have this option.
+1. A token provider that you pass as `token_provider` (typescript: `bearerTokenProvider`; csharp: `GoogleCloudClientOptions.TokenProvider`; go: `TokenSource`; java: `.bearerTokenSupplier()`; php: `tokenProvider`; rust: `Auth::token_provider()`) when you create the client. It’s a function or token source that returns an access token. The client asks it for a token on every request. Caching and refreshing the token are up to you.
+2. A Google credentials object that you pass as `credentials` (typescript: `googleAuth`; csharp: `GoogleCloudClientOptions.GoogleCredential`; java: `.googleCredentials()`; php: `googleCredentials`; ruby: `google_credentials`; rust: `.auth(credentials)`) when you create the client. The Go SDK doesn’t have this option.
 3. Application Default Credentials.
 
 Go and Java differ from the other SDKs:
@@ -552,7 +573,7 @@ Go and Java differ from the other SDKs:
 
 The client has no environment variable of its own for the credential. Use ADC’s `GOOGLE_APPLICATION_CREDENTIALS` instead.
 
-If your requests go through a proxy that attaches the token for you, set `skip_auth` (typescript, php: `skipAuth`; go: `SkipAuth`; java: `.skipAuth()`; csharp: `GoogleCloudClientOptions.SkipAuth`). The client then sends no `Authorization` header. You can’t combine this setting with the preceding credential options.
+If your requests go through a proxy that attaches the token for you, set `skip_auth` (typescript, php: `skipAuth`; go: `SkipAuth`; java: `.skipAuth()`; csharp: `GoogleCloudClientOptions.SkipAuth`; rust: `.auth(Auth::None)`). The client then sends no `Authorization` header. You can’t combine this setting with the preceding credential options.
 
 When the `ant` CLI uses Claude Models on Google Cloud (Anthropic managed), it always gets the token from Application Default Credentials. It takes no token provider, credentials object, or setting to skip authentication.
 
@@ -585,7 +606,7 @@ The following sections list features that are available on Claude Models on Goog
 * **[Messages API features](anthropic-managed.md#messages-api-features):** Model capabilities, tools, context management, files, and skills
 * **[Claude Managed Agents features](anthropic-managed.md#claude-managed-agents):** Agents, sessions, sandboxes, and scheduled deployments
 * **[Claude Code](anthropic-managed.md#claude-code):** Setup and feature availability
-* **[Administration and compliance](anthropic-managed.md#administration-and-compliance):** Workspaces, user profiles, usage and cost reports, rate limits, the Compliance API setting and Activity Feed, encryption keys, zero data retention, and HIPAA readiness
+* **[Administration and compliance](anthropic-managed.md#administration-and-compliance):** Workspaces, user profiles, reporting and compliance APIs, encryption keys, and data handling options
 
 For features that aren’t supported, see the [Features not supported](anthropic-managed.md#features-not-supported) section. If none of these sections lists a feature that you need, ask your Anthropic account representative whether it’s available.
 
@@ -617,6 +638,7 @@ The [Messages API](../../api/messages/create.md), the [Models API](../../api/mod
 * [Effort](../effort.md)
   * [Per-message effort](../effort-per-message.md) (Beta)
 * [Enterprise Frontier Safeguards](../../manage-claude/enterprise-frontier-safeguards/overview.md) (Beta)
+  * [Safety Cases API](../../manage-claude/enterprise-frontier-safeguards/safety-cases-api.md) (Beta)
 * [Fast mode](../fast-mode.md)
 * [Files API](../files.md)
 * [Forced tool use](../../agents-and-tools/tool-use/define-tools.md#forcing-tool-use)
@@ -633,9 +655,9 @@ The [Messages API](../../api/messages/create.md), the [Models API](../../api/mod
 * [Multilingual support](../multilingual-support.md)
 * [On-demand compaction](../compaction-on-demand.md) (Beta)
   * [Tool runner compaction helper](../compaction-on-demand.md#compact-in-a-loop) (Beta)
-* [OpenTelemetry](../../manage-claude/opentelemetry.md) (Beta)
-  * [API tracing](../../manage-claude/opentelemetry/api.md) (Beta)
-  * [SDK tracing](../../manage-claude/opentelemetry/sdk.md) (Beta)
+* [OpenTelemetry](../../manage-claude/opentelemetry.md)
+  * [API tracing](../../manage-claude/opentelemetry/api.md)
+  * [SDK tracing](../../manage-claude/opentelemetry/sdk.md)
 * [Parallel tool use](../../agents-and-tools/tool-use/parallel-tool-use.md)
 * [PDF support](../pdf-support.md)
 * [Programmatic tool calling](../../agents-and-tools/tool-use/programmatic-tool-calling.md)
@@ -722,11 +744,12 @@ The following are also available on Claude Models on Google Cloud (Anthropic man
 * [Rate Limits API](../../manage-claude/rate-limits-api.md), for reading limits
 * [Compliance API setting](anthropic-managed.md#compliance-api) in the Claude Console
 * [Activity Feed](../../manage-claude/compliance-activity-feed.md) through the API (see [Set up the Compliance API](../../manage-claude/compliance-api-access.md))
+* [Safety Cases API](../../manage-claude/enterprise-frontier-safeguards/safety-cases-api.md#get-access) (beta)
 * [Customer-managed encryption keys](../../manage-claude/cmek.md) (CMEK), with Google Cloud KMS keys
 * [Zero data retention](anthropic-managed.md#data-retention) (ZDR), on request
 * [HIPAA readiness](anthropic-managed.md#hipaa-readiness)
 
-The workspace, usage, cost, and rate limit endpoints and the Activity Feed use the [base URL without the workspace](anthropic-managed.md#making-requests). Of the three predefined [IAM roles](anthropic-managed.md#iam-roles), only `roles/claude.admin` allows the usage and cost calls.
+The workspace, usage, cost, and rate limit endpoints, the Activity Feed, and the Safety Cases API use the [base URL without the workspace](anthropic-managed.md#making-requests). Of the three predefined [IAM roles](anthropic-managed.md#iam-roles), only `roles/claude.admin` allows the usage, cost, and Safety Cases API calls.
 
 #### Compliance API
 
@@ -778,6 +801,7 @@ Some beta features are open only to selected organizations. To use one, the Anth
 The following aren’t supported on Claude Models on Google Cloud (Anthropic managed):
 
 * **API keys, including Admin API keys:** Authenticate with [Google Cloud credentials](anthropic-managed.md#authentication) instead.
+* **Signing in with Claude (beta):** To support [signing in with Claude](../../manage-claude/oauth-apps/sign-in-with-claude.md), create your app in an organization on the first-party Claude API instead.
 * **MCP tunnels:** [MCP tunnels](../../agents-and-tools/mcp-tunnels/overview.md) aren’t available on Claude Models on Google Cloud (Anthropic managed).
 * **[Memory stores in self-hosted sandboxes](../../managed-agents/self-hosted-sandboxes-memory.md):** On Claude Models on Google Cloud (Anthropic managed), memory stores aren’t supported in self-hosted sandboxes. To use them, run the session in a [cloud environment](../../managed-agents/environments.md).
 * **Pre-built self-hosted sandbox workers:** The [self-hosted workers](../../managed-agents/self-hosted-sandboxes-workers.md) in the `ant` CLI and in the Python, TypeScript, and Go SDKs don’t support Claude Models on Google Cloud (Anthropic managed). Instead, implement your own worker that calls the [Environments Work endpoints](../../api/beta/environments/work.md) directly. For the roles and permissions your worker needs, see [IAM permissions for environments](../../api/claude-models-on-google-cloud-anthropic-managed-iam-permissions.md#environments).
@@ -840,7 +864,7 @@ If you have a Google Cloud spend commitment, usage counts toward it the way othe
 
 Anthropic is the data processor for Claude Models on Google Cloud (Anthropic managed). Some supporting services, such as Anthropic’s trust and safety systems, process data outside Google Cloud.
 
-Claude Models on Google Cloud (Anthropic managed) follows the same data retention policy as the Claude API. See [API and data retention](../../manage-claude/api-and-data-retention.md). Zero Data Retention (ZDR) is available on request. Contact your Anthropic account representative.
+Claude Models on Google Cloud (Anthropic managed) follows the same data retention policy as the Claude API. See [API and data retention](../../manage-claude/api-and-data-retention.md). Zero data retention (ZDR) is available on request. Contact your Anthropic account representative.
 
 A ZDR arrangement on another Anthropic organization doesn’t carry over to your organization for Claude Models on Google Cloud (Anthropic managed).
 
@@ -891,7 +915,7 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
   </Step>
 
   <Step title="Replace the import and the client">
-    Change the code that imports and creates your client. Use `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`) in place of `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`). In a cURL request, change the URL, the headers, and the body. Your current code creates a client for Claude Models on Google Cloud (Google managed). For example, the following code creates that client with the global endpoint:
+    Change the code that imports and creates your client. Use `AnthropicGoogleCloud` (csharp: `AnthropicGoogleCloudClient`; go: `googlecloud.NewClient()`; java: `GoogleCloudBackend`; php: `Anthropic\GoogleCloud\Client`; ruby: `Anthropic::GoogleCloudClient`; rust: `google_cloud::Client`) in place of `AnthropicVertex` (csharp: `AnthropicVertexClient`; go: `vertex.WithGoogleAuth()`; java: `VertexBackend`; php: `Anthropic\Vertex\Client`; ruby: `Anthropic::VertexClient`; rust: `vertex::ClientBuilder`). In a cURL request, change the URL, the headers, and the body. Your current code creates a client for Claude Models on Google Cloud (Google managed). For example, the following code creates that client with the global endpoint:
 
     <CodeGroup exclude="shell:CLI">
       ```bash cURL
@@ -989,6 +1013,15 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
         project_id: "MY_PROJECT_ID"
       )
       ```
+
+      ```rust Rust
+      use anthropic::platforms::vertex;
+
+      let client = vertex::ClientBuilder::from_env()
+          .region("global")
+          .project("MY_PROJECT_ID")
+          .build()?;
+      ```
     </CodeGroup>
 
     The following code creates the client for Claude Models on Google Cloud (Anthropic managed):
@@ -1069,6 +1102,12 @@ To move to Claude Models on Google Cloud (Anthropic managed), complete the follo
       require "anthropic"
 
       client = Anthropic::GoogleCloudClient.new
+      ```
+
+      ```rust Rust
+      use anthropic::platforms::google_cloud;
+
+      let client = google_cloud::Client::from_env()?;
       ```
     </CodeGroup>
 

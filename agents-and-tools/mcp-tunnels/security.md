@@ -1,14 +1,16 @@
 ---
-title: MCP tunnels security
+title: MCP tunnels security on Claude Platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/security
 description: Hardening guidance, credential rotation, breach response, and teardown for MCP tunnel deployments.
 ---
 
 <Note>
-  MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+  MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](claude-enterprise/overview.md).
 </Note>
 
 The tunnel architecture provides strong defaults (outbound-only connectivity, end-to-end encryption, and IP validation), but the overall security of your [tunnel stack](concepts.md#components) also depends on how you configure and operate it. This page covers recommended hardening, breach response, and how to decommission a tunnel.
+
+Claude Enterprise has its own steps for these tasks. See [Track expiry dates](claude-enterprise/maintain.md#track-expiry-dates), [Respond to a compromised MCP tunnel in Claude Enterprise](claude-enterprise/respond-to-a-compromise.md), or [Remove an MCP tunnel in Claude Enterprise](claude-enterprise/remove-a-tunnel.md).
 
 ## Best practices
 
@@ -18,7 +20,7 @@ The tunnel architecture provides strong defaults (outbound-only connectivity, en
 * **Monitor logs.** Alert on warnings, errors, and unusual traffic patterns from the tunnel stack.
 * **Rotate credentials.** Rotate the server certificate and tunnel token on a regular schedule, and immediately if you suspect compromise.
 * **Keep images updated.** Track new proxy releases and pin images by SHA-256 digest.
-* **Limit network reach.** The proxy and [cloudflared](concepts.md#components) should only be able to reach the destinations listed in the [network requirements](overview.md#network-requirements). Use NetworkPolicy (Kubernetes) or host firewall rules (Compose).
+* **Limit network reach.** The proxy and [cloudflared](concepts.md#components) should only be able to reach the destinations listed in the [network requirements](claude-platform/overview.md#network-requirements). Use NetworkPolicy (Kubernetes) or host firewall rules (Compose).
 * **Limit MCP server scope.** Each server should expose only the tools and data required for its purpose.
 * **Protect credentials at rest.** Apply your organization’s secrets-management practices to private keys and tunnel tokens.
 

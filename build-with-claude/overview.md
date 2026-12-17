@@ -39,7 +39,7 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | [Files API](files.md) | Upload a file once and refer to it by `file_id` in later requests, and download files that skills or the code execution tool create. |
 | [MCP connector](../agents-and-tools/mcp-connector.md) | Connect Claude to remote MCP servers so it can call their tools, without running your own MCP client. |
 | ↳ [Client-side MCP helpers](../agents-and-tools/mcp-connector.md#client-side-mcp-helpers) | SDK helpers that convert between MCP types and Claude API types, for when you run your own MCP client, for example for local servers, prompts or resources. |
-| [MCP tunnels](../agents-and-tools/mcp-tunnels/overview.md) | Connect Claude to MCP servers inside your private network over an outbound-only connection, with no inbound ports open. |
+| [MCP tunnels](../agents-and-tools/mcp-tunnels/claude-platform/overview.md) | Connect Claude to MCP servers inside your private network over an outbound-only connection, with no inbound ports open. |
 | [Mid-conversation system messages](mid-conversation-system-messages.md) | A system instruction added partway through a conversation, without changing the top-level system prompt or the cached prefix before it. |
 | ↳ [Mid-conversation tool changes](mid-conversation-system-messages.md#mid-conversation-tool-changes) | Offer or withdraw tools partway through a conversation without changing the tools array, so the cached prefix stays valid. |
 | ↳ [Turn-scoped system messages](mid-conversation-system-messages.md#turn-scoped-system-messages) | A mid-conversation system message that applies only until the next user message, then stays in the history but renders nothing and costs no input tokens. |
@@ -88,6 +88,7 @@ Features of the Claude Platform that work across its APIs. Each feature’s page
 | [Code execution tool](../agents-and-tools/tool-use/code-execution-tool.md) | Lets Claude run Python and Bash code in a sandboxed container. |
 | [Context editing](context-editing.md) | Clears selected content, such as old tool results or old thinking blocks, from the conversation history as it grows. |
 | [Enterprise Frontier Safeguards](../manage-claude/enterprise-frontier-safeguards/overview.md) | Zero Data Retention (ZDR) for eligible organizations that use Claude’s most capable models. Sealed Safety Data, the encrypted copies of your prompts and responses, is written to storage that you own. Anthropic Human Review is always off, so your own team reviews flagged cases that automated safety monitoring finds. |
+| ↳ [Safety Cases API](../manage-claude/enterprise-frontier-safeguards/safety-cases-api.md) | Lets your own tools list Safety Cases, read their flagged messages, and send your team’s response. |
 | [Forced tool use](../agents-and-tools/tool-use/define-tools.md#forcing-tool-use) | Makes Claude call a tool, or one specific tool, instead of answering directly. |
 | [Linked billing](../manage-claude/oauth-apps/linked-billing.md) | Lets your customers pay for the Claude usage in your product through their own Claude organization. |
 | [Memory tool](../agents-and-tools/tool-use/memory-tool.md) | Lets Claude store and read information across conversations in a directory of memory files. |

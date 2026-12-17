@@ -24,7 +24,15 @@ Several retention models sit outside the Legacy ZDR and HIPAA arrangements descr
 
 ## Legacy zero data retention (Legacy ZDR)
 
-Under a Legacy ZDR arrangement, Anthropic does not store customer prompts or responses at rest after the API response is returned. To request ZDR for your organization, contact the [Anthropic sales team](https://claude.com/contact-sales). ZDR is enabled per organization; each new organization requires ZDR to be enabled separately by your account team, and enablement does not automatically extend to other organizations under the same account.
+Under a Legacy ZDR arrangement, Anthropic does not store customer prompts or responses at rest after the API response is returned, except where needed to comply with law or combat misuse. For what Anthropic still retains under a ZDR agreement, see Anthropic’s [zero data retention article](https://privacy.claude.com/en/articles/8956058-i-have-a-zero-data-retention-agreement-with-anthropic-what-products-does-it-apply-to).
+
+Whom to contact for ZDR depends on your platform:
+
+* **Claude API:** Contact the [Anthropic sales team](https://claude.com/contact-sales).
+* **Claude Models on Google Cloud (Anthropic managed) and Claude Platform on AWS:** Contact your Anthropic account representative.
+* **Claude in Microsoft Foundry:** See [Legacy ZDR on Claude in Microsoft Foundry](microsoft-foundry-data-handling.md#legacy-zero-data-retention), which also says where ZDR is enabled.
+
+On the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), ZDR is enabled for each organization. Your Anthropic account team must enable it for each new organization. ZDR does not automatically extend to other organizations under the same account.
 
 Organizations with a ZDR arrangement cannot call the Claude API directly from a browser: the API rejects their cross-origin (CORS) requests. To call the API from a web application, send the requests from your own back end. See [Browser-based applications](authentication.md#browser-based-applications).
 
@@ -32,8 +40,9 @@ Organizations with a ZDR arrangement cannot call the Claude API directly from a 
 
 * **Claude Messages and Token Counting APIs:** Legacy ZDR applies to these endpoints for eligible features listed in the [feature eligibility table](api-and-data-retention.md#feature-eligibility). Features that use `/v1/messages` but are marked “No” in the table (such as code execution) are not covered.
 * **Claude Code with API keys:** Legacy ZDR applies when Claude Code is used with API keys from a Commercial organization (an organization under Anthropic’s Commercial Terms of Service, as distinct from a consumer Claude account). If metrics logging is enabled in Claude Code, productivity data such as usage statistics is exempted from Legacy ZDR and may be retained. Claude Code on Claude Enterprise is not covered by this arrangement and has a separate ZDR offering; see [What Legacy ZDR does not cover](api-and-data-retention.md#what-zdr-does-not-cover).
-* **Claude Platform on AWS:** [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md) follows the same data retention policy as the first-party Claude API. ZDR is available on request; contact your Anthropic account representative to enable it.
-* **Claude Models on Google Cloud (Anthropic managed):** [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) follows the same data retention policy as the first-party Claude API. ZDR is available on request; contact your Anthropic account representative to enable it.
+* **Claude Platform on AWS:** [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md) follows the same data retention policy as the first-party Claude API. ZDR is available on request.
+* **Claude Models on Google Cloud (Anthropic managed):** [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) follows the same data retention policy as the first-party Claude API. ZDR is available on request.
+* **Claude in Microsoft Foundry:** Legacy ZDR is available on [Claude in Microsoft Foundry](../build-with-claude/claude-in-microsoft-foundry.md) to eligible customers, on request and subject to Anthropic’s approval. For details, see [Legacy ZDR on Claude in Microsoft Foundry](microsoft-foundry-data-handling.md#legacy-zero-data-retention).
 
 ### What Legacy ZDR does not cover
 
@@ -63,7 +72,7 @@ The Claude API supports HIPAA-ready integrations for organizations that handle p
 * **Claude API:** HIPAA readiness applies to the Claude API (`api.anthropic.com`) for eligible features listed in the [feature eligibility table](api-and-data-retention.md#feature-eligibility).
 * **Claude Platform on AWS:** HIPAA readiness applies to the [eligible features](api-and-data-retention.md#feature-eligibility) that Claude Platform on AWS supports. For requirements and setup, see [HIPAA readiness on Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md#hipaa-readiness).
 * **Claude Models on Google Cloud (Anthropic managed):** HIPAA readiness applies to the [eligible features](api-and-data-retention.md#feature-eligibility) that Claude Models on Google Cloud (Anthropic managed) supports. For requirements and setup, see [HIPAA readiness on Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#hipaa-readiness).
-* **Claude in Microsoft Foundry:** [Claude in Microsoft Foundry](../build-with-claude/claude-in-microsoft-foundry.md) (Hosted on Anthropic or Hosted on Azure) is an eligible service for customers with a BAA with Anthropic plus the HIPAA configuration enabled on the Azure subscription. Request the HIPAA configuration through your Anthropic account team. For requirements and covered features, see the [HIPAA Implementation Guide](https://trust.anthropic.com/resources).
+* **Claude in Microsoft Foundry:** [Claude in Microsoft Foundry](../build-with-claude/claude-in-microsoft-foundry.md) is an eligible service under either [hosting option](../build-with-claude/claude-in-microsoft-foundry.md#hosting-options) when you meet the HIPAA readiness requirements for Microsoft Foundry. For those requirements, whom to ask, and where to find the covered features, see [HIPAA readiness on Claude in Microsoft Foundry](microsoft-foundry-data-handling.md#hipaa-readiness).
 
 ### What HIPAA readiness does not cover
 
@@ -180,11 +189,13 @@ Organizations with a Legacy ZDR arrangement can use [Covered Models](api-and-dat
 <Steps>
   <Step title="Open the workspace’s data retention settings">
     In the Claude Console, go to the [Data retention](https://platform.claude.com/data-controls/retention) page (`platform.claude.com/data-controls/retention`) and select the workspace from the dropdown menu at the top of the page.
+
+    In the default workspace, 30-day retention can also cover [requests from people who didn’t choose a workspace](api-and-data-retention.md#retention-in-the-default-workspace).
   </Step>
 
   <Step title="Turn on 30-day data retention">
     <Warning>
-      In the default workspace, 30-day retention can also cover [requests from people who didn’t choose a workspace](api-and-data-retention.md#retention-in-the-default-workspace).
+      If your [Business Associate Agreement (BAA)](https://support.claude.com/en/articles/15455031) covers protected health information (PHI) only when you use ZDR, don’t send PHI through a workspace with 30-day retention.
     </Warning>
 
     Select **Standard data retention** (30-day retention) and click **Save**. A confirmation dialog box then asks you to review and accept the terms that apply to data retention for the workspace. Data retention turns on for the workspace only after you accept them.
@@ -235,7 +246,7 @@ This section lists features that relate to both the [Messages API](../build-with
 | [Fast mode](../build-with-claude/fast-mode.md) | `/v1/messages` with `speed: "fast"` | Yes | Yes | Same Messages API endpoint with faster inference. ZDR applies regardless of speed setting. |
 | [Files API](../build-with-claude/files.md) | `/v1/files` | No | No | Files retained until explicitly deleted or they reach their configured expiration. [Learn more](../build-with-claude/files.md#data-retention) |
 | [MCP connector](../agents-and-tools/mcp-connector.md) | `/v1/messages` with `mcp_servers` | No | No | Data retained according to standard policy. [Learn more](../agents-and-tools/mcp-connector.md#data-retention) |
-| [MCP tunnels](../agents-and-tools/mcp-tunnels/overview.md) | `/v1/tunnels` | No | No | Research preview. The MCP tunnels security page describes the data-flow boundary and subprocessor details. [Learn more](../agents-and-tools/mcp-tunnels/security.md) |
+| [MCP tunnels](../agents-and-tools/mcp-tunnels/claude-platform/overview.md) | `/v1/tunnels` | No | No | Research preview. The Security model section of the MCP tunnels on Claude Platform page describes the data-flow boundary and subprocessor details. |
 | [Mid-conversation system messages](../build-with-claude/mid-conversation-system-messages.md) | `/v1/messages` with `role: "system"` messages | Yes | Yes | Request-shape capability of the Messages API; mid-conversation system messages flow through the standard inference path and nothing is stored server-side after the response. |
 | [PDF support](../build-with-claude/pdf-support.md) | `/v1/messages` | Yes | Yes | HIPAA eligibility applies to PDFs sent inline through the Messages API, not through the Files API. |
 | [Programmatic tool calling](../agents-and-tools/tool-use/programmatic-tool-calling.md) | `/v1/messages` with `code_execution` tool | No | No | Built on code execution containers; data retained up to 30 days. [Learn more](../agents-and-tools/tool-use/programmatic-tool-calling.md#data-retention) |
@@ -278,7 +289,7 @@ This section lists features that relate to both the [Messages API](../build-with
 | Feature | Endpoint | ZDR eligible (Legacy and EFS) | HIPAA eligible | Details |
 | ----- | ----- | ----- | ----- | ----- |
 | [1M token context window](../build-with-claude/context-windows.md) | `/v1/messages` | Yes | Yes |  |
-| [OpenTelemetry export](opentelemetry.md) | `/v1/organizations/telemetry_destinations` | Yes | No | Beta. Spans have the same ZDR eligibility as the feature that produces them. HIPAA organizations can export metadata. SDK spans go directly from your environment to your exporter. After delivery, the data is held by the service that you chose, outside Anthropic, under that service’s retention and access controls. |
+| [OpenTelemetry export](opentelemetry.md) | `/v1/organizations/telemetry_destinations` | Yes | No | Spans have the same ZDR eligibility as the feature that produces them. HIPAA organizations can export metadata. SDK spans go directly from your environment to your exporter. After delivery, the data is held by the service that you chose, outside Anthropic, under that service’s retention and access controls. |
 | [User profiles](user-profiles.md) | `/v1/user_profiles` | No | No | Profiles are metadata about your end customers and don’t contain prompts or outputs. The profile data you send is retained according to standard policy until you delete the profile. HIPAA-enabled organizations can use user profiles, but the user profiles API is not a HIPAA-eligible service and PHI must not be included in the profile data you send. See [What a profile contains and how Anthropic uses it](user-profiles.md#what-a-profile-contains-and-how-anthropic-uses-it). |
 
 ## Retention regardless of arrangement
@@ -305,7 +316,7 @@ Even with ZDR or HIPAA arrangements in place, Anthropic may retain data where re
   </Accordion>
 
   <Accordion title="How does HIPAA readiness differ from ZDR?">
-    ZDR prevents customer data from being stored at rest after the API response is returned. HIPAA readiness involves a broader set of privacy and security safeguards that protect PHI throughout its lifecycle, including encryption, access controls, and audit logging. Under HIPAA readiness, data can be retained with these safeguards in place rather than requiring immediate deletion. The two arrangements cover different feature sets; see the [feature eligibility table](api-and-data-retention.md#feature-eligibility).
+    ZDR prevents customer prompts and responses from being stored at rest after the API response is returned, except where needed to comply with law or combat misuse. Under [HIPAA readiness](api-and-data-retention.md#hipaa-readiness), data can be retained with safeguards that protect PHI. The two arrangements cover different feature sets. See the [feature eligibility table](api-and-data-retention.md#feature-eligibility).
   </Accordion>
 
   <Accordion title="Do I still need ZDR if I have HIPAA readiness?">
@@ -353,7 +364,7 @@ Even with ZDR or HIPAA arrangements in place, Anthropic may retain data where re
   </Accordion>
 
   <Accordion title="How do I request ZDR?">
-    To request a ZDR arrangement, contact the [Anthropic sales team](https://claude.com/contact-sales).
+    On the Claude API, contact the [Anthropic sales team](https://claude.com/contact-sales). For other platforms, see [Legacy zero data retention (Legacy ZDR)](api-and-data-retention.md#zero-data-retention-zdr-scope).
   </Accordion>
 </AccordionGroup>
 

@@ -59,7 +59,7 @@ Accepting the Enterprise Frontier Safeguards (EFS) and Enterprise Data Controls 
     The remaining steps provision Compliance Access Keys, which are available only to organizations that are part of a Claude Enterprise tenant. The following organizations skip those steps after enablement:
 
     * **Standalone Claude Console organizations on the Claude API:** [Create a new Admin API key](compliance-api-access.md#create-an-admin-api-key) instead.
-    * **Claude Models on Google Cloud (Anthropic managed) organizations:** To read the Activity Feed, send requests to the [organization-level base URL](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#making-requests) with [Google Cloud credentials](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#authentication). Append `/v1/compliance/activities` to that URL, and send the request over HTTP, such as with cURL, not through the SDK client.
+    * **Claude Models on Google Cloud (Anthropic managed) organizations:** To read the Activity Feed, send requests to the [base URL without the workspace](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#making-requests) with [Google Cloud credentials](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md#authentication). Append `/v1/compliance/activities` to that URL.
     * **Claude Platform on AWS organizations:** To read the Activity Feed, use [AWS credentials](../build-with-claude/claude-platform-on-aws.md#authentication). The calling principal needs the [`ListComplianceActivities` IAM action](../api/claude-platform-on-aws-iam-actions.md#compliance).
   </Step>
 

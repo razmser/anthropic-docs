@@ -1,11 +1,11 @@
 ---
-title: Manage tunnels in the Claude Console
+title: Manage MCP tunnels on Claude Platform
 url: https://platform.claude.com/docs/en/agents-and-tools/mcp-tunnels/console
 description: Create tunnels, register CA certificates, retrieve the tunnel token, and attach tunneled MCP servers to agents from the Claude Console.
 ---
 
 <Note>
-  MCP tunnels are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them.
+  MCP tunnels on Claude Platform are in research preview. [Request access](https://claude.com/form/mcp-tunnels) to try them. For Claude Enterprise, see [MCP tunnels in Claude Enterprise](claude-enterprise/overview.md).
 </Note>
 
 This page covers the Console side of an MCP tunnels deployment: creating a tunnel, registering your CA certificate, retrieving the tunnel token, and attaching the [upstream MCP servers](concepts.md#components) to an agent. [Deploy MCP tunnels with Helm](deploy-helm.md) and [Deploy MCP tunnels with Docker Compose](deploy-compose.md) cover running the [tunnel stack](concepts.md#components) inside your network.
@@ -116,7 +116,7 @@ The tunnel exists in the Console, but no traffic flows until the tunnel stack is
 
 ## Use the tunnel in an agent
 
-Once your stack is running, add a tunneled MCP server to an agent when you create a [Claude Managed Agents](../../managed-agents/overview.md) session. To call the same servers from the Messages API instead, see [Use the tunneled MCP servers](overview.md#use-the-tunneled-mcp-servers).
+Once your stack is running, add a tunneled MCP server to an agent when you create a [Claude Managed Agents](../../managed-agents/overview.md) session. To call the same servers from the Messages API instead, see [Use the tunneled MCP servers](claude-platform/overview.md#use-the-tunneled-mcp-servers).
 
 <Steps>
   <Step title="Open the Create session dialog box">
