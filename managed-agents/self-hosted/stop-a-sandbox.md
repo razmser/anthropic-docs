@@ -183,7 +183,7 @@ First, [pause the session’s own agent](pause-an-agent.md#pause-the-agent), whi
       ```
 
       ```rust Rust
-      let client = anthropic::Client::from_env()?;
+      let client = Client::from_env()?;
 
       let params = WorkStopParams::builder()
           .environment_id("env_local_01595EKxaaTTGwwY3kyXdtbs")

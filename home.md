@@ -246,11 +246,11 @@ description: Build with Claude models through the Messages API or Claude Managed
   #[tokio::main]
   async fn main() -> anthropic::Result<()> {
       let client = Client::from_env()?;
-      let params = MessageCreateParams::new(
-          Model::ClaudeOpus5_5,
-          [MessageParam::user("Hello, Claude")],
-          1024, // max_tokens
-      );
+      let params = MessageCreateParams::builder()
+          .model(Model::ClaudeOpus5_5)
+          .max_tokens(1024)
+          .messages([MessageParam::user("Hello, Claude")])
+          .build();
       let message = client.messages().create(params).await?;
       println!("{}", message.text());
       Ok(())
@@ -342,11 +342,11 @@ description: Build with Claude models through the Messages API or Claude Managed
 
   ## What’s new
 
+  * December 17, 2026: [Enterprise Frontier Safeguards for your customers](release-notes/overview.md#enterprise-frontier-safeguards-for-your-customers) — Approved companies can now offer Enterprise Frontier Safeguards (EFS) to their own eligible customers.
   * December 16, 2026: [OpenTelemetry export is out of beta](release-notes/overview.md#opentelemetry-out-of-beta) — OpenTelemetry export is out of beta, and the telemetry destinations API no longer requires the telemetry-destinations-2026-08-11 beta header.
   * December 16, 2026: [Activity Feed records only the origin of telemetry destination URLs](release-notes/overview.md#activity-feed-telemetry-destination-urls) — In the Compliance API Activity Feed, platform\_telemetry\_destination\_created and platform\_telemetry\_destination\_updated activities now record only the scheme, host, and any port of each destination URL, such as https\://collector.example.com.
   * December 16, 2026: [Signing in with Claude](release-notes/overview.md#sign-in-with-claude) — We’ve launched support for signing in with Claude in beta.
   * December 16, 2026: [Self-serve apps for signing in with Claude](release-notes/overview.md#sign-in-with-claude-self-serve) — You can now create an app for signing in with Claude in the Claude Console without requesting access.
-  * December 16, 2026: [OpenTelemetry spans for advisor calls](release-notes/overview.md#opentelemetry-advisor-call-spans) — API tracing now covers the advisor tool’s calls to its model.
 
   [Release notes](release-notes/overview.md)
 

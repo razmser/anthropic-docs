@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **1224 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **1247 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -999,6 +999,8 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Retrieve session transcripts](manage-claude/compliance-sessions.md)
 - [Data residency](manage-claude/data-residency.md)
 - [Enterprise Admin API key scopes](manage-claude/enterprise-admin-api-key-scopes.md)
+- [Apply from a vendor's link](manage-claude/enterprise-frontier-safeguards/apply-from-a-link.md)
+- [Apply for Enterprise Frontier Safeguards](manage-claude/enterprise-frontier-safeguards/apply.md)
 - [Use a customer-managed key](manage-claude/enterprise-frontier-safeguards/customer-managed-keys.md)
 - [Customer-owned storage](manage-claude/enterprise-frontier-safeguards/customer-owned-storage.md)
 - [Use the Cyber Verification Program with Enterprise Frontier Safeguards](manage-claude/enterprise-frontier-safeguards/cyber-verification-program.md)
@@ -1008,6 +1010,22 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Review Safety Cases](manage-claude/enterprise-frontier-safeguards/flagged-cases.md)
 - [Human Review and Access Transparency](manage-claude/enterprise-frontier-safeguards/human-review-and-access-transparency.md)
 - [Enterprise Frontier Safeguards](manage-claude/enterprise-frontier-safeguards/overview.md)
+- [Offer Enterprise Frontier Safeguards on Amazon Bedrock](manage-claude/enterprise-frontier-safeguards/platforms-amazon-bedrock.md)
+- [Offer Enterprise Frontier Safeguards on Claude Models on Google Cloud (Google managed)](manage-claude/enterprise-frontier-safeguards/platforms-claude-on-google-cloud.md)
+- [Set up a customer's own bucket and key](manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-set-up.md)
+- [Customer-held bucket lookup, linked workspaces, and setup files](manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket-setup-files.md)
+- [Use a customer's own bucket and key](manage-claude/enterprise-frontier-safeguards/platforms-customer-bucket.md)
+- [Customer eligibility rules for Enterprise Frontier Safeguards](manage-claude/enterprise-frontier-safeguards/platforms-eligibility-rules.md)
+- [Get Enterprise Frontier Safeguards for your internal organization](manage-claude/enterprise-frontier-safeguards/platforms-internal-organization.md)
+- [Manage customers on Enterprise Frontier Safeguards](manage-claude/enterprise-frontier-safeguards/platforms-manage-customers.md)
+- [End Enterprise Frontier Safeguards for a customer](manage-claude/enterprise-frontier-safeguards/platforms-offboard.md)
+- [Onboard a customer to Enterprise Frontier Safeguards](manage-claude/enterprise-frontier-safeguards/platforms-onboard.md)
+- [Set up your organization to offer Enterprise Frontier Safeguards](manage-claude/enterprise-frontier-safeguards/platforms-set-up.md)
+- [Enterprise Frontier Safeguards status fields and events](manage-claude/enterprise-frontier-safeguards/platforms-status-fields-and-events.md)
+- [Troubleshoot Enterprise Frontier Safeguards for your customers](manage-claude/enterprise-frontier-safeguards/platforms-troubleshooting.md)
+- [Use one user profile for your whole application](manage-claude/enterprise-frontier-safeguards/platforms-whole-application.md)
+- [Workspace and platform rules for offering Enterprise Frontier Safeguards](manage-claude/enterprise-frontier-safeguards/platforms-workspace-rules.md)
+- [Offer Enterprise Frontier Safeguards to your customers](manage-claude/enterprise-frontier-safeguards/platforms.md)
 - [Safety Case files](manage-claude/enterprise-frontier-safeguards/safety-case-files.md)
 - [Safety Cases API troubleshooting](manage-claude/enterprise-frontier-safeguards/safety-cases-api-troubleshooting.md)
 - [Safety Cases API](manage-claude/enterprise-frontier-safeguards/safety-cases-api.md)
@@ -1066,9 +1084,14 @@ Generated files are replaced by the next successful sync. Original content belon
 - [User profiles](manage-claude/user-profiles.md)
 - [Create user profiles and attribute requests](manage-claude/user-profiles/attribute-requests.md)
 - [Check which end customers are eligible](manage-claude/user-profiles/check-eligibility.md)
+- [Let end customers apply for zero data retention](manage-claude/user-profiles/end-customer-applications.md)
 - [How user profiles work](manage-claude/user-profiles/how-user-profiles-work.md)
 - [Manage user profiles](manage-claude/user-profiles/manage-profiles.md)
 - [Use user profiles on a cloud platform](manage-claude/user-profiles/platforms.md)
+- [Promptable and non-promptable offerings](manage-claude/user-profiles/promptable-offerings.md)
+- [Examples of promptable and non-promptable offerings](manage-claude/user-profiles/promptable-offerings/examples.md)
+- [Guardrails that make an offering non-promptable](manage-claude/user-profiles/promptable-offerings/guardrails.md)
+- [Requirements for promptable and non-promptable offerings](manage-claude/user-profiles/promptable-offerings/requirements.md)
 - [Manage WIF with the Admin API](manage-claude/wif-admin-api.md)
 - [Use WIF with AWS](manage-claude/wif-providers/aws.md)
 - [Use WIF with Microsoft Entra ID](manage-claude/wif-providers/azure.md)

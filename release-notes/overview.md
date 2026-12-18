@@ -12,6 +12,10 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
   For updates to Claude Code, see the [complete CHANGELOG.md](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md) in the `claude-code` repository.
 </Tip>
 
+### December 17, 2026
+
+* Approved companies can now offer [Enterprise Frontier Safeguards](../manage-claude/enterprise-frontier-safeguards/overview.md) (EFS) to their own eligible customers. Offering EFS is in beta. See [Offer Enterprise Frontier Safeguards to your customers](../manage-claude/enterprise-frontier-safeguards/platforms.md) and the [platforms where it’s available](../manage-claude/enterprise-frontier-safeguards/platforms.md#feature-availability).
+
 ### December 16, 2026
 
 * [OpenTelemetry export](../manage-claude/opentelemetry.md) is out of beta, and the telemetry destinations API no longer requires the `telemetry-destinations-2026-08-11` beta header. See [Migrate from the beta](../manage-claude/opentelemetry/api.md#moving-from-the-beta).
@@ -86,6 +90,10 @@ The Claude Platform release notes list changes to the Claude API, the client SDK
 * We’ve removed [fast mode](../build-with-claude/fast-mode.md) for Claude Opus 4.8. Requests to `claude-opus-4-8` with `speed: "fast"` now return an error. Claude Opus 4.8 itself remains available. To stay on it, remove `speed` from your requests to that model. To continue using fast mode, migrate to Claude Opus 5.5 and keep `speed: "fast"`. See [Migrating to Claude Opus 5.5 from Claude Opus 4.8](../models/opus-5-5/migration-guide.md#migrating-from-claude-opus-4-8) and [Availability of fast mode](../build-with-claude/fast-mode.md#feature-availability).
 * In Claude Managed Agents, update each agent that sets `speed: "fast"` on Claude Opus 4.8 (see [Update semantics](../managed-agents/agent-setup.md#update-semantics)). To stay on that model, send a `model` object that leaves out `speed` and repeats the settings that you want to keep. The update creates a new agent version. To use that version, make the same changes as in [When a model is retired](../managed-agents/migration.md#when-a-model-is-retired).
 * If your fast mode requests can fall back to Claude Opus 4.8, check that model’s fallback entry. [Fallback for fast mode requests](../build-with-claude/refusals-and-fallback.md#falling-back-from-fast-mode) says what to set for `speed` with server-side fallback and with the SDK middleware.
+
+### November 24, 2026
+
+* We’ve added the data controls API, in beta. It sets the Cloud Storage buckets and Cloud KMS keys that Enterprise Frontier Safeguards uses for your project on Google Cloud’s Agent Platform. Setting a key or bucket needs Anthropic’s approval. See [Set a project’s keys and buckets](../manage-claude/enterprise-frontier-safeguards/setup-google-cloud-agent-platform.md#set-a-projects-keys-and-buckets).
 
 ### November 23, 2026
 

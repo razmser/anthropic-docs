@@ -17,7 +17,7 @@ Anthropic provides two kinds of tools: **server tools** that run on Anthropic’
 | [Code execution tool](code-execution-tool.md) | `code_execution_20260521`<br />`code_execution_20260120`<br />`code_execution_20250825` | Server | None |
 | [Advisor tool](advisor-tool.md) | `advisor_20260301` | Server | `advisor-tool-2026-03-01` |
 | [Tool search tool](tool-search-tool.md) | `tool_search_tool_regex_20251119`<br />`tool_search_tool_bm25_20251119` | Server | None |
-| [MCP connector](../mcp-connector.md) | `mcp_toolset` | Server | `mcp-client-2025-11-20` |
+| [MCP connector](../mcp-connector.md) | `mcp_toolset` | Server | One that [your platform accepts](../mcp-connector.md#feature-availability):<br />`mcp-client-2026-09-15`<br />`mcp-client-2025-11-20` |
 | [Memory tool](memory-tool.md) | `memory_20250818` | Client | None |
 | [Bash tool](bash-tool.md) | `bash_20250124` | Client | None |
 | [Text editor tool](text-editor-tool.md) | `text_editor_20250728`<br />`text_editor_20250124` | Client | None |

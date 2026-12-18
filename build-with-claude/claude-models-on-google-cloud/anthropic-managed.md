@@ -638,6 +638,7 @@ The [Messages API](../../api/messages/create.md), the [Models API](../../api/mod
 * [Effort](../effort.md)
   * [Per-message effort](../effort-per-message.md) (Beta)
 * [Enterprise Frontier Safeguards](../../manage-claude/enterprise-frontier-safeguards/overview.md) (Beta)
+  * [Enterprise Frontier Safeguards for customer traffic](../../manage-claude/enterprise-frontier-safeguards/platforms.md) (Beta)
   * [Safety Cases API](../../manage-claude/enterprise-frontier-safeguards/safety-cases-api.md) (Beta)
 * [Fast mode](../fast-mode.md)
 * [Files API](../files.md)

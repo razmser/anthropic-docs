@@ -24,6 +24,8 @@ If you use Claude through a cloud platform, start with [Use user profiles on a c
 * [How user profiles work](user-profiles/how-user-profiles-work.md): if you’re new to user profiles or aren’t sure you need them.
 * [Create user profiles and attribute requests](user-profiles/attribute-requests.md): if you write the code that creates user profiles and sends a user profile’s ID on each request.
 * [Check which end customers are eligible](user-profiles/check-eligibility.md): if you offer zero data retention (ZDR) to your end customers and have to check which ones are eligible.
+* [Let end customers apply for zero data retention](user-profiles/end-customer-applications.md): if Anthropic told you that your end customers apply to Anthropic for ZDR, so you don’t check them yourself.
 * [Use user profiles on a cloud platform](user-profiles/platforms.md): if you use Claude through a cloud platform.
 * [Manage user profiles](user-profiles/manage-profiles.md): if an end customer’s details change or Anthropic restricts or bans one of your user profiles.
 * [Send an end customer a link to the Verification Portal](user-profiles-verification-portal.md): if an end customer wants to use an Anthropic program, such as the Cyber Verification Program, through your platform.
+* [Offer Enterprise Frontier Safeguards to your customers](enterprise-frontier-safeguards/platforms.md): if you accept the Enterprise Frontier Safeguards (EFS) terms and offer EFS to your end customers.
