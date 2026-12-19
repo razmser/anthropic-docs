@@ -9,7 +9,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](../api-and-data-retention.md#model-specific-data-retention-requirements). Spans have the same ZDR eligibility as the feature that produces them. HIPAA organizations can export metadata. SDK spans go directly from your environment to your exporter. After delivery, the data is held by the service that you chose, outside Anthropic, under that service's retention and access controls.
+    note: Restrictions apply to [Covered Models](../api-and-data-retention.md#model-specific-data-retention-requirements). Spans have the same ZDR eligibility as the feature that produces them. HIPAA organizations can export metadata. SDK spans go directly from your environment to your exporter. After delivery, the data is held by the service that you chose, outside Anthropic, under that service's retention and access controls.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -886,21 +886,12 @@ API tracing is available on every model and eligible for zero data retention.
 
 ### API support
 
-#### [Messages API](../../build-with-claude/working-with-messages.md)
+#### Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
-
-#### [Managed Agents](../../managed-agents/overview.md)
-
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Available | [All models](../../models/overview.md) |
+| [Managed Agents](../../managed-agents/overview.md) | Available | All models |
 
 ### Data handling
 
@@ -908,7 +899,7 @@ API tracing is available on every model and eligible for zero data retention.
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](../api-and-data-retention.md#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (restrictions apply to [Covered Models](../api-and-data-retention.md#model-specific-data-retention-requirements)) | Not eligible |
 | Details | Spans have the same ZDR eligibility as the feature that produces them. HIPAA organizations can export metadata. SDK spans go directly from your environment to your exporter. After delivery, the data is held by the service that you chose, outside Anthropic, under that service’s retention and access controls. | HIPAA organizations can export metadata. |
 
 Applicable endpoints:

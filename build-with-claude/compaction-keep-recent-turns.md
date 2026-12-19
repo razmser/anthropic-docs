@@ -51,7 +51,7 @@ In the following example, the history holds two turns, and the cut keeps the sec
 ```json
 {
   "model": "claude-opus-5-5",
-  "max_tokens": 4096,
+  "max_tokens": 16000,
   "messages": [
     {
       "role": "user",
@@ -70,14 +70,22 @@ The next request sends the returned block first, then the kept turn exactly as i
 
 The following program is the loop from [Compact in a loop](compaction-on-demand.md#compact-in-a-loop), changed to keep the last two turns. The highlighted lines show where it differs from the loop.
 
-<CodeGroup exclude="shell">
+<CodeGroup exclude="shell:cURL, shell:CLI">
+  <CodeGroupItem language="cURL">
+    This workflow needs more logic than a single shell command. Use the Anthropic SDK to run it.
+  </CodeGroupItem>
+
+  <CodeGroupItem language="CLI">
+    This workflow needs more logic than a single shell command. Use the Anthropic SDK to run it.
+  </CodeGroupItem>
+
   ```python Python
   from anthropic.types.beta import BetaMessageParam
 
   client = anthropic.Anthropic()
 
   # Set this near your real input budget. It is low here so a short conversation compacts.
-  COMPACT_AT_TOKENS = 2500
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
   KEEP_TURNS = 2
 
@@ -113,7 +121,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
           older, recent = history[:split], history[split:]
           summary = client.beta.messages.create(
               model="claude-opus-5-5",
-              max_tokens=4096,
+              max_tokens=16000,
               system=SYSTEM,
               betas=["compact-2026-09-04"],
               messages=older,
@@ -128,7 +136,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
   const client = new Anthropic();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const compactAtTokens = 2500;
+  const compactAtTokens = 2000;
   const systemPrompt = "You help design a recipe app's data model. Keep answers short.";
   const keepTurns = 2;
 
@@ -164,7 +172,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
       const recent = history.slice(-2 * keepTurns);
       const summary = await client.beta.messages.create({
         model: "claude-opus-5-5",
-        max_tokens: 4096,
+        max_tokens: 16000,
         system: systemPrompt,
         betas: ["compact-2026-09-04"],
         messages: older,
@@ -186,7 +194,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
   AnthropicClient client = new();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const int CompactAtTokens = 2500;
+  const int CompactAtTokens = 2000;
   const string SystemPrompt = "You help design a recipe app's data model. Keep answers short.";
   const int KeepTurns = 2;
 
@@ -230,7 +238,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
           var summary = await client.Beta.Messages.Create(new MessageCreateParams
           {
               Model = Model.ClaudeOpus5_5,
-              MaxTokens = 4096,
+              MaxTokens = 16000,
               System = SystemPrompt,
               Betas = [AnthropicBeta.Compact2026_09_04],
               Messages = older,
@@ -257,7 +265,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
   client := anthropic.NewClient()
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const compactAtTokens = 2500
+  const compactAtTokens = 2000
   system := []anthropic.BetaTextBlockParam{{Text: "You help design a recipe app's data model. Keep answers short."}}
   const keepTurns = 2
 
@@ -296,7 +304,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
   		older, recent := history[:split], history[split:]
   		summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
   			Model:     anthropic.ModelClaudeOpus5_5,
-  			MaxTokens: 4096,
+  			MaxTokens: 16000,
   			System:    system,
   			Betas:     []anthropic.AnthropicBeta{anthropic.AnthropicBetaCompact2026_09_04},
   			Messages:  older,
@@ -323,7 +331,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
   import com.anthropic.models.beta.messages.MessageCreateParams;
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  static final long COMPACT_AT_TOKENS = 2500;
+  static final long COMPACT_AT_TOKENS = 2000;
   static final String SYSTEM = "You help design a recipe app's data model. Keep answers short.";
   static final int KEEP_TURNS = 2;
 
@@ -361,7 +369,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
               var older = history.subList(0, history.size() - 2 * KEEP_TURNS);
               var summaryParams = MessageCreateParams.builder()
                   .model(Model.CLAUDE_OPUS_5_5)
-                  .maxTokens(4096)
+                  .maxTokens(16000)
                   .system(SYSTEM)
                   .addBeta(AnthropicBeta.COMPACT_2026_09_04)
                   .messages(older)
@@ -388,7 +396,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
   $client = new Client();
 
   // Set this near your real input budget. It is low here so a short conversation compacts.
-  const COMPACT_AT_TOKENS = 2500;
+  const COMPACT_AT_TOKENS = 2000;
   const SYSTEM = "You help design a recipe app's data model. Keep answers short.";
   const KEEP_TURNS = 2;
 
@@ -424,7 +432,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
           $recent = array_slice($history, -2 * KEEP_TURNS);
           $summary = $client->beta->messages->create(
               model: Model::CLAUDE_OPUS_5_5,
-              maxTokens: 4096,
+              maxTokens: 16000,
               system: SYSTEM,
               betas: [AnthropicBeta::COMPACT_2026_09_04],
               messages: $older,
@@ -442,7 +450,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
   client = Anthropic::Client.new
 
   # Set this near your real input budget. It is low here so a short conversation compacts.
-  COMPACT_AT_TOKENS = 2500
+  COMPACT_AT_TOKENS = 2000
   SYSTEM = "You help design a recipe app's data model. Keep answers short."
   KEEP_TURNS = 2
 
@@ -476,7 +484,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
       older, recent = history[...-2 * KEEP_TURNS], history.last(2 * KEEP_TURNS)
       summary = client.beta.messages.create(
         model: Anthropic::Model::CLAUDE_OPUS_5_5,
-        max_tokens: 4096,
+        max_tokens: 16000,
         system_: SYSTEM,
         betas: [Anthropic::AnthropicBeta::COMPACT_2026_09_04],
         messages: older,
@@ -509,7 +517,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
       let client = Client::from_env()?;
 
       // Set this near your real input budget. It is low here so a short conversation compacts.
-      const COMPACT_AT_TOKENS: i64 = 2500;
+      const COMPACT_AT_TOKENS: i64 = 2000;
       const SYSTEM: &str = "You help design a recipe app's data model. Keep answers short.";
       const KEEP_TURNS: usize = 2;
 
@@ -545,7 +553,7 @@ The following program is the loop from [Compact in a loop](compaction-on-demand.
               let older = params.messages[..split].to_vec();
               let summary_params = params
                   .clone()
-                  .max_tokens(4096)
+                  .max_tokens(16_000)
                   .messages(older)
                   .compaction(BetaCompactionConfig::summarize());
               let summary = client.beta().messages().create(summary_params).await?;
@@ -569,7 +577,7 @@ The `stop_reason` check and every request after the swap are unchanged from the 
 
 ## Keep thinking valid in the kept turns
 
-If you send thinking blocks back on a model with [preserved thinking](preserved-thinking.md), the thinking in the kept turns stays valid only while the [conditions for kept thinking](compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid) hold, and one of them limits where the cut can fall.
+This section applies if you send thinking blocks back on a model with [preserved thinking](preserved-thinking.md). The thinking in the kept turns stays valid only while the [conditions for kept thinking](compaction-thinking-blocks.md#conditions-for-kept-thinking-to-stay-valid) hold. One of them limits where the cut can fall.
 
 The program’s cut, between a reply and the next `user` message, meets that condition. So does a cut at the end of a request you already made: compact exactly that request’s `messages`, and keep everything your history has gained since.
 
@@ -579,17 +587,35 @@ Keep-tail compaction is in beta on select models.
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Claude Platform on AWS](claude-platform-on-aws.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md) |
-| Beta | [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md) | [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md) |
-| Beta | [Amazon Bedrock](claude-in-amazon-bedrock.md) | [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md) |
+| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Mythos 5](../models/mythos-5/overview.md), Claude Mythos Preview, [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../models/sonnet-5/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+
+#### [Amazon Bedrock](claude-in-amazon-bedrock.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
+
+#### [Claude Platform on AWS](claude-platform-on-aws.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Mythos 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 5.5, Claude Sonnet 5, Claude Sonnet 4.6, Claude Haiku 5.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, Claude Sonnet 5, Claude Haiku 5.5 |
 
 ### Required beta headers
 

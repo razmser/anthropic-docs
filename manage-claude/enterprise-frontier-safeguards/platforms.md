@@ -167,15 +167,30 @@ The main setup steps in this guide are for Claude Platform. On Amazon Bedrock, f
 
 ### API support
 
-#### [Messages API](../../build-with-claude/working-with-messages.md)
+#### Claude API, [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) | [Claude Fable 5.2](../../models/fable-5-2/overview.md), [Claude Fable 5.1](../../models/fable-5-1/overview.md), [Claude Fable 5](../../models/fable-5/overview.md), [Claude Opus 5.5](../../models/opus-5-5/overview.md), [Claude Opus 5](../../models/opus-5/overview.md), [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../../models/sonnet-5/overview.md), [Claude Haiku 5.5](../../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../../models/haiku-4-5/overview.md), [Claude Opus 4.8](../../models/opus-4-8/overview.md), [Claude Opus 4.7](../../models/opus-4-7/overview.md), [Claude Opus 4.6](../../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../../models/sonnet-4-6/overview.md), [Claude Opus 4.5](../../models/opus-4-5/overview.md) |
-| Beta<sup>1</sup> | [Amazon Bedrock (bedrock-runtime)](../../build-with-claude/claude-on-amazon-bedrock-legacy.md) | [Claude Fable 5.2](../../models/fable-5-2/overview.md), [Claude Fable 5.1](../../models/fable-5-1/overview.md), [Claude Fable 5](../../models/fable-5/overview.md) |
-| Beta<sup>2</sup> | [Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md) | [Claude Fable 5.2](../../models/fable-5-2/overview.md), [Claude Fable 5.1](../../models/fable-5-1/overview.md), [Claude Fable 5](../../models/fable-5/overview.md) |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Beta | [Claude Fable 5.2](../../models/fable-5-2/overview.md), [Claude Fable 5.1](../../models/fable-5-1/overview.md), [Claude Fable 5](../../models/fable-5/overview.md), [Claude Opus 5.5](../../models/opus-5-5/overview.md), [Claude Opus 5](../../models/opus-5/overview.md), [Claude Opus 4.8](../../models/opus-4-8/overview.md), [Claude Opus 4.7](../../models/opus-4-7/overview.md), [Claude Opus 4.6](../../models/opus-4-6/overview.md), [Claude Opus 4.5](../../models/opus-4-5/overview.md), [Claude Sonnet 5.5](../../models/sonnet-5-5/overview.md), [Claude Sonnet 5](../../models/sonnet-5/overview.md), [Claude Sonnet 4.6](../../models/sonnet-4-6/overview.md), [Claude Haiku 5.5](../../models/haiku-5-5/overview.md), [Claude Haiku 4.5](../../models/haiku-4-5/overview.md) |
+
+#### [Amazon Bedrock (bedrock-runtime)](../../build-with-claude/claude-on-amazon-bedrock-legacy.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5 |
 
 1. To start, follow the [setup steps for Amazon Bedrock](platforms-amazon-bedrock.md).
-2. To start, follow the [setup steps for this platform](platforms-claude-on-google-cloud.md).
+
+#### [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Beta | [All models](../../models/overview.md) |
+
+#### [Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5 |
+
+1. To start, follow the [setup steps for this platform](platforms-claude-on-google-cloud.md).

@@ -591,11 +591,23 @@ The following example makes a request that might be refused and redeems the cred
 
 Fallback credit is in beta on the Claude API and on some cloud platforms. For the models on each platform, see [Availability](fallback-credit.md#feature-availability).
 
-A Claude Haiku 5.5 refusal carries no fallback credit, so a retry after one pays the full cost of writing the fallback model’s prompt cache.
+A Claude Mythos 5 or Claude Haiku 5.5 refusal carries no fallback credit. A retry after one pays the full cost of writing the fallback model’s prompt cache.
 
 Refusals in [batch processing](batch-processing.md) don’t carry a credit token. Batch requests can’t redeem one either: only direct Messages API requests can. The API accepts a token on a batch request but ignores it.
 
-The retry model must be one of the refused model’s permitted fallback targets. For Claude Fable 5.1, Claude Fable 5, and Claude Opus 5.5, those are Claude Opus 4.8 (`claude-opus-4-8`) and Claude Opus 5 (`claude-opus-5`). For Claude Fable 5.2, they are Claude Fable 5.1 (`claude-fable-5-1`), Claude Opus 5, and Claude Opus 4.8. For Claude Opus 5, it is Claude Opus 4.8. For Claude Sonnet 5.5, it is Claude Sonnet 5 (`claude-sonnet-5`). On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, Claude Fable 5.1 accepts only the credit from a `"cryptanalysis"` refusal.
+### Permitted fallback targets
+
+To redeem the credit, retry on one of the refused model’s permitted fallback targets:
+
+| Refused model | Permitted fallback targets |
+| ----- | ----- |
+| Claude Fable 5.2 | Claude Fable 5.1 (`claude-fable-5-1`)<br />Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Fable 5.1, Claude Fable 5 | Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Opus 5.5 | Claude Opus 5 (`claude-opus-5`)<br />Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Opus 5 | Claude Opus 4.8 (`claude-opus-4-8`) |
+| Claude Sonnet 5.5 | Claude Sonnet 5 (`claude-sonnet-5`) |
+
+On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, a retry on Claude Fable 5.1 can redeem only the credit from a [`"cryptanalysis"` refusal](refusals-and-fallback.md#refusal-response).
 
 <Accordion title="Looking up permitted fallback targets programmatically">
   On the Claude API, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed), the [Models API](../api/beta/models/list.md) lists each model’s permitted targets in the `allowed_fallback_models` field. To get this field, send the `server-side-fallback-2026-07-01` beta header on the Models API request. With only a `fallback-credit-*` header, the response leaves the field out.
@@ -642,7 +654,7 @@ The following sections cover edge cases and the complete redemption rules. Most 
 
   The continuation shape (`fallback_has_prefill_claim: true`) is the one exception to the `messages` match: it adds exactly one assistant message at the end of `messages`.
 
-  Do not strip `thinking` or `redacted_thinking` blocks from earlier turns on the retry, even though a plain retry without a token usually strips them. The body must match the refused request, and the server handles those blocks itself.
+  Do not strip `thinking` or `redacted_thinking` blocks from earlier turns on the retry. The body must match the refused request, and the server handles those blocks itself.
 </Accordion>
 
 <Accordion title="Beta headers must match too">
@@ -655,7 +667,7 @@ The following sections cover edge cases and the complete redemption rules. Most 
   * **`fast-mode-2026-02-01`:** on the Claude API, a retry can add or drop this header. On Claude Models on Google Cloud (Google managed), a retry must leave it out.
 
   <Note>
-    On models that include the 1M token context window by default, such as Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Opus 4.8, Claude Sonnet 5.5, and Claude Sonnet 5, the `context-1m-2025-08-07` beta header has no effect. To keep the two requests identical, omit that header on both rather than sending it on one and not the other.
+    On models whose standard [context window](context-windows.md#context-window-sizes-by-model) is 1M tokens, the `context-1m-2025-08-07` beta header has no effect. To keep the two requests identical, omit that header on both rather than sending it on one and not the other.
   </Note>
 </Accordion>
 
@@ -717,26 +729,50 @@ Fallback credit is in beta on select models.
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+* **[Messages API](working-with-messages.md)**: Needed only when you write the retry yourself: send the `fallback-credit-2026-07-01` beta header and put the refusal’s `fallback_credit_token` on the retry.
+* **[Managed Agents](../managed-agents/overview.md)**: Not available.
 
-* Availability: Available
-* Usage: Needed only when you write the retry yourself: send the `fallback-credit-2026-07-01` beta header and put the refusal’s `fallback_credit_token` on the retry.
+#### Claude API, [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md)
 
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md) |
-| Beta | [Claude Platform on AWS](claude-platform-on-aws.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md) |
-| Beta | [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md) | [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md) |
-| Beta<sup>1</sup> | [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md) |
-| Beta<sup>1</sup> | [Amazon Bedrock](claude-in-amazon-bedrock.md) | [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md) |
-| Beta<sup>1</sup> | [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md) |
-| Beta | [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md) |
+| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md) |
+
+#### [Amazon Bedrock](claude-in-amazon-bedrock.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta<sup>1</sup> | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5 |
 
 1. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
 
-#### [Managed Agents](../managed-agents/overview.md)
+#### [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md)
 
-* Availability: Not available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta<sup>1</sup> | Claude Fable 5.2 |
+
+1. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
+
+#### [Claude Platform on AWS](claude-platform-on-aws.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5 |
+
+#### [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5 |
+
+1. On Claude Models on Google Cloud (Google managed) and Amazon Bedrock, the token is bound to your caller identity (there are no workspaces).
+
+#### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5 |
 
 ### Required beta headers
 
@@ -746,5 +782,5 @@ Beta headers allow you to access experimental features and new model capabilitie
 
 | Header | Cloud platforms |
 | ----- | ----- |
-| `fallback-credit-2026-07-01` or `server-side-fallback-2026-07-01` or `fallback-credit-2026-06-01` | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Microsoft Foundry](claude-in-microsoft-foundry.md) |
-| `fallback-credit-2026-07-01` or `fallback-credit-2026-06-01` | [Amazon Bedrock](claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md) |
+| `fallback-credit-2026-07-01` or `server-side-fallback-2026-07-01` or `fallback-credit-2026-06-01` | Claude API, Claude Platform on AWS, Claude Models on Google Cloud (Anthropic managed), [Microsoft Foundry](claude-in-microsoft-foundry.md) |
+| `fallback-credit-2026-07-01` or `fallback-credit-2026-06-01` | Amazon Bedrock, Amazon Bedrock (bedrock-runtime), Claude Models on Google Cloud (Google managed) |

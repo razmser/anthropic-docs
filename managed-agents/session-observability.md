@@ -157,13 +157,13 @@ Session viewer is in beta on every model.
 
 ### API support
 
-#### [Managed Agents](overview.md)
+* **[Managed Agents](overview.md)**: Always on.
 
-* Availability: Always on
+#### Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](overview.md) | Beta | [All models](../models/overview.md) |
 
 ### Required beta headers
 

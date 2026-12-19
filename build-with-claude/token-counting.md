@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements). Count tokens before sending requests.
+    note: Restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements). Count tokens before sending requests.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1635,20 +1635,21 @@ Token counting is available on select models and eligible for zero data retentio
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+* **[Managed Agents](../managed-agents/overview.md)**: Not available.
 
-* Availability: Available
+#### Claude API, [Amazon Bedrock](claude-in-amazon-bedrock.md), [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](claude-in-microsoft-foundry.md)
 
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Available | Claude API, [Amazon Bedrock](claude-in-amazon-bedrock.md), [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](claude-in-microsoft-foundry.md) | [All models](../models/overview.md) |
-| Available<sup>1</sup> | [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md) | [Claude Haiku 4.5](../models/haiku-4-5/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Opus 4.5](../models/opus-4-5/overview.md) |
+| [Messages API](working-with-messages.md) | Available | [All models](../models/overview.md) |
+
+#### [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available<sup>1</sup> | [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Opus 4.5](../models/opus-4-5/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Haiku 4.5](../models/haiku-4-5/overview.md) |
 
 1. Through Amazon Bedrock’s `CountTokens` API.
-
-#### [Managed Agents](../managed-agents/overview.md)
-
-* Availability: Not available
 
 ### Data handling
 
@@ -1656,7 +1657,7 @@ Token counting is available on select models and eligible for zero data retentio
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements)) | Eligible |
 | Details | Count tokens before sending requests. | — |
 
 Applicable endpoints:

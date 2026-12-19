@@ -1230,23 +1230,21 @@ The Files API is available on every model.
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+* **[Messages API](working-with-messages.md)**: Refer to an uploaded file by its `file_id` in a `document`, `image` or `container_upload` block.
+* **[Managed Agents](../managed-agents/overview.md)**: Mount uploaded files in the session’s sandbox as session resources (read-only, under `/mnt/session/uploads`), or refer to a `file_id` in an `image` or `document` block of a `user.message` event. Files the agent writes to `/mnt/session/outputs/` can be downloaded with the Files API.
 
-* Availability: Available
-* Usage: Refer to an uploaded file by its `file_id` in a `document`, `image` or `container_upload` block.
+#### Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available | [All models](../models/overview.md) |
+| [Managed Agents](../managed-agents/overview.md) | Available | All models |
 
-#### [Managed Agents](../managed-agents/overview.md)
+#### [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md)
 
-* Availability: Available
-* Usage: Mount uploaded files in the session’s sandbox as session resources (read-only, under `/mnt/session/uploads`), or refer to a `file_id` in an `image` or `document` block of a `user.message` event. Files the agent writes to `/mnt/session/outputs/` can be downloaded with the Files API.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available | All models |
 
 ### Data handling
 

@@ -175,13 +175,11 @@ Linked billing is in beta on every model.
 
 ### API support
 
-#### [Messages API](../../build-with-claude/working-with-messages.md)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta<sup>1</sup> | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Beta<sup>1</sup> | [All models](../../models/overview.md) |
 
 1. Only requests that send `billing_policy` need the beta header.
 

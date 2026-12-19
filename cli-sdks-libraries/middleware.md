@@ -447,19 +447,17 @@ SDK middleware is available or in beta, depending on the API.
 
 ### API support
 
-#### [Messages API](../build-with-claude/working-with-messages.md)
+* **[Managed Agents](../managed-agents/overview.md)**: Runs on your SDK client’s calls to the Managed Agents API. It does not see the model calls the agent makes inside its loop.
 
-* Availability: Available
+#### Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../build-with-claude/working-with-messages.md) | Available | [All models](../models/overview.md) |
+| [Managed Agents](../managed-agents/overview.md) | Beta | All models |
 
-#### [Managed Agents](../managed-agents/overview.md)
+#### [Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](../build-with-claude/claude-on-amazon-bedrock-legacy.md), [Claude Models on Google Cloud (Google managed)](../build-with-claude/claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](../build-with-claude/claude-in-microsoft-foundry.md)
 
-* Availability: Available
-* Usage: Runs on your SDK client’s calls to the Managed Agents API. It does not see the model calls the agent makes inside its loop.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../build-with-claude/working-with-messages.md) | Available | All models |

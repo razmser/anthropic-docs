@@ -626,16 +626,18 @@ Examples are included in the prompt alongside your tool schema, showing Claude c
 
 ### Forcing tool use
 
-In some cases, you might want Claude to use a specific tool to answer the user’s question, even if Claude would otherwise answer directly without calling a tool. You can do this by specifying the tool in the `tool_choice` field of the request.
+Forced tool use makes Claude call a tool even when it could answer directly. To force a call, set the `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) type to `tool` (a tool that you name) or `any` (a tool that Claude picks).
 
-Not every model and setting supports forced tool use. Where it isn’t supported, `tool_choice: {"type": "any"}` and `tool_choice: {"type": "tool", "name": "..."}` fail, whereas `tool_choice: {"type": "auto"}` (the default) and `tool_choice: {"type": "none"}` still work:
+Use an [alternative to forced tool use](define-tools.md#alternatives-to-forced-tool-use) on the following models, which [return a 400 error](../../api/errors.md#forced-tool-use-not-supported) for both types regardless of thinking settings:
 
-| Model or setting | Restriction | What to use instead |
-| ----- | ----- | ----- |
-| Manual [extended thinking](../../build-with-claude/extended-thinking.md) (`thinking: {type: "enabled"}`) | `any` and `tool` are not supported and result in an error | `auto` or `none`. [Adaptive thinking](../../build-with-claude/thinking.md) itself doesn’t block forced tool use (models with thinking on by default, such as Claude Opus 5 and Claude Haiku 5.5, accept it, but a forced call skips thinking: the response starts with the tool call and has no `thinking` block); the models in the next row reject forced tool use regardless of thinking settings |
-| Claude Fable 5.2, [Claude Mythos 5.2](../../models/mythos-5-2/overview.md), Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and [Claude Mythos 5.1](../../models/mythos-5-1/overview.md) | `any` and `tool` return a 400 error. See [Forced tool use not supported](../../api/errors.md#forced-tool-use-not-supported) | `auto` with [strict tool use](strict-tool-use.md) to guarantee schema-valid tool inputs, or [structured outputs](../../build-with-claude/structured-outputs.md) when you need a response in a fixed JSON shape. Prompting still influences which tool `auto` picks. `none` is also supported |
+* Claude Fable 5.2 and Claude Fable 5.1
+* [Claude Mythos 5.2](../../models/mythos-5-2/overview.md) and [Claude Mythos 5.1](../../models/mythos-5-1/overview.md)
+* Claude Opus 5.5
+* Claude Sonnet 5.5
 
-On models that support it, the highlighted lines are the only difference from a standard tool use request:
+Other models accept forced tool use. It works with [adaptive thinking](../../build-with-claude/thinking.md) but returns an error with manual [extended thinking](../../build-with-claude/extended-thinking.md) (`thinking: {type: "enabled"}`).
+
+The following request forces a call to `get_weather` on Claude Opus 5:
 
 <CodeGroup>
   ```bash cURL
@@ -939,16 +941,18 @@ On models that support it, the highlighted lines are the only difference from a 
   ```
 </CodeGroup>
 
-When working with the `tool_choice` parameter, there are four possible options:
+A forced response starts with the `tool_use` block. Claude writes no explanation first, even if you ask for one. Anthropic’s testing suggests that this doesn’t reduce performance. Claude also skips thinking, so the response has no `thinking` block.
 
-* `auto` allows Claude to determine whether to call any provided tools. This is the default value when `tools` are provided.
-* `any` tells Claude that it must use one of the provided tools, but doesn’t force a particular tool.
-* `tool` forces Claude to always use a particular tool.
-* `none` prevents Claude from using any tools. This is the default value when no `tools` are provided.
+To guarantee both a tool call and inputs that match your schema, combine `any` with [strict tool use](strict-tool-use.md) (`strict: true` on your tool definitions).
 
-<Note>
-  When using [prompt caching](../../build-with-claude/prompt-caching.md#what-invalidates-the-cache), changes to the `tool_choice` parameter will invalidate cached message blocks. Tool definitions and system prompts remain cached, but message content must be reprocessed.
-</Note>
+#### Tool choice options
+
+The `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) parameter has four options:
+
+* **`auto`:** Claude determines whether to call a tool. This is the default when you provide tools.
+* **`any`:** Claude must call one of the tools, and it picks which.
+* **`tool`:** Claude must call the tool that you name.
+* **`none`:** Claude can’t call tools. This is the default when you provide no tools.
 
 This diagram shows how the `auto`, `any`, and `tool` options work:
 
@@ -979,17 +983,15 @@ This diagram shows how the `auto`, `any`, and `tool` options work:
         * respond without calling a tool
 </Frame>
 
-When `tool_choice` is `any` or `tool`, the API makes Claude’s response start with a tool call. As a result, Claude doesn’t emit a natural-language response or explanation before `tool_use` content blocks, even if you ask it to.
+With [prompt caching](../../build-with-claude/prompt-caching.md#what-invalidates-the-cache), changing `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) between requests invalidates the cached messages. Tool definitions and the system prompt stay cached.
 
-Testing has shown that this should not reduce performance. If you would like the model to provide natural language context or explanations while still requesting that the model use a specific tool, you can use `{"type": "auto"}` for `tool_choice` (the default) and add explicit instructions in a `user` message. For example: `What's the weather like in London? Use the get_weather tool in your response.`
+### Alternatives to forced tool use
 
-Forcing a tool also skips thinking on every model that accepts forced tool use: the response starts with the `tool_use` block and has no `thinking` block. To let the model think before it calls the tool, use `auto` with a prompt instruction in the same way.
+Leave `tool_choice` (java, php: `toolChoice`; csharp, go: `ToolChoice`) set to `auto`, which works on every model and lets Claude think or explain before it calls a tool. Then, use the approach that fits your goal:
 
-<Tip>
-  **Guaranteed tool calls with strict tools**
-
-  On models that support forced tool use, combine `tool_choice: {"type": "any"}` with [strict tool use](strict-tool-use.md) to guarantee both that one of your tools is called and that the tool inputs strictly follow your schema. Set `strict: true` on your tool definitions to enable schema validation.
-</Tip>
+* **A call to a specific tool:** Ask for the tool in a `user` message, such as `What's the weather like in London? Use the get_weather tool in your response.` Claude might still answer without calling it, so check the response for a `tool_use` block.
+* **Tool inputs that match your schema:** Use [strict tool use](strict-tool-use.md).
+* **A response in a fixed JSON shape:** Use [structured outputs](../../build-with-claude/structured-outputs.md).
 
 ### Model responses with tools
 
@@ -1041,20 +1043,18 @@ Custom tools are available on every model.
 
 ### API support
 
-#### [Messages API](../../build-with-claude/working-with-messages.md)
+* **[Messages API](../../build-with-claude/working-with-messages.md)**: Define them in the request’s `tools`. Claude’s response contains `tool_use` blocks, and you send the results as `tool_result` blocks in the next request.
+* **[Managed Agents](../../managed-agents/overview.md)**: Declare them on the agent with `type` `"custom"`. Calls arrive as `agent.custom_tool_use` events, and you reply to an allowed call with a `user.custom_tool_result` event.
 
-* Availability: Available
-* Usage: Define them in the request’s `tools`. Claude’s response contains `tool_use` blocks, and you send the results as `tool_result` blocks in the next request.
+#### Claude API, [Amazon Bedrock](../../build-with-claude/claude-in-amazon-bedrock.md), [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Available | [All models](../../models/overview.md) |
+| [Managed Agents](../../managed-agents/overview.md) | Available | All models |
 
-#### [Managed Agents](../../managed-agents/overview.md)
+#### [Amazon Bedrock (bedrock-runtime)](../../build-with-claude/claude-on-amazon-bedrock-legacy.md), [Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](../../build-with-claude/claude-in-microsoft-foundry.md)
 
-* Availability: Available
-* Usage: Declare them on the agent with `type` `"custom"`. Calls arrive as `agent.custom_tool_use` events, and you reply to an allowed call with a `user.custom_tool_result` event.
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Amazon Bedrock](../../build-with-claude/claude-in-amazon-bedrock.md), [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Available | All models |

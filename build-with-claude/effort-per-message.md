@@ -353,26 +353,35 @@ The following example keeps the top-level value at `high` and drops to `low` for
   ```
 </CodeGroup>
 
-The message’s position decides when the new level starts:
+With the Amazon Bedrock InvokeModel API, send the beta in the `anthropic_beta` array of the request body instead of the header. [Availability](effort-per-message.md#feature-availability) lists that API’s supported models under Amazon Bedrock (`bedrock-runtime`).
 
-* Directly after a `user` turn with new input: Claude’s reply to that turn uses the new level.
-* In any other position, such as between an `assistant` turn and the next `user` turn as in the preceding example: the new level starts at the next `user` turn with new input.
+### Where to put the message
 
-A `user` turn that holds only `tool_result` blocks doesn’t count as new input.
+Put the `system` message after everything you’ve already sent, and keep it in place on later requests. On models with [preserved thinking](preserved-thinking.md), inserting it earlier, moving it, or removing it invalidates the thinking blocks after it. For how the API handles those blocks, see [Set `prefix_mismatch_behavior`](preserved-thinking/prefix-checks.md#mismatch-behavior).
 
-The new level stays in effect until a later message changes it.
+If the message sits next to a `system` message that has content, both must follow the [placement rules for mid-conversation system messages](mid-conversation-system-messages.md#limitations).
 
-Put the message after everything you’ve already sent, and keep it in place on later requests. Don’t insert it before turns you’ve already sent, and don’t move or remove it later. On models with [preserved thinking](preserved-thinking.md), any of those changes invalidates the thinking blocks in the `assistant` turns after the message. For what happens next, see [Set `prefix_mismatch_behavior`](preserved-thinking/prefix-checks.md#mismatch-behavior).
+### When the new level starts
 
-If it sits next to a `system` message that has content, both messages must follow the [placement rules for mid-conversation system messages](mid-conversation-system-messages.md#limitations).
+The new level starts at a `user` turn with new input and stays in effect until a later message changes it. A turn that holds only `tool_result` blocks doesn’t count as new input.
 
-With the Amazon Bedrock InvokeModel API, send the beta in the `anthropic_beta` array of the request body instead of the header. For the models that support per-message effort there, see [Mid-conversation system messages on Bedrock](claude-on-amazon-bedrock-legacy.md#mid-conversation-system-messages-on-bedrock).
+The `system` message’s position determines the starting turn:
+
+* **Directly after a `user` turn with new input:** Claude’s reply to that turn uses the new level.
+* **Anywhere else, such as after an `assistant` turn:** The level starts at the next `user` turn with new input.
 
 ## Errors
 
-* Without the beta header, a per-message `output_config` returns a 400 error: `messages.N.output_config: Extra inputs are not permitted`, where `N` is the index of the `system` message in `messages`.
-* With the beta header, models without per-message effort, such as Claude Fable 5, return a 400 error: `output_config.effort requires a model that supports per-turn effort; this model does not`. On Amazon Bedrock, those models and Claude Opus 5 return `Extra inputs are not permitted` instead.
-* On Claude Sonnet 5.5 with `thinking: {"type": "between_tools"}`, and on Claude Haiku 5.5 with `thinking: {"type": "disabled"}`, you can’t change the effort level mid-conversation. There, a per-message `output_config.effort` with a new level returns a 400 error. To vary effort for each turn, use adaptive thinking.
+A per-message effort change can return a 400 error for the following reasons:
+
+* **The beta header is missing.** The error is `messages.N.output_config: Extra inputs are not permitted`, where `N` is the index of the `system` message in `messages`.
+
+* **The model doesn’t [support per-message effort](effort-per-message.md#feature-availability).** Models without it, such as Claude Fable 5, return `output_config.effort requires a model that supports per-turn effort; this model does not`. On Amazon Bedrock, those models and Claude Opus 5 return `Extra inputs are not permitted` instead.
+
+* **[Thinking is off](thinking.md#turning-thinking-off).** The error says that [effort cannot change when thinking is disabled](thinking-troubleshooting.md#error-effort-cannot-change). To vary effort, omit the `thinking` (csharp, go: `Thinking`) field or send `thinking: {"type": "adaptive"}`. The error applies to the following models:
+
+  * Claude Opus 5 and Claude Haiku 5.5, with `thinking: {"type": "disabled"}`
+  * Claude Sonnet 5.5, with `thinking: {"type": "between_tools"}`
 
 ## Per-message or top-level effort
 
@@ -384,26 +393,39 @@ Per-message effort is in beta on select models.
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+* **[Managed Agents](../managed-agents/overview.md)**: Not available. Instead, set effort for a session by overriding the agent’s model settings.
 
-* Availability: Available
+#### Claude API, [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md)
 
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Amazon Bedrock](claude-in-amazon-bedrock.md), [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) | [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md) |
-| Beta | [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md) | [Claude Opus 5.5](../models/opus-5-5/overview.md) |
-| Beta<sup>1</sup> | [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md) |
-| Beta | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
-| Beta | [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md) | [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
-| Beta | Claude API, [Amazon Bedrock](claude-in-amazon-bedrock.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) | [Claude Mythos 5.1](../models/mythos-5-1/overview.md) |
-| Beta | Claude API, [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) | [Claude Mythos 5.2](../models/mythos-5-2/overview.md) |
+| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Opus 5](../models/opus-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+
+#### [Amazon Bedrock](claude-in-amazon-bedrock.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5 |
+
+#### [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta<sup>1</sup> | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5 |
 
 1. Send the beta value in the `anthropic_beta` array of the request body.
 
-#### [Managed Agents](../managed-agents/overview.md)
+#### [Claude Platform on AWS](claude-platform-on-aws.md)
 
-* Availability: Not available
-* Usage: Instead, set effort for a session by overriding the agent’s model settings.
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 ### Required beta headers
 

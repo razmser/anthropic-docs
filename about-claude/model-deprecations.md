@@ -110,7 +110,7 @@ This retirement includes `claude-opus-4-5`, the same model’s ID without a date
 
 To migrate, see [Migrating from Claude Opus 4.5 or earlier](../models/opus-5-5/migration-guide.md#migrating-from-claude-opus-45) in the Claude Opus 5.5 migration guide.
 
-If you use a platform other than the Claude API, see [Overview](model-deprecations.md#overview) for which dates apply. For what to change, see [Migrating to replacements](model-deprecations.md#migrating-to-replacements).
+If you use a platform other than the Claude API, see [which retirement dates apply](model-deprecations.md#overview).
 
 ### 2026-09-30: Claude Sonnet 4.5 model
 
@@ -128,7 +128,7 @@ This retirement includes `claude-sonnet-4-5`, the same model’s ID without a da
 
 To migrate, see [Migrating from Claude Sonnet 4.5 or earlier](../models/sonnet-5-5/migration-guide.md#migrating-from-sonnet-45) in the Claude Sonnet 5.5 migration guide.
 
-If you use a platform other than the Claude API, see [Overview](model-deprecations.md#overview) for which dates apply.
+If you use a platform other than the Claude API, see [which retirement dates apply](model-deprecations.md#overview).
 
 ### 2026-06-05: Claude Opus 4.1 model
 

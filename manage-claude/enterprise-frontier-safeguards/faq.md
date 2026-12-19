@@ -36,11 +36,15 @@ To set up [Enterprise Frontier Safeguards](overview.md) (EFS), follow the [EFS s
   </Accordion>
 
   <Accordion title="Do I have to turn on EFS for my whole organization?">
-    No. On Claude Platform, you [turn on EFS](setup-console.md#turn-on-efs-for-a-workspace) one workspace at a time. Your other workspaces, including any on **Legacy ZDR**, don’t change. Access Transparency is an exception. It can turn on for your whole organization, and you can’t turn it off. See [Check Access Transparency](human-review-and-access-transparency.md#check-access-transparency).
+    No. On Claude Platform, you [turn on EFS](setup-console.md#turn-on-efs-for-a-workspace) one workspace at a time. Your other workspaces, including any on **Legacy ZDR**, don’t change.
 
     With Legacy ZDR on Claude Models on Google Cloud (Anthropic managed) or Claude Platform on AWS, create a new workspace. Select **Enterprise Frontier Safeguards** as you create it.
+  </Accordion>
 
-    A request from a workspace on **Legacy ZDR** to a model that [requires 30-day data retention](../api-and-data-retention.md#model-specific-data-retention-requirements) fails with a 400 error unless Anthropic has authorized your organization to use it under Legacy ZDR. Send those requests from a workspace that uses EFS or Anthropic-managed storage instead.
+  <Accordion title="Can a workspace on Legacy ZDR use a model that requires data retention?">
+    Only if Anthropic has authorized your organization to use that model under Legacy ZDR. See [Model-specific data retention requirements](../api-and-data-retention.md#model-specific-data-retention-requirements).
+
+    Without that authorization, requests to the model fail. Send them from a workspace that uses EFS instead. You can also use a workspace on [Anthropic-managed storage](faq.md#glossary), where Anthropic stores encrypted copies of your prompts and responses.
   </Accordion>
 
   <Accordion title="What data does EFS cover?">

@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: qualified
-    note: Excludes [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements). Your prompts and Claude's outputs are not stored. A fingerprint of cryptographic hashes and token-count estimates is retained briefly to allow comparison against the next request.
+    note: Restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements). Your prompts and Claude's outputs are not stored. A fingerprint of cryptographic hashes and token-count estimates is retained briefly to allow comparison against the next request.
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -1206,17 +1206,13 @@ Cache diagnostics are available on every model.
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+* **[Managed Agents](../managed-agents/overview.md)**: Not available.
 
-* Availability: Available
+#### Claude API, [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) |
-
-#### [Managed Agents](../managed-agents/overview.md)
-
-* Availability: Not available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available | [All models](../models/overview.md) |
 
 ### Data handling
 
@@ -1224,7 +1220,7 @@ Cache diagnostics are available on every model.
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (qualified; excludes [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements)) | Not eligible |
+| Status | Eligible (qualified; restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements)) | Not eligible |
 | Details | Your prompts and Claude’s outputs are not stored. A fingerprint of cryptographic hashes and token-count estimates is retained briefly to allow comparison against the next request. [Learn more](cache-diagnostics.md#data-retention) | — |
 
 Applicable endpoints:

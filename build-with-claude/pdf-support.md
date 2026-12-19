@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements).
+    note: Restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements).
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -2144,30 +2144,40 @@ PDF support is available on every model and eligible for zero data retention and
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+* **[Messages API](working-with-messages.md)**: Always on.
+* **[Managed Agents](../managed-agents/overview.md)**: Always on.
 
-* Availability: Always on
+#### Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) |
-| Available<sup>1</sup> | [Microsoft Foundry](claude-in-microsoft-foundry.md) |
-| Available<sup>2</sup> | [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md) |
-| Available<sup>2</sup> | [Amazon Bedrock](claude-in-amazon-bedrock.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available | [All models](../models/overview.md) |
+| [Managed Agents](../managed-agents/overview.md) | Available | All models |
 
-1. `file_id` sources need a Hosted on Anthropic deployment.
-2. Base64 sources only.
+#### [Amazon Bedrock](claude-in-amazon-bedrock.md)
 
-#### [Managed Agents](../managed-agents/overview.md)
-
-* Availability: Always on
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) |
-| Available<sup>1</sup> | [Amazon Bedrock](claude-in-amazon-bedrock.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available<sup>1</sup> | All models |
+| [Managed Agents](../managed-agents/overview.md) | Available<sup>1</sup> | All models |
 
 1. Base64 sources only.
+
+#### [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available<sup>1</sup> | All models |
+
+1. Base64 sources only.
+
+#### [Microsoft Foundry](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available<sup>1</sup> | All models |
+
+1. `file_id` sources need a Hosted on Anthropic deployment.
 
 ### Data handling
 
@@ -2175,7 +2185,7 @@ PDF support is available on every model and eligible for zero data retention and
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements)) | Eligible |
 | Details | — | HIPAA eligibility applies to PDFs sent inline through the Messages API, not through the Files API. |
 
 Applicable endpoints:

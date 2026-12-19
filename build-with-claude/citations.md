@@ -6,7 +6,7 @@ featureMetadata:
   status: stable
   zdr:
     eligibility: eligible
-    note: Excludes [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements).
+    note: Restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements).
   supportedModels:
     - claude-fable-5-2
     - claude-mythos-5-2
@@ -2517,17 +2517,13 @@ Citations are available on every model and eligible for zero data retention and 
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+* **[Managed Agents](../managed-agents/overview.md)**: Not available.
 
-* Availability: Available
+#### Claude API, [Amazon Bedrock](claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md), [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](claude-in-microsoft-foundry.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
-
-#### [Managed Agents](../managed-agents/overview.md)
-
-* Availability: Not available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available | [All models](../models/overview.md) |
 
 ### Data handling
 
@@ -2535,7 +2531,7 @@ Citations are available on every model and eligible for zero data retention and 
 
 | Item | Zero data retention | HIPAA |
 | ----- | ----- | ----- |
-| Status | Eligible (excludes [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements)) | Eligible |
+| Status | Eligible (restrictions apply to [Covered Models](../manage-claude/api-and-data-retention.md#model-specific-data-retention-requirements)) | Eligible |
 
 Applicable endpoints:
 

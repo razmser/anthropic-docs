@@ -289,13 +289,11 @@ Workload authorization grants are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](overview.md)
+#### Claude API
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](overview.md) | Beta | [All models](../models/overview.md) |
 
 ### Required beta headers
 

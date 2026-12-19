@@ -912,14 +912,13 @@ Session threads are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](overview.md)
+* **[Managed Agents](overview.md)**: Always on.
 
-* Availability: Always on
+#### Claude API, [Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md), [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
-| Beta | [Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](overview.md) | Beta | [All models](../models/overview.md) |
 
 ### Required beta headers
 

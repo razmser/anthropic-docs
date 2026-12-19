@@ -1283,7 +1283,9 @@ When the `tool_choice` type is `auto` (the default), setting `disable_parallel_t
 
 ### Exactly one tool call
 
-When the `tool_choice` type is `any` or `tool`, setting `disable_parallel_tool_use: true` means Claude calls exactly one tool. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, and Claude Sonnet 5.5 don’t support these `tool_choice` types (see [Forcing tool use](define-tools.md#forcing-tool-use)). The following example uses `any`. The same field works with `tool`:
+When the `tool_choice` type is `any` or `tool`, setting `disable_parallel_tool_use` (java, php: `disableParallelToolUse`; csharp, go: `DisableParallelToolUse`) to `true` means Claude calls exactly one tool. [Models without forced tool use](define-tools.md#forcing-tool-use) return a 400 error for these types. On those models, allow [at most one tool call](parallel-tool-use.md#at-most-one-tool-call) instead.
+
+The following example uses `any` on Claude Opus 5, which supports forced tool use:
 
 <CodeGroup>
   ```bash cURL
@@ -1797,19 +1799,18 @@ Parallel tool use is available or in beta, depending on the API.
 
 ### API support
 
-#### [Messages API](../../build-with-claude/working-with-messages.md)
+* **[Messages API](../../build-with-claude/working-with-messages.md)**: On by default. To turn it off, set `disable_parallel_tool_use: true` inside `tool_choice`.
+* **[Managed Agents](../../managed-agents/overview.md)**: Always on.
 
-* Availability: On by default
-* Usage: To turn it off, set `disable_parallel_tool_use: true` inside `tool_choice`.
+#### Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Available | [All models](../../models/overview.md) |
+| [Managed Agents](../../managed-agents/overview.md) | Beta | All models |
 
-#### [Managed Agents](../../managed-agents/overview.md)
+#### [Amazon Bedrock](../../build-with-claude/claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](../../build-with-claude/claude-on-amazon-bedrock-legacy.md), [Claude Models on Google Cloud (Google managed)](../../build-with-claude/claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](../../build-with-claude/claude-in-microsoft-foundry.md)
 
-* Availability: Always on
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../../build-with-claude/claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](../../build-with-claude/claude-models-on-google-cloud/anthropic-managed.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](../../build-with-claude/working-with-messages.md) | Available | All models |

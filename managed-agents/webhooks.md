@@ -500,13 +500,11 @@ Webhooks are in beta on every model.
 
 ### API support
 
-#### [Managed Agents](overview.md)
+#### Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md)
 
-* Availability: Available
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](overview.md) | Beta | [All models](../models/overview.md) |
 
 ### Required beta headers
 

@@ -90,7 +90,7 @@ Accepting the Enterprise Frontier Safeguards (EFS) and Enterprise Data Controls 
     | `delete:compliance_user_data` | Delete user chats, files, projects, and code artifacts. |
     | `read:compliance_org_data` | Read organization metadata (names, types, roles, and groups) and the effective settings in force for organizations under the parent organization. Also read an organization’s [Security posture](compliance-security-posture/results-reference.md): the current results of most of its security controls, with the attestations that the response shows. User listings and group membership require `read:compliance_user_data`. |
 
-    Through the Admin API, `read:compliance_org_data` also reads your organization’s plugins and plugin marketplaces, including members’ personal plugins and their files. It also reads your organization’s connectors and members’ connector requests (in beta). These reads identify members: they carry user IDs, and some carry names and email addresses. See [Read plugins and plugin marketplaces](compliance-org-data.md#read-plugins-and-plugin-marketplaces) and [Read connectors and connector requests](compliance-org-data.md#read-connectors-and-connector-requests).
+    Through the Admin API, `read:compliance_org_data` also reads your organization’s plugins and plugin marketplaces, including members’ personal plugins and their files (see [Access to members’ plugin files](plugins-api.md#access-to-members-plugin-files)). It also reads your organization’s connectors and members’ connector requests (in beta). These reads identify members: they carry user IDs, and some carry names and email addresses. See [Read plugins and plugin marketplaces](compliance-org-data.md#read-plugins-and-plugin-marketplaces) and [Read connectors and connector requests](compliance-org-data.md#read-connectors-and-connector-requests).
 
     Choose the smallest scope set that your integration needs:
 
@@ -208,6 +208,7 @@ To turn off the Compliance API, use the same **Compliance API** toggle as in [Se
 | [Activity Feed](compliance-activity-feed.md) events | New activity isn’t recorded. Earlier events aren’t deleted. | Recording resumes from that point. |
 | [Access Transparency](access-transparency.md) events, if your organization is enrolled | Events are recorded, but you can’t read them. | The Activity Feed returns them. |
 | [Local session](compliance-sessions.md#retrieve-local-sessions) transcripts, for Claude Enterprise organizations | Transcript content isn’t captured. | Capture resumes from that point. |
+| Plugins, connectors, and connector requests | Keys can’t use `read:compliance_org_data` to read them through the Admin API. | Keys can read them again. |
 
 A Claude Console organization with [Enterprise Frontier Safeguards](enterprise-frontier-safeguards/overview.md) can’t turn off the Compliance API itself, because Safety Cases and Access Transparency need it. Turning it off for a parent organization leaves it on for [linked Claude Console organizations with Enterprise Frontier Safeguards](compliance-api-access.md#linked-organizations-with-efs).
 

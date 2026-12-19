@@ -37,7 +37,7 @@ If a condition doesn’t hold, the API still accepts the compaction block on lat
 
 ## Compact again without breaking older thinking
 
-You can [compact again](compaction-on-demand.md#compact-again) and keep turns: the new block covers the old summary and every message that follows it in the compaction request, and any turns you leave out of that request are kept turns of the new block.
+You can [compact again](compaction-on-demand.md#compact-again) and keep turns. The new block covers the old summary and every message that follows it in the compaction request. Any turns you leave out of that request are kept turns of the new block.
 
 For a turn’s thinking to stay valid through two compactions, both must have run on a model with preserved thinking.
 
@@ -149,7 +149,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   # 2. Summarize the first turn. The second turn stays out of the request.
   summary = client.beta.messages.create(
       model=MODEL,
-      max_tokens=4096,
+      max_tokens=16000,
       system=SYSTEM,
       betas=BETAS,
       thinking=THINKING,
@@ -229,7 +229,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   // 2. Summarize the first turn. The second turn stays out of the request.
   const summary = await client.beta.messages.create({
     model,
-    max_tokens: 4096,
+    max_tokens: 16000,
     system: systemPrompt,
     betas,
     thinking,
@@ -321,7 +321,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   var summary = await client.Beta.Messages.Create(new MessageCreateParams
   {
       Model = ModelId,
-      MaxTokens = 4096,
+      MaxTokens = 16000,
       System = SystemPrompt,
       Betas = [.. betas],
       Thinking = thinking,
@@ -419,7 +419,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   // 2. Summarize the first turn. The second turn stays out of the request.
   summary, err := client.Beta.Messages.New(ctx, anthropic.BetaMessageNewParams{
   	Model:     model,
-  	MaxTokens: 4096,
+  	MaxTokens: 16000,
   	System:    system,
   	Betas:     betas,
   	Thinking:  thinking,
@@ -517,7 +517,7 @@ The following program runs the four steps. It prints how many thinking blocks th
       var firstTurn = history.subList(0, 2);
       var summaryParams = MessageCreateParams.builder()
           .model(MODEL)
-          .maxTokens(4096)
+          .maxTokens(16000)
           .system(SYSTEM)
           .betas(BETAS)
           .thinking(THINKING)
@@ -604,7 +604,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   // 2. Summarize the first turn. The second turn stays out of the request.
   $summary = $client->beta->messages->create(
       model: MODEL,
-      maxTokens: 4096,
+      maxTokens: 16000,
       system: SYSTEM,
       betas: BETAS,
       thinking: $thinking,
@@ -683,7 +683,7 @@ The following program runs the four steps. It prints how many thinking blocks th
   # 2. Summarize the first turn. The second turn stays out of the request.
   summary = client.beta.messages.create(
     model: MODEL,
-    max_tokens: 4096,
+    max_tokens: 16000,
     system_: SYSTEM,
     betas: BETAS,
     thinking: THINKING,
@@ -767,7 +767,7 @@ The following program runs the four steps. It prints how many thinking blocks th
       // 2. Summarize the first turn. The second turn stays out of the request.
       let summary_params = params
           .clone()
-          .max_tokens(4096)
+          .max_tokens(16_000)
           .messages(params.messages[..2].to_vec())
           .compaction(BetaCompactionConfig::summarize());
       let summary = client.beta().messages().create(summary_params).await?;
@@ -796,7 +796,9 @@ Thinking blocks in the kept turn: 1
 Dropped thinking blocks: 0
 ```
 
-In production, `"drop_block"` keeps requests succeeding when a condition doesn’t hold, and the response lists each dropped block in `input_transformations` with `reason: "prefix_binding_mismatch"`. An entry whose `path` falls in a kept turn means a condition didn’t hold for that turn’s thinking. For how to alert on those entries, see [Watch production, and find reasoning lost with no error](preserved-thinking/fix-bound-to-a-different-conversation.md#monitor). On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, make sure every condition holds, or remove the `thinking` and `redacted_thinking` blocks from the kept turns.
+In production, you can set `prefix_mismatch_behavior` (java, php: `prefixMismatchBehavior`; csharp, go: `PrefixMismatchBehavior`) to `"drop_block"` so that requests succeed when a condition doesn’t hold. The response lists each dropped block in `input_transformations` (java, php: `inputTransformations`; csharp, go: `InputTransformations`) with `reason: "prefix_binding_mismatch"`. An entry whose `path` falls in a kept turn means a condition didn’t hold for that turn’s thinking. For how to alert on those entries, see [Watch production, and find reasoning lost with no error](preserved-thinking/fix-bound-to-a-different-conversation.md#monitor).
+
+On Claude Sonnet 5.5 and Claude Haiku 5.5, `block_binding` (java, php: `blockBinding`; csharp, go: `BlockBinding`) works only with `thinking: {"type": "adaptive"}`. With any other thinking setting on those models, make sure every condition holds, or remove the `thinking` and `redacted_thinking` blocks from the kept turns.
 
 ## Availability
 
@@ -804,16 +806,29 @@ Compaction and preserved thinking are in beta on select models.
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+#### Claude API, [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md)
 
-* Availability: Available
-
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Beta | Claude API, [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry (hosted on Anthropic)](claude-in-microsoft-foundry.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
-| Beta | [Claude Platform on AWS](claude-platform-on-aws.md) | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
-| Beta | [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md) | [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
-| Beta | [Amazon Bedrock](claude-in-amazon-bedrock.md) | [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+| [Messages API](working-with-messages.md) | Beta | [Claude Fable 5.2](../models/fable-5-2/overview.md), [Claude Mythos 5.2](../models/mythos-5-2/overview.md), [Claude Fable 5.1](../models/fable-5-1/overview.md), [Claude Mythos 5.1](../models/mythos-5-1/overview.md), [Claude Opus 5.5](../models/opus-5-5/overview.md), [Claude Sonnet 5.5](../models/sonnet-5-5/overview.md), [Claude Haiku 5.5](../models/haiku-5-5/overview.md) |
+
+#### [Amazon Bedrock](claude-in-amazon-bedrock.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Claude Platform on AWS](claude-platform-on-aws.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Fable 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
+
+#### [Microsoft Foundry (hosted on Azure)](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Beta | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 |
 
 ### Required beta headers
 

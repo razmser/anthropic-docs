@@ -265,18 +265,18 @@ Multilingual support is available on every model.
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+* **[Messages API](working-with-messages.md)**: Always on.
+* **[Managed Agents](../managed-agents/overview.md)**: Always on.
 
-* Availability: Always on
+#### Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | All supported platforms |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available | [All models](../models/overview.md) |
+| [Managed Agents](../managed-agents/overview.md) | Available | All models |
 
-#### [Managed Agents](../managed-agents/overview.md)
+#### [Amazon Bedrock](claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md), [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md), [Microsoft Foundry](claude-in-microsoft-foundry.md)
 
-* Availability: Always on
-
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available | All models |

@@ -1539,26 +1539,44 @@ Vision (images) is available on every model.
 
 ### API support
 
-#### [Messages API](working-with-messages.md)
+* **[Messages API](working-with-messages.md)**: Always on.
+* **[Managed Agents](../managed-agents/overview.md)**: Always on.
 
-* Availability: Always on
+#### Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md)
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md), [Microsoft Foundry](claude-in-microsoft-foundry.md) |
-| Available<sup>1</sup> | [Amazon Bedrock](claude-in-amazon-bedrock.md), [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md) |
-| Available<sup>2</sup> | [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md) |
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available | [All models](../models/overview.md) |
+| [Managed Agents](../managed-agents/overview.md) | Available | All models |
+
+#### [Amazon Bedrock](claude-in-amazon-bedrock.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available<sup>1</sup> | All models |
+| [Managed Agents](../managed-agents/overview.md) | Available<sup>2</sup> | All models |
 
 1. Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
-2. Only base64 image sources. A lower [request size limit](../api/overview.md#request-size-limits) than the Claude API’s.
+2. Base64 sources only.
 
-#### [Managed Agents](../managed-agents/overview.md)
+#### [Amazon Bedrock (bedrock-runtime)](claude-on-amazon-bedrock-legacy.md)
 
-* Availability: Always on
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available<sup>1</sup> | All models |
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Available | Claude API, [Claude Platform on AWS](claude-platform-on-aws.md), [Claude Models on Google Cloud (Anthropic managed)](claude-models-on-google-cloud/anthropic-managed.md) |
-| Available<sup>1</sup> | [Amazon Bedrock](claude-in-amazon-bedrock.md) |
+1. Only base64 image sources; per-image limit 5 MB (base64-encoded) and a lower total request size.
 
-1. Base64 sources only.
+#### [Claude Models on Google Cloud (Google managed)](claude-models-on-google-cloud/google-managed.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available<sup>1</sup> | All models |
+
+1. Only base64 image sources. A lower [request size limit](../api/overview.md#request-size-limits) than the Claude API’s.
+
+#### [Microsoft Foundry](claude-in-microsoft-foundry.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Messages API](working-with-messages.md) | Available | All models |

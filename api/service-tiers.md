@@ -260,9 +260,7 @@ Priority Tier targets 99.5 percent uptime with prioritized computational resourc
 
 ### Supported models
 
-Priority Tier is supported on all available Claude models except Claude Fable 5.2, Claude Fable 5.1, Claude Haiku 5.5, Claude Mythos 5.2, Claude Mythos 5.1, Claude Mythos 5, [Claude Mythos Preview](https://anthropic.com/glasswing), Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Sonnet 5.
-
-Check the [Models overview](../models/overview.md) for more details on available models.
+For the models that support Priority Tier, see [Availability](service-tiers.md#feature-availability).
 
 ## Availability
 
@@ -270,15 +268,11 @@ Service tiers are available on select models.
 
 ### API support
 
-#### [Messages API](../build-with-claude/working-with-messages.md)
+* **[Messages API](../build-with-claude/working-with-messages.md)**: Needs a Priority Tier commitment, which is no longer sold. With one, requests use Priority Tier by default; set `service_tier` to `"standard_only"` to use only standard capacity.
+* **[Managed Agents](../managed-agents/overview.md)**: Not available.
 
-* Availability: Available
-* Usage: Needs a Priority Tier commitment, which is no longer sold. With one, requests use Priority Tier by default; set `service_tier` to `"standard_only"` to use only standard capacity.
+#### Claude API
 
-| Status | Cloud platforms | Models |
+| API | Status | Models |
 | ----- | ----- | ----- |
-| Available | Claude API | [Claude Fable 5](../models/fable-5/overview.md), [Claude Haiku 4.5](../models/haiku-4-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Opus 4.5](../models/opus-4-5/overview.md) |
-
-#### [Managed Agents](../managed-agents/overview.md)
-
-* Availability: Not available
+| [Messages API](../build-with-claude/working-with-messages.md) | Available | [Claude Fable 5](../models/fable-5/overview.md), [Claude Opus 4.8](../models/opus-4-8/overview.md), [Claude Opus 4.7](../models/opus-4-7/overview.md), [Claude Opus 4.6](../models/opus-4-6/overview.md), [Claude Opus 4.5](../models/opus-4-5/overview.md), [Claude Sonnet 4.6](../models/sonnet-4-6/overview.md), [Claude Haiku 4.5](../models/haiku-4-5/overview.md) |

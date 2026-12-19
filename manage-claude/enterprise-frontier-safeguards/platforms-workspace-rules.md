@@ -26,7 +26,7 @@ A Messages API request goes through the workspace that its credential acts on. A
 
 ## When and where Access Transparency turns on
 
-Access Transparency is a Compliance API record of access to your data by Anthropic personnel, for [everything that Access Transparency covers](../access-transparency.md#what-access-transparency-covers). What turns it on, and where, differs from the rules on the [Access Transparency](../access-transparency.md) page and in the EFS guide’s [Check Access Transparency](human-review-and-access-transparency.md#check-access-transparency) section.
+Access Transparency is a Compliance API record of access to your data by Anthropic personnel, for [everything that Access Transparency covers](../access-transparency.md#what-access-transparency-covers). Where they differ, the rules in this section replace those on the [Access Transparency](../access-transparency.md) page and in the EFS guide’s [Check Access Transparency](human-review-and-access-transparency.md#check-access-transparency) section.
 
 These rules apply on Claude Platform, Claude Platform on AWS, and Claude Models on Google Cloud (Anthropic managed). After [Anthropic’s setup](platforms-set-up.md#anthropic-setup), Access Transparency turns on permanently for one workspace at a time in the organization that carries your customers’ traffic:
 

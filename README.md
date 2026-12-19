@@ -2,7 +2,7 @@
 
 Markdown mirror of [Anthropic's documentation](https://platform.claude.com/docs/en/home).
 
-Contains **1247 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
+Contains **1258 pages**, discovered from the [page index](https://platform.claude.com/llms.txt) and [supplementary index](https://platform.claude.com/sitemap.xml).
 
 Links to mirrored pages point to local files; external links and images remain online. Code examples and OpenAPI blocks are preserved.
 
@@ -915,6 +915,14 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Using Agent Skills with the API](build-with-claude/skills-guide.md)
 - [Streaming messages](build-with-claude/streaming.md)
 - [Structured outputs](build-with-claude/structured-outputs.md)
+- [Classifying content with structured outputs](build-with-claude/structured-outputs/classify-content.md)
+- [Combining JSON outputs and strict tool use](build-with-claude/structured-outputs/combine-with-strict-tool-use.md)
+- [Extracting data with structured outputs](build-with-claude/structured-outputs/extract-data.md)
+- [Formatting API responses with structured outputs](build-with-claude/structured-outputs/format-api-responses.md)
+- [Using a raw JSON schema for structured outputs](build-with-claude/structured-outputs/raw-json-schema.md)
+- [Structured outputs schema rules](build-with-claude/structured-outputs/schema-rules.md)
+- [Structured outputs SDK helpers](build-with-claude/structured-outputs/sdk-helpers.md)
+- [Troubleshooting structured outputs](build-with-claude/structured-outputs/troubleshooting.md)
 - [Task budgets](build-with-claude/task-budgets.md)
 - [Text watermark](build-with-claude/text-watermark.md)
 - [Steering thinking](build-with-claude/thinking-steering-and-cost.md)
@@ -1040,6 +1048,9 @@ Generated files are replaced by the next successful sync. Original content belon
 - [Inference hooks](manage-claude/inference-hooks.md)
 - [Manage the IP allowlist with the Admin API](manage-claude/ip-allowlist-api.md)
 - [IP allowlisting](manage-claude/ip-allowlist.md)
+- [Linked cloud accounts](manage-claude/linked-cloud-accounts.md)
+- [Link a cloud account](manage-claude/linked-cloud-accounts/setup.md)
+- [Linked cloud accounts troubleshooting](manage-claude/linked-cloud-accounts/troubleshooting.md)
 - [Data handling on Claude in Microsoft Foundry](manage-claude/microsoft-foundry-data-handling.md)
 - [Claude buttons](manage-claude/oauth-apps/buttons.md)
 - [OAuth endpoints and parameters](manage-claude/oauth-apps/endpoints-and-parameters.md)

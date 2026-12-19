@@ -25,7 +25,7 @@ Read https://platform.claude.com/docs/en/models/opus-5-5/migration-guide and exp
 ```
 
 <Note>
-  This guide covers migrating [Messages API](../../build-with-claude/working-with-messages.md) code. If you use [Claude Managed Agents](../../managed-agents/overview.md), you usually change only your agent’s `model` field. The [Migrating between model versions](../../managed-agents/migration.md#migrating-between-model-versions) section of the Managed Agents Migration page has the details.
+  This guide covers migrating [Messages API](../../build-with-claude/working-with-messages.md) code. If you use [Claude Managed Agents](../../managed-agents/overview.md), follow the [steps for moving an agent to a new model](../../managed-agents/migration.md#prepare-for-the-new-model).
 </Note>
 
 This page lists the code changes for moving to Claude Opus 5.5 from [Claude Opus 5](migration-guide.md#migrating-from-claude-opus-5), [Claude Opus 4.8](migration-guide.md#migrating-from-claude-opus-4-8), [Claude Opus 4.7](migration-guide.md#migrating-from-claude-opus-47), [Claude Opus 4.6 and earlier Opus models](migration-guide.md#migrating-from-claude-opus-46), or [Claude Sonnet 5](migration-guide.md#migrating-from-claude-sonnet-5). Every reader needs [What every request to Claude Opus 5.5 must satisfy](migration-guide.md#request-requirements) and [Handle thinking in every response](migration-guide.md#thinking-in-every-response). Then go to the section for your current model: its first sentence names the other sections that apply to you. The [migration checklist](migration-guide.md#migration-checklist) lists every change by starting model.
@@ -627,7 +627,7 @@ After:
 
 #### Forced tool use is not supported
 
-`tool_choice` types `any` and `tool` return a 400 error (`tool_choice: type "tool" and "any" are not supported for this model.`), including on the token counting endpoint. Use `auto` with [strict tool use](../../agents-and-tools/tool-use/strict-tool-use.md) or [structured outputs](../../build-with-claude/structured-outputs.md), and say in the prompt when the tool applies. Strict tool use accepts a subset of JSON Schema, so check each tool’s `input_schema` before you add `strict: true`. Every object in the schema must set `additionalProperties: false`; see [JSON Schema limitations](../../build-with-claude/structured-outputs.md#json-schema-limitations). See [Forced tool use is not supported](whats-new-opus-5-5.md#forced-tool-use-is-not-supported).
+`tool_choice` types `any` and `tool` return a 400 error (`tool_choice: type "tool" and "any" are not supported for this model.`), including on the token counting endpoint. Use `auto` with [strict tool use](../../agents-and-tools/tool-use/strict-tool-use.md) or [structured outputs](../../build-with-claude/structured-outputs.md), and say in the prompt when the tool applies. Strict tool use accepts a subset of JSON Schema, so check each tool’s `input_schema` before you add `strict: true`. Every object in the schema must set `additionalProperties: false`; see [JSON Schema limitations](../../build-with-claude/structured-outputs/schema-rules.md#json-schema-limitations). See [Forced tool use is not supported](whats-new-opus-5-5.md#forced-tool-use-is-not-supported).
 
 Before. Claude Opus 5 accepts this request, and Claude Opus 5.5 rejects it with a 400 error:
 

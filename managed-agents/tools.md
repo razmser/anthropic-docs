@@ -673,14 +673,17 @@ Agent toolset is in beta on every model.
 
 ### API support
 
-#### [Managed Agents](overview.md)
+#### Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md)
 
-* Availability: Available
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](overview.md) | Beta | [All models](../models/overview.md) |
 
-| Status | Cloud platforms |
-| ----- | ----- |
-| Beta | Claude API, [Claude Platform on AWS](../build-with-claude/claude-platform-on-aws.md) |
-| Beta<sup>1</sup> | [Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md) |
+#### [Amazon Bedrock](../build-with-claude/claude-in-amazon-bedrock.md)
+
+| API | Status | Models |
+| ----- | ----- | ----- |
+| [Managed Agents](overview.md) | Beta<sup>1</sup> | All models |
 
 1. On Amazon Bedrock, the web fetch and web search tools are not available. For web search, an agent can use AWS’s Web Search Tool through Amazon Bedrock AgentCore Gateway: see [Claude Managed Agents for Amazon Bedrock](amazon-bedrock.md).
 

@@ -115,7 +115,7 @@ For the endpoints these scopes cover, see [Spend Limits API](spend-limits-api.md
   * Every Plugins API `GET` endpoint
   * Every [Connectors API](compliance-org-data.md#read-connectors-and-connector-requests) `GET` endpoint (in beta)
 
-For the endpoints these scopes cover, see [Compliance API](compliance-api.md).
+For the endpoints these scopes cover, see [Compliance API](compliance-api.md). These scopes work only while the Compliance API is on.
 
 ### Across several APIs
 

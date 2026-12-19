@@ -17,7 +17,7 @@ Anthropic provides two kinds of tools: **server tools** that run on Anthropic’
 | [Code execution tool](code-execution-tool.md) | `code_execution_20260521`<br />`code_execution_20260120`<br />`code_execution_20250825` | Server | None |
 | [Advisor tool](advisor-tool.md) | `advisor_20260301` | Server | `advisor-tool-2026-03-01` |
 | [Tool search tool](tool-search-tool.md) | `tool_search_tool_regex_20251119`<br />`tool_search_tool_bm25_20251119` | Server | None |
-| [MCP connector](../mcp-connector.md) | `mcp_toolset` | Server | One that [your platform accepts](../mcp-connector.md#feature-availability):<br />`mcp-client-2026-09-15`<br />`mcp-client-2025-11-20` |
+| [MCP connector](../mcp-connector.md) | `mcp_toolset` | Server | One that [your platform accepts](../mcp-connector.md#feature-availability):<br />`mcp-client-2026-11-21`<br />`mcp-client-2026-09-15`<br />`mcp-client-2025-11-20` |
 | [Memory tool](memory-tool.md) | `memory_20250818` | Client | None |
 | [Bash tool](bash-tool.md) | `bash_20250124` | Client | None |
 | [Text editor tool](text-editor-tool.md) | `text_editor_20250728`<br />`text_editor_20250124` | Client | None |
@@ -89,14 +89,14 @@ Set `defer_loading` for each member, never on the entry, and give every enabled 
 
 Every tool in the `tools` array, including user-defined tools, accepts optional properties that control how the tool is loaded, who can call it, and how its inputs are validated. You can combine these properties, with two exceptions: a tool with `defer_loading: true` can’t also carry `cache_control`, and a user-defined tool with `strict: true` can’t list a code execution caller in `allowed_callers`.
 
-| Property | Purpose | Available on | Detailed guide |
-| ----- | ----- | ----- | ----- |
-| `cache_control` | Set a prompt-cache breakpoint at this tool definition | All tools (on `computer_toolset_20260801` and `browser_toolset_20260801`, set it on the toolset entry itself, not inside member `configs`) | [Prompt caching](../../build-with-claude/prompt-caching.md) |
-| `strict` | Guarantee schema validation on tool names and inputs | All tools except `mcp_toolset`, `computer_toolset_20260801`, and `browser_toolset_20260801` | [Strict tool use](strict-tool-use.md) |
-| `defer_loading` | Exclude the tool from the initial system prompt; load it on demand when tool search returns a `tool_reference` for it | All tools (for `mcp_toolset`, see [MCP toolset configuration](../mcp-connector.md#mcp-toolset-configuration)). On the computer use and browser use toolsets, set it per member inside `configs`; see [Client toolsets](tool-reference.md#client-toolsets). | [Tool search tool](tool-search-tool.md) |
-| `allowed_callers` | Restrict which callers can call the tool | All tools except `mcp_toolset` (on `computer_toolset_20260801` and `browser_toolset_20260801`, only `["direct"]` is accepted; see [Client toolsets](tool-reference.md#client-toolsets)) | [Programmatic tool calling](programmatic-tool-calling.md#the-allowed-callers-field) |
-| `input_examples` | Provide example input objects to show Claude how to call the tool | User-defined and Anthropic-schema client tools, except `computer_toolset_20260801` and `browser_toolset_20260801`. Not available on server tools. | [Define tools](define-tools.md#providing-tool-use-examples) |
-| `eager_input_streaming` | Enable fine-grained input streaming (`true`) or keep standard buffered streaming (`false`) for this tool | User-defined tools only | [Fine-grained tool streaming](fine-grained-tool-streaming.md) |
+| Property | Purpose | Available on |
+| ----- | ----- | ----- |
+| `cache_control` | Set a prompt-cache breakpoint at this tool definition. See [Prompt caching](../../build-with-claude/prompt-caching.md). | All tools (on `computer_toolset_20260801` and `browser_toolset_20260801`, set it on the toolset entry itself, not inside member `configs`) |
+| `strict` | Make tool names and inputs follow your tool definitions. See [Strict tool use](strict-tool-use.md). | All tools except `mcp_toolset`, `computer_toolset_20260801`, and `browser_toolset_20260801` |
+| `defer_loading` | Exclude the tool from the initial system prompt; load it on demand when tool search returns a `tool_reference` for it. See [Tool search tool](tool-search-tool.md). | All tools (for `mcp_toolset`, see [MCP toolset configuration](../mcp-connector.md#mcp-toolset-configuration)). On the computer use and browser use toolsets, set it per member inside `configs`; see [Client toolsets](tool-reference.md#client-toolsets). |
+| `allowed_callers` | Restrict which callers can call the tool. See [Programmatic tool calling](programmatic-tool-calling.md#the-allowed-callers-field). | All tools except `mcp_toolset` (on `computer_toolset_20260801` and `browser_toolset_20260801`, only `["direct"]` is accepted; see [Client toolsets](tool-reference.md#client-toolsets)) |
+| `input_examples` | Provide example input objects to show Claude how to call the tool. See [Define tools](define-tools.md#providing-tool-use-examples). | User-defined and Anthropic-schema client tools, except `computer_toolset_20260801` and `browser_toolset_20260801`. Not available on server tools. |
+| `eager_input_streaming` | Enable fine-grained input streaming (`true`) or keep standard buffered streaming (`false`) for this tool. See [Fine-grained tool streaming](fine-grained-tool-streaming.md). | User-defined tools only |
 
 The wait tool is an exception to this table. Of the properties in it, the wait tool accepts only `cache_control`, and the API returns a 400 error for any of the others.
 

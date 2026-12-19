@@ -2156,9 +2156,9 @@ Claude declined to generate a response. Safety classifiers return this stop reas
 
 On a refusal, the [`stop_details`](../api/messages/create.md#message.stop_details) object identifies the policy category that triggered it. The categories and the full refusal response shape are covered in [What a refusal looks like](refusals-and-fallback.md#refusal-response). `stop_details` is `null` for all stop reasons other than `refusal`.
 
-You can usually get a response to a refused request by retrying it on another Claude model. This works for Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, Claude Sonnet 5.5, and Claude Haiku 5.5. [Refusals and fallback](refusals-and-fallback.md) shows how to set up that retry, server-side or in your client. Claude Haiku 5.5 has no server-side fallback, so set up its retry with [client-side fallback](refusals-and-fallback.md#client-side-fallback). If you build the retry yourself from any of these models except Claude Haiku 5.5, [Fallback credit](fallback-credit.md) covers how to avoid paying the prompt-cache cost twice.
+You can usually get a response by retrying the refused request on another Claude model. For a `reasoning_extraction` refusal, change the prompt to [keep reasoning in thinking blocks](refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) instead.
 
-A `reasoning_extraction` refusal is an exception: change the prompt instead of retrying on another model, as [Keep reasoning in thinking blocks](refusals-and-fallback.md#keep-reasoning-in-thinking-blocks) says.
+To set up the retry, [pick a fallback approach](refusals-and-fallback.md#picking-a-fallback-approach) that your platform and model support. If you build the retry yourself, [fallback credit](fallback-credit.md) can save you from paying the prompt-cache cost twice. See [where fallback credit works](fallback-credit.md#where-it-works).
 
 ### model\_context\_window\_exceeded
 
